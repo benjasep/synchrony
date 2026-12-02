@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_base"]
 [ext_resource type="Script" uid="uid://o403x7pceeaa" path="res://player/data/proficiency/firearm_proficiency.gd" id="4_firearm"]
 [ext_resource type="PackedScene" path="res://equipment/firearm.tscn" id="5_firearm_scene"]
-[ext_resource type="PackedScene" path="res://player/bodies/cat_body.tscn" id="6_body"]
+[ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
 
 [sub_resource type="Resource" id="Resource_firearm_expert"]
 script = ExtResource("4_firearm")

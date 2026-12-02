@@ -11,12 +11,12 @@ extends Node
 ## Activa el procesado (process, physics y unhandled input) solo en el peer dueño del
 ## jugador. La llama [Player] al configurarse, con el rol ya conocido; las subclases que la
 ## sobrescriben deben llamar a [code]super()[/code] para conservar ese filtro de autoridad.
-## Recibe: [param profile] — perfil del rol (la base no lo usa).
-func configure(profile: RoleProfile) -> void:
-	var is_owner: bool = player != null and player.is_multiplayer_authority()
-	set_process(is_owner)
-	set_physics_process(is_owner)
-	set_process_unhandled_input(is_owner)
+## Recibe: [param _profile] — perfil del rol (la base no lo usa).
+func configure(_profile: RoleProfile) -> void:
+	var is_owner_peer: bool = player != null and player.is_multiplayer_authority()
+	set_process(is_owner_peer)
+	set_physics_process(is_owner_peer)
+	set_process_unhandled_input(is_owner_peer)
 
 
 ## Devuelve [code]true[/code] si este peer es la autoridad del [Player], no del componente.

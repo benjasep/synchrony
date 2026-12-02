@@ -169,8 +169,12 @@ func get_passage_links() -> Array[PassageLink]:
 	return links
 
 
-## Al acabar el horneado, espera a que el mapa absorba la malla.
+## Al acabar el horneado, espera a que el mapa absorba la malla. El horneado corre en un hilo,
+## así que puede terminar cuando el nivel ya salió del árbol (cambio de escena): entonces no hay
+## mapa de navegación que consultar y la malla se da por horneada sin esperar nada.
 func _on_bake_finished() -> void:
+	if not is_inside_tree():
+		return
 	if get_polygon_count() == 0:
 		_mark_baked()
 		return
@@ -182,6 +186,8 @@ func _on_bake_finished() -> void:
 
 ## Marca la malla como lista cuando el mapa ya responde con ella, y tiende los enlaces.
 func _on_map_changed(map: RID) -> void:
+	if not is_inside_tree() or not map.is_valid():
+		return
 	if map != get_navigation_map():
 		return
 	if _waiting_for_links:

@@ -9,6 +9,9 @@ extends Node3D
 signal equipped(player: Player)
 signal unequipped(player: Player)
 signal used
+## Carga restante (0..1) mientras el item está en mano. La base solo la declara: la emiten las
+## subclases con estado ([Flashlight]) y la consume el HUD, que se conecta al item empuñado.
+@warning_ignore("unused_signal")
 signal charge_changed(ratio: float)
 
 @export var tag: Statics.EquipmentTag = Statics.EquipmentTag.NONE
@@ -18,8 +21,8 @@ signal charge_changed(ratio: float)
 
 var wielder: Player = null
 var proficiency: ProficiencyProfile = null
-const GRAVITY := 9.8
-var velocity_y := 0.0
+const GRAVITY: float = 9.8
+var velocity_y: float = 0.0
 
 
 

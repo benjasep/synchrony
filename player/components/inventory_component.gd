@@ -189,7 +189,8 @@ func _apply_drop(index: int, drop_transform: Transform3D) -> void:
 	# El servidor crea el pickup y el MultiplayerSpawner lo replica; los demás
 	# peers solo destruyen su copia local del item.
 	if multiplayer.is_server() and PlayerSpawner.instance:
-		PlayerSpawner.instance.spawn_pickup(item.scene_file_path, item.get_state(), drop_transform)
+		PlayerSpawner.instance.spawn_pickup(item.scene_file_path, item.get_state(), drop_transform,
+				true)
 
 	item_removed.emit(item)
 	item_dropped.emit(item, drop_transform)

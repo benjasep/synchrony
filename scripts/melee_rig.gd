@@ -140,9 +140,9 @@ func _on_mixer_applied() -> void:
 			_emit_between(_last_position, INF)
 		finished.emit()
 		return
-	var position: float = playback.get_current_play_position()
-	_emit_between(_last_position, position)
-	_last_position = position
+	var play_position: float = playback.get_current_play_position()
+	_emit_between(_last_position, play_position)
+	_last_position = play_position
 
 
 ## Emite, en orden de tiempo, los eventos del golpe con tiempo en ([param from], [param to]].

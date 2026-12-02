@@ -331,7 +331,6 @@ func _solve_limb(skeleton: Skeleton3D, limb: int, root: Transform3D, middle: Tra
 	var slack: float = (1.0 - weight) * SLACK
 
 	var best_angle: float = 0.0
-	var best_cost: float = INF
 	var best_score: float = INF
 	var best_hole_cost: float = 0.0
 	var turn_limit: float = deg_to_rad(max_turn)
@@ -347,7 +346,6 @@ func _solve_limb(skeleton: Skeleton3D, limb: int, root: Transform3D, middle: Tra
 			+ absf(angle_difference(_chosen[limb], angle)) * STICKINESS
 		if score < best_score:
 			best_score = score
-			best_cost = cost
 			best_hole_cost = hole_cost
 			best_angle = angle
 	strain_limb = maxf(strain_limb, best_hole_cost)

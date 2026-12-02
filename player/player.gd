@@ -30,6 +30,12 @@ signal equipment_changed(item: Equipment)
 @export var capture: CaptureComponent
 @export var noise: NoiseComponent
 
+@export_group("Cuerpo")
+## Segundos de retraso con los que el cuerpo visible sigue el giro del jugador. La cabeza no
+## espera: va con la vista ([HeadAimModifier]), así que los demás ven girar la cabeza primero y
+## al cuerpo alcanzarla después.
+@export var body_follow_time: float = 0.5
+
 var data: Statics.PlayerData
 var profile: RoleProfile
 var ability: PlayerAbility
@@ -40,6 +46,9 @@ var player_body: PlayerBody = null
 
 var _is_configured: bool = false
 var _authority_assigned: bool = false
+## Giro del cuerpo visible, que persigue al del jugador con retraso.
+var _body_yaw: float = 0.0
+var _has_body_yaw: bool = false
 
 
 ## Guarda los datos del jugador, resuelve su [RoleProfile] y reparte la autoridad.
@@ -55,6 +64,33 @@ func setup(player_data: Statics.PlayerData) -> void:
 func _ready() -> void:
 	if data:
 		_apply_setup()
+
+
+## Retrasa el giro del cuerpo visible respecto al del jugador (que va con la mirada), para que
+## los demás vean primero la cabeza, que no espera ([HeadAimModifier]).
+## Recibe: [param delta] — segundos desde el frame anterior.
+func _process(delta: float) -> void:
+	_update_body_yaw(delta)
+
+
+## Persigue con el cuerpo visible el giro del jugador: se guarda el desfase en el propio
+## [code]body[/code] (local) en vez de retrasar al jugador, cuyo giro replica el
+## [MultiplayerSynchronizer] y del que sale la dirección de movimiento. Mientras algo lo tiene
+## atrapado el cuerpo va donde lo lleve el captor, así que el retraso se aparta hasta que lo
+## suelten, y entonces vuelve a engancharse sin arrastrar el desfase viejo.
+## Recibe: [param delta] — segundos desde el frame anterior.
+func _update_body_yaw(delta: float) -> void:
+	if not body:
+		return
+	if is_captured():
+		_has_body_yaw = false
+		return
+	if not _has_body_yaw:
+		_body_yaw = rotation.y
+		_has_body_yaw = true
+	var weight: float = 1.0 - exp(-delta / maxf(body_follow_time, 0.0001))
+	_body_yaw = lerp_angle(_body_yaw, rotation.y, weight)
+	body.rotation.y = wrapf(_body_yaw - rotation.y, -PI, PI)
 
 
 ## Devuelve [code]true[/code] si este peer controla al jugador.
@@ -177,6 +213,8 @@ func _spawn_body() -> void:
 	body.add_child(model)
 	player_body = model as PlayerBody
 	Statics.force_visual_layer(model, Statics.BODY_VISUAL_LAYER)
+	if player_body:
+		player_body.set_aim(body, camera)
 	if body_placeholder:
 		body_placeholder.hide()
 

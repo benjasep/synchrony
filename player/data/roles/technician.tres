@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_base"]
 [ext_resource type="Script" uid="uid://bh8ge4hiqwe3h" path="res://player/data/proficiency/light_proficiency.gd" id="4_light"]
 [ext_resource type="PackedScene" path="res://equipment/flashlight.tscn" id="5_flashlight"]
-[ext_resource type="PackedScene" path="res://player/bodies/cat_body.tscn" id="6_body"]
+[ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
 
 [sub_resource type="Resource" id="Resource_light_expert"]
 script = ExtResource("4_light")
