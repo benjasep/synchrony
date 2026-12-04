@@ -8,6 +8,9 @@ signal revived
 signal died
 signal equipment_changed(item: Equipment)
 
+## Punto de respawn después de morir (se detecta el baño del nivel automáticamente).
+@export var respawn_position: Vector3 = Vector3.ZERO
+
 @export_group("Nodos")
 @export var head: Node3D
 @export var camera: Camera3D
@@ -64,6 +67,18 @@ func setup(player_data: Statics.PlayerData) -> void:
 func _ready() -> void:
 	if data:
 		_apply_setup()
+	_find_bathroom_respawn_point()
+
+
+## Encuentra el baño del nivel para usarlo como punto de respawn después de morir.
+## Busca el nodo del baño en la escena raíz y usa su posición global.
+func _find_bathroom_respawn_point() -> void:
+	var bathroom_node: Node = get_tree().root.find_child("SM_portable_Toilet_0012", true, false)
+	if bathroom_node and bathroom_node.is_valid_node():
+		respawn_position = bathroom_node.global_position
+		print("Player: baño de respawn encontrado en %s" % respawn_position)
+	else:
+		print("Player: no se encontró el baño de respawn; usando Vector3.ZERO")
 
 
 ## Retrasa el giro del cuerpo visible respecto al del jugador (que va con la mirada), para que
@@ -286,6 +301,10 @@ func _handle_revived() -> void:
 		if player_body:
 			player_body.set_struggling(false)
 		_set_controls_enabled(true)
+	## Teletransportar al baño de respawn
+	if respawn_position != Vector3.ZERO:
+		global_position = respawn_position
+		print("Player: reapareciendo en el baño %s" % respawn_position)
 	revived.emit()
 
 
@@ -296,6 +315,7 @@ func _handle_died() -> void:
 	_set_controls_enabled(false)
 	if ability:
 		ability.deactivate()
+	## Registrar que morimos (la posición ya la tenemos de _ready)
 	if view:
 		view.release_mouse()
 	died.emit()
