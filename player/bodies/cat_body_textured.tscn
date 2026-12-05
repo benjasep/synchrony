@@ -1,16 +1,10 @@
 [gd_scene load_steps=15 format=3]
 
-; Cuerpo del gato con la malla texturizada del compañero (assets/otroavanceGato.glb), como
+; Cuerpo del gato con la malla texturizada (assets/gatoTexturizado/avanceFinalGato.glb), como
 ; alternativa a cat_body.tscn. Mismo contrato (PlayerBody), mismas animaciones
-; (cat_animations.tres) y mismo hueso de cabeza: solo cambia la malla, que trae el atlas de
-; textura del gatito.
-;
-; El .glb del compañero es la MISMA jerarquía que este envoltorio (CatBody → Model → Armature →
-; Skeleton3D → Torso) con la transformada del modelo (0,237 + 180°) y la escala ya cocidas
-; dentro, así que se instancia sin transformada y las pistas de cat_animations.tres se resuelven
-; desde su nodo CatBody, que es donde empiezan (Model/Armature/Skeleton3D:...).
+; (cat_animations.tres) y mismo hueso de cabeza: solo cambia la malla.
 
-[ext_resource type="PackedScene" uid="uid://383haujkov83" path="res://assets/otroavanceGato.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/gatoTexturizado/avanceFinalGato.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://6ai0s1xwniqe" path="res://scripts/locomotion_animator.gd" id="2_animator"]
 [ext_resource type="AnimationLibrary" path="res://player/bodies/cat_animations.tres" id="3_animations"]
 [ext_resource type="Script" uid="uid://cnih30bdw25q7" path="res://player/bodies/player_body.gd" id="4_body"]
