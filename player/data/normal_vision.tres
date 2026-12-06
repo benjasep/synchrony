@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1_vision")
-cull_mask = 93
+cull_mask = 221

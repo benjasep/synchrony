@@ -69,7 +69,7 @@ func _attack_nearest() -> void:
 	if not target:
 		Debug.log("No hay jugadores vivos")
 		return
-	var kind: String = "agarre" if _combat.wants_grab(target) else "golpe"
+	var kind: String = "agarre" if _combat.wants_finisher(target) else "golpe"
 	if _combat.attack(target):
 		Debug.log("Ataque (%s) a %s" % [kind, _describe(target)])
 	else:

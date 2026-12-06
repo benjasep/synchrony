@@ -2,15 +2,17 @@ class_name LightProficiency
 extends ProficiencyProfile
 
 ## Manejo de fuentes de luz. El técnico lo tiene neutro (multiplicadores a 1.0, sin
-## parpadeo); los demás la sostienen peor. [code]flicker_chance[/code] es una probabilidad
-## por segundo. Las duraciones de los cortes se expresan en segundos.
+## parpadeo); los demás la sostienen peor: apagones largos, que perciben los enemigos, y
+## titileos breves.
 
 @export var range_multiplier: float = 1.0
 
 @export var energy_multiplier: float = 1.0
 
+## Probabilidad por segundo de un apagón largo, que sortea el servidor.
 @export var flicker_chance: float = 0.0
 
+## Segundos que dura un apagón largo, entre este mínimo y el máximo.
 @export_range(0.0, 5.0, 0.05) var flicker_duration_min: float = 0.05
 
 @export_range(0.0, 5.0, 0.05) var flicker_duration_max: float = 0.15

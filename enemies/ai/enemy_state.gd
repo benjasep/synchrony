@@ -3,6 +3,9 @@ extends Node
 
 ## Un estado del [EnemyBrain]: qué hace el enemigo mientras está en él.
 
+## Metros de alcance del tacto mientras dura el estado; negativo, el que ya tengan los sentidos.
+@export var touch_radius: float = -1.0
+
 var brain: EnemyBrain = null
 var time_in_state: float = 0.0
 var entered_usec: int = 0
@@ -46,9 +49,11 @@ func finish() -> void:
 	is_finished = true
 
 
-## Reinicia el tiempo, sortea [code]entry_roll[/code] y borra la marca de terminado.
+## Reinicia el tiempo, sortea [code]entry_roll[/code], quita la marca de terminado y fija el tacto.
 func reset_for_entry() -> void:
 	time_in_state = 0.0
 	entered_usec = Time.get_ticks_usec()
 	entry_roll = randf()
 	is_finished = false
+	if touch_radius >= 0.0 and senses:
+		senses.touch_radius = touch_radius

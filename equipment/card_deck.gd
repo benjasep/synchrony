@@ -7,6 +7,10 @@ const PULSE_SCENE: PackedScene = preload("res://player/abilities/seer_echo_abili
 
 ## Metros de alcance base del estímulo del pulso.
 @export var pulse_stimulus_radius: float = 40.0
+## Segundos tras el pulso a los que avisa hacia dónde se movió el portador; lo que dura el pulso.
+@export var pulse_heading_delay: float = 2.5
+## Metros en planta que tiene que moverse el portador durante el pulso para que haya rumbo.
+@export var pulse_heading_min_distance: float = 0.5
 
 var _echo_mode: VisionMode
 var _pulse: SeerEchoAbility
@@ -52,7 +56,7 @@ func _on_pulse_activated() -> void:
 	_announce_pulse.rpc_id(Statics.SERVER_ID)
 
 
-## Emite en el servidor el estímulo del pulso desde la posición del portador.
+## Emite en el servidor el estímulo del pulso desde la posición del portador y programa su rumbo.
 @rpc("any_peer", "call_local", "reliable")
 func _announce_pulse() -> void:
 	if not multiplayer.is_server() or not wielder:
@@ -60,8 +64,29 @@ func _announce_pulse() -> void:
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if sender_id != 0 and sender_id != wielder.data.id:
 		return
-	StimulusBus.broadcast(Statics.StimulusKind.PULSE, Stimulus.CAUSE_PULSE,
-		wielder.global_position, get_pulse_stimulus_radius(), wielder)
+	var origin: Vector3 = wielder.global_position
+	var radius: float = get_pulse_stimulus_radius()
+	StimulusBus.broadcast(Statics.StimulusKind.PULSE, Stimulus.CAUSE_PULSE, origin, radius, wielder)
+	if is_inside_tree():
+		get_tree().create_timer(pulse_heading_delay, false).timeout.connect(
+			_announce_pulse_heading.bind(origin, radius, wielder.get_instance_id()))
+
+
+## Emite en el servidor, desde donde se lanzó el pulso, hacia dónde se movió después quien lo lanzó.
+func _announce_pulse_heading(origin: Vector3, radius: float, carrier_id: int) -> void:
+	var carrier: Player = instance_from_id(carrier_id) as Player
+	if not carrier or not carrier.is_inside_tree():
+		return
+	StimulusBus.broadcast(Statics.StimulusKind.PULSE, Stimulus.CAUSE_PULSE_HEADING, origin, radius,
+		carrier, get_pulse_heading(origin, carrier.global_position))
+
+
+## Devuelve el rumbo en planta de [param from] a [param to], o cero si se movió menos del mínimo.
+func get_pulse_heading(from: Vector3, to: Vector3) -> Vector3:
+	var offset: Vector3 = Vector3(to.x - from.x, 0.0, to.z - from.z)
+	if offset.length() < pulse_heading_min_distance:
+		return Vector3.ZERO
+	return offset.normalized()
 
 
 ## Devuelve el alcance del estímulo del pulso para el portador actual.

@@ -1,5 +1,5 @@
 class_name MeleeAttack
-extends Node
+extends EnemyAttack
 
 ## Golpe simple de un enemigo: avisa, espera [code]windup[/code] y, si el objetivo sigue vivo,
 ## libre y al alcance, le quita [code]damage[/code]. Lo decide y lo resuelve el servidor; el
@@ -33,10 +33,7 @@ const DEFAULT_FORWARD: Vector3 = Vector3.FORWARD
 ## 30 fps, lo que redondea la importación del glb.
 const WINDUP_TOLERANCE: float = 1.0 / 30.0
 
-@export var enemy: Enemy
 @export var damage: float = 25.0
-## Metros desde el origen del enemigo hasta los pies del objetivo.
-@export var reach: float = 2.2
 ## Segundos de aviso entre el inicio del golpe y el impacto. Con [MeleeRig], el tiempo del evento
 ## [code]impacto[/code] de su clip.
 @export var windup: float = 0.5
@@ -84,10 +81,9 @@ func has_rig() -> bool:
 	return _rig != null and _rig.is_valid()
 
 
-## Devuelve [code]true[/code] si [param target] está al alcance del enemigo.
-func is_in_reach(target: Player) -> bool:
-	return enemy != null and target != null \
-		and enemy.global_position.distance_to(target.global_position) <= reach
+## Devuelve [code]damage[/code], lo que quita el golpe a cualquier objetivo.
+func get_damage(_target: Player) -> float:
+	return damage
 
 
 ## Devuelve [code]true[/code] si ahora mismo podría empezar un golpe contra [param target]:
@@ -166,7 +162,7 @@ func _announce_strike(target_path: NodePath, faced: Transform3D) -> void:
 
 ## Corrutina del servidor: espera el windup (respetando la pausa) y, si el golpe sigue vigente,
 ## aplica el daño si el objetivo sigue siendo válido y al alcance; arranca el enfriamiento y
-## emite [code]strike_resolved[/code].
+## emite [code]strike_resolved[/code] y [code]attack_resolved[/code].
 ## Recibe: [param target] — objetivo; [param serial] — número del golpe al empezar.
 func _resolve_after_windup(target: Player, serial: int) -> void:
 	await get_tree().create_timer(windup, false).timeout
@@ -177,7 +173,10 @@ func _resolve_after_windup(target: Player, serial: int) -> void:
 	var hit: bool = not enemy.is_retreated and _is_valid_target(target) and is_in_reach(target)
 	if hit:
 		target.health.apply_damage(damage, enemy)
-	strike_resolved.emit(target if is_instance_valid(target) else null, hit)
+	var resolved: Player = target if is_instance_valid(target) else null
+	var killed: bool = hit and target.health.is_dead
+	strike_resolved.emit(resolved, hit)
+	attack_resolved.emit(resolved, hit, killed)
 
 
 ## Busca el [MeleeRig] que [Enemy] encontró en su modelo, se engancha a sus señales y avisa si

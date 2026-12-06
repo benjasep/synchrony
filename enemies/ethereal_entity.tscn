@@ -1,10 +1,218 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://enemies/monster_vidente/monster_vidente.tscn" id="1_base"]
+[ext_resource type="Script" path="res://enemies/components/drain_attack.gd" id="2_drain"]
+[ext_resource type="Script" path="res://enemies/components/ethereal_attunement.gd" id="3_attunement"]
+[ext_resource type="Script" path="res://enemies/components/ethereal_locomotion.gd" id="4_locomotion"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_senses.gd" id="5_senses"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_memory.gd" id="6_memory"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_brain.gd" id="7_brain"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="8_transition"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="9_condition"]
+[ext_resource type="Script" path="res://enemies/ai/selectors/closest_target_selector.gd" id="10_closest"]
+[ext_resource type="Script" path="res://enemies/ai/states/patrol_state.gd" id="11_patrol"]
+[ext_resource type="Script" path="res://enemies/ai/states/answer_call_state.gd" id="12_answer"]
+[ext_resource type="Script" path="res://enemies/ai/states/search_state.gd" id="13_search"]
+[ext_resource type="Script" path="res://enemies/ai/states/pursue_state.gd" id="14_pursue"]
+[ext_resource type="Script" path="res://enemies/ai/states/retreat_state.gd" id="15_retreat"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/retreated_condition.gd" id="16_retreated"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/call_received_condition.gd" id="17_call"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/attacking_condition.gd" id="18_attacking"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/none_of_condition.gd" id="19_none_of"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/all_of_condition.gd" id="20_all_of"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/player_perceived_condition.gd" id="21_player_perceived"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/state_finished_condition.gd" id="22_finished"]
+[ext_resource type="Script" path="res://enemies/ai/observed_sense.gd" id="23_observed"]
+[ext_resource type="Script" path="res://enemies/ai/observer_source.gd" id="24_observer_source"]
+[ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="25_flashlights"]
+[ext_resource type="Script" path="res://enemies/components/ethereal_distortion.gd" id="26_distortion"]
+
+[sub_resource type="Resource" id="Resource_cond_retreated"]
+script = ExtResource("16_retreated")
+retreated = true
+
+[sub_resource type="Resource" id="Resource_cond_present"]
+script = ExtResource("16_retreated")
+retreated = false
+
+[sub_resource type="Resource" id="Resource_cond_call"]
+script = ExtResource("17_call")
+
+[sub_resource type="Resource" id="Resource_cond_attacking"]
+script = ExtResource("18_attacking")
+
+[sub_resource type="Resource" id="Resource_cond_not_attacking"]
+script = ExtResource("19_none_of")
+conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_attacking")])
+
+[sub_resource type="Resource" id="Resource_cond_answer"]
+script = ExtResource("20_all_of")
+conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_call"), SubResource("Resource_cond_not_attacking"), SubResource("Resource_cond_present")])
+
+[sub_resource type="Resource" id="Resource_cond_player_perceived"]
+script = ExtResource("21_player_perceived")
+
+[sub_resource type="Resource" id="Resource_cond_finished"]
+script = ExtResource("22_finished")
+
+[sub_resource type="Resource" id="Resource_cond_released"]
+script = ExtResource("20_all_of")
+conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_finished"), SubResource("Resource_cond_not_attacking")])
+
+[sub_resource type="Resource" id="Resource_t_retreated"]
+script = ExtResource("8_transition")
+to = &"Retirada"
+condition = SubResource("Resource_cond_retreated")
+priority = 100
+
+[sub_resource type="Resource" id="Resource_t_return"]
+script = ExtResource("8_transition")
+from = &"Retirada"
+to = &"Deambular"
+condition = SubResource("Resource_cond_present")
+
+[sub_resource type="Resource" id="Resource_t_answer"]
+script = ExtResource("8_transition")
+to = &"Acudir"
+condition = SubResource("Resource_cond_answer")
+priority = 50
+
+[sub_resource type="Resource" id="Resource_t_wander_pursue"]
+script = ExtResource("8_transition")
+from = &"Deambular"
+to = &"Perseguir"
+condition = SubResource("Resource_cond_player_perceived")
+priority = 20
+
+[sub_resource type="Resource" id="Resource_t_search_pursue"]
+script = ExtResource("8_transition")
+from = &"Buscar"
+to = &"Perseguir"
+condition = SubResource("Resource_cond_player_perceived")
+priority = 20
+
+[sub_resource type="Resource" id="Resource_t_answer_search"]
+script = ExtResource("8_transition")
+from = &"Acudir"
+to = &"Buscar"
+condition = SubResource("Resource_cond_finished")
+priority = 10
+
+[sub_resource type="Resource" id="Resource_t_search_wander"]
+script = ExtResource("8_transition")
+from = &"Buscar"
+to = &"Deambular"
+condition = SubResource("Resource_cond_finished")
+priority = 10
+
+[sub_resource type="Resource" id="Resource_t_pursue_search"]
+script = ExtResource("8_transition")
+from = &"Perseguir"
+to = &"Buscar"
+condition = SubResource("Resource_cond_released")
+priority = 10
+
+[sub_resource type="Resource" id="Resource_selector"]
+script = ExtResource("10_closest")
+
+[sub_resource type="Resource" id="Resource_flashlights"]
+script = ExtResource("25_flashlights")
 
 [node name="EtherealEntity" instance=ExtResource("1_base")]
+collision_mask = 0
 is_ethereal = true
 
 [node name="Placeholder" parent="Model" index="0"]
 layers = 2
 cast_shadow = 0
+
+[node name="Combat" parent="." index="3" node_paths=PackedStringArray("basic_attack")]
+basic_attack = NodePath("../Drain")
+
+[node name="Drain" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_drain")
+enemy = NodePath("..")
+reach = 1.8
+moves_while_attacking = true
+
+[node name="Attunement" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "beam")]
+script = ExtResource("3_attunement")
+enemy = NodePath("..")
+senses = NodePath("../Senses")
+beam = NodePath("../Beam")
+
+[node name="Locomotion" type="Node" parent="." node_paths=PackedStringArray("attunement", "beam", "enemy", "combat")]
+script = ExtResource("4_locomotion")
+attunement = NodePath("../Attunement")
+beam = NodePath("../Beam")
+enemy = NodePath("..")
+combat = NodePath("../Combat")
+walk_speed = 0.8
+run_speed = 1.8
+turn_speed = 3.0
+arrive_distance = 0.5
+forward = Vector3(0, 0, 1)
+
+[node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_senses")
+enemy = NodePath("..")
+perceived_kinds = Array[int]([1, 2])
+sight_range = 0.0
+eye_height = 2.6
+forward = Vector3(0, 0, 1)
+touch_radius = 2.5
+
+[node name="Beam" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("23_observed")
+enemy = NodePath("..")
+sources = Array[ExtResource("24_observer_source")]([SubResource("Resource_flashlights")])
+body_points = PackedVector3Array(0, 0.3, 0, 0, 1.1, 0, 0, 1.9, 0, 0, 2.7, 0)
+
+[node name="Distortion" type="Node" parent="." node_paths=PackedStringArray("enemy", "drain", "beam")]
+script = ExtResource("26_distortion")
+enemy = NodePath("..")
+drain = NodePath("../Drain")
+beam = NodePath("../Beam")
+
+[node name="Memory" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion")]
+script = ExtResource("6_memory")
+enemy = NodePath("..")
+senses = NodePath("../Senses")
+combat = NodePath("../Combat")
+locomotion = NodePath("../Locomotion")
+noise_kinds = Array[int]([])
+remembers_calls = true
+
+[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat")]
+script = ExtResource("7_brain")
+initial_state = &"Deambular"
+transitions = Array[ExtResource("8_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_return"), SubResource("Resource_t_answer"), SubResource("Resource_t_wander_pursue"), SubResource("Resource_t_search_pursue"), SubResource("Resource_t_answer_search"), SubResource("Resource_t_search_wander"), SubResource("Resource_t_pursue_search")])
+target_selector = SubResource("Resource_selector")
+enemy = NodePath("..")
+senses = NodePath("../Senses")
+memory = NodePath("../Memory")
+locomotion = NodePath("../Locomotion")
+combat = NodePath("../Combat")
+
+[node name="Deambular" type="Node" parent="Brain"]
+script = ExtResource("11_patrol")
+pause_min = 0.0
+pause_max = 0.0
+touch_radius = 2.5
+
+[node name="Acudir" type="Node" parent="Brain" node_paths=PackedStringArray("attunement")]
+script = ExtResource("12_answer")
+attunement = NodePath("../../Attunement")
+touch_radius = 0.0
+
+[node name="Buscar" type="Node" parent="Brain" node_paths=PackedStringArray("attunement")]
+script = ExtResource("13_search")
+attunement = NodePath("../../Attunement")
+touch_radius = 4.5
+
+[node name="Perseguir" type="Node" parent="Brain"]
+script = ExtResource("14_pursue")
+touch_radius = 8.0
+
+[node name="Retirada" type="Node" parent="Brain"]
+script = ExtResource("15_retreat")

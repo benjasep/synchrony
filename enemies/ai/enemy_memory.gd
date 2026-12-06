@@ -18,6 +18,9 @@ const EVENT_ESCAPED_THROUGH_PASSAGE: StringName = &"escapada_por_hueco"
 
 const BELIEF_TRAIL: StringName = &"rastro"
 const BELIEF_NOISE: StringName = &"ruido"
+const BELIEF_PULSE: StringName = &"pulso"
+const BELIEF_BLACKOUT: StringName = &"apagon"
+const CALL_MATCH_DISTANCE: float = 0.05
 const TRAIL_COLLISION_MASK: int = 1
 const MIN_SAMPLE_INTERVAL: float = 0.05
 const MIN_HEARING_INTERVAL: float = 0.25
@@ -62,6 +65,14 @@ const PASSAGE_VERTICAL_MARGIN: float = 1.0
 @export var noise_match_time_margin: float = 0.5
 ## Segundos tras verla o tocarla durante los que un ruido suyo no mueve el rastro.
 @export var sight_over_hearing: float = 0.5
+
+@export_group("Llamadas")
+## Clases de estímulo que atribuye como ruido.
+@export var noise_kinds: Array[Statics.StimulusKind] = [Statics.StimulusKind.NOISE]
+## Si guarda el pulso del vidente y los apagones de linterna como creencias de llamada.
+@export var remembers_calls: bool = false
+## Segundos que tarda en agotarse la certeza de una llamada.
+@export var call_lifetime: float = 40.0
 
 var last_stimulus: Stimulus = null
 var last_stimulus_usec: int = 0
@@ -113,10 +124,7 @@ func _ready() -> void:
 		if enemy.health:
 			enemy.health.damaged.connect(_on_enemy_damaged)
 	if combat:
-		if combat.melee:
-			combat.melee.strike_resolved.connect(_on_strike_resolved)
-		if combat.grab:
-			combat.grab.victim_released.connect(_on_victim_released)
+		combat.attack_resolved.connect(_on_attack_resolved)
 
 
 ## Cuenta el tiempo sin percibir a la presa y envejece las creencias.
@@ -389,12 +397,39 @@ func get_escape_passage() -> Passage:
 	return _escape_passage if is_instance_valid(_escape_passage) else null
 
 
-## Guarda el estímulo percibido y, en el servidor, lo atribuye.
+## Guarda el estímulo percibido y, en el servidor, lo atribuye como ruido o como llamada.
 func _on_stimulus_perceived(stimulus: Stimulus) -> void:
 	last_stimulus = stimulus
 	last_stimulus_usec = Time.get_ticks_usec()
-	if stimulus and _is_server():
+	if not stimulus or not _is_server():
+		return
+	if noise_kinds.has(stimulus.kind):
 		_hear(stimulus)
+	elif remembers_calls:
+		_note_call(stimulus)
+
+
+## Guarda un pulso o un apagón como creencia de llamada, o le da su rumbo al pulso del que sale.
+func _note_call(stimulus: Stimulus) -> void:
+	if stimulus.cause == Stimulus.CAUSE_PULSE_HEADING:
+		_refine_call(BELIEF_PULSE, stimulus)
+		return
+	match stimulus.kind:
+		Statics.StimulusKind.PULSE:
+			remember(BELIEF_PULSE, stimulus.position, EnemyBelief.Source.HEARING, 1.0, call_lifetime)
+		Statics.StimulusKind.UNSTABLE_LIGHT:
+			remember(BELIEF_BLACKOUT, stimulus.position, EnemyBelief.Source.HEARING, 1.0,
+				call_lifetime)
+
+
+## Da a la llamada sobre [param topic] el rumbo de [param stimulus] si sale del mismo sitio.
+func _refine_call(topic: StringName, stimulus: Stimulus) -> void:
+	var belief: EnemyBelief = get_belief(topic)
+	if not belief or _flatten(belief.position - stimulus.position).length() > CALL_MATCH_DISTANCE:
+		return
+	belief.velocity = _flatten(stimulus.direction)
+	_invalidate(topic)
+	belief_updated.emit(belief)
 
 
 ## Actualiza la última posición y el rastro si percibe a su presa.
@@ -718,17 +753,10 @@ func _on_enemy_damaged(amount: float, zone: Statics.HitZone, source: Node) -> vo
 
 
 ## Cuenta los golpes que conecta y las presas que mata.
-func _on_strike_resolved(target: Player, hit: bool) -> void:
-	if not hit:
-		return
-	bump(EVENT_HIT_LANDED)
-	if is_instance_valid(target) and target.health and target.health.is_dead:
-		bump(EVENT_PREY_KILLED)
-
-
-## Cuenta la presa muerta si soltó a la víctima sin vida.
-func _on_victim_released(_victim: Player, alive: bool) -> void:
-	if not alive and _is_server():
+func _on_attack_resolved(_target: Player, hit: bool, killed: bool) -> void:
+	if hit:
+		bump(EVENT_HIT_LANDED)
+	if killed:
 		bump(EVENT_PREY_KILLED)
 
 

@@ -1,5 +1,5 @@
 class_name GrabAttack
-extends Node
+extends EnemyAttack
 
 ## Agarre de un enemigo: las reglas, la red y la víctima. La anatomía (animación, huesos de la
 ## presa, tabla de tiempos) la pone el [GrabRig] de su modelo, que le encuentra [Enemy]; esto no
@@ -40,10 +40,6 @@ enum Phase {
 	ENDING, ## Rematando o soltando, ya sin vuelta atrás.
 }
 
-@export var enemy: Enemy
-## Metros desde el origen del enemigo hasta los pies de la víctima. La alineación desplaza al
-## enemigo lo que sobre o falte hasta dejarla sobre el hueso del cuerpo de la presa.
-@export var reach: float = 2.2
 ## Segundos desde que termina un agarre hasta poder empezar otro.
 @export var cooldown: float = 3.0
 ## Segundos de mordisco antes de rematar: la ventana de rescate.
@@ -61,6 +57,7 @@ var _cooldown_left: float = 0.0
 var _rescue_damage: float = 0.0
 ## Se incrementa en cada agarre: un temporizador de mordisco de un agarre anterior no vale.
 var _serial: int = 0
+var _resolved: bool = false
 
 
 ## Escucha el daño del enemigo (el rescate) y su retirada, y espera a que [Enemy] termine de
@@ -98,12 +95,6 @@ func get_victim() -> Player:
 ## Devuelve [code]true[/code] si el modelo trae un [GrabRig] utilizable.
 func has_rig() -> bool:
 	return _rig != null and _rig.is_valid()
-
-
-## Devuelve [code]true[/code] si [param target] está al alcance del agarre.
-func is_in_reach(target: Player) -> bool:
-	return enemy != null and target != null \
-		and enemy.global_position.distance_to(target.global_position) <= reach
 
 
 ## Devuelve [code]true[/code] si ahora mismo podría empezar un agarre sobre [param target]: con
@@ -182,6 +173,7 @@ func _begin(victim_path: NodePath, aligned: Transform3D) -> void:
 	_serial += 1
 	_victim = get_node_or_null(victim_path) as Player
 	_rescue_damage = 0.0
+	_resolved = false
 	phase = Phase.REACHING
 	enemy.global_transform = aligned
 	_rig.start()
@@ -303,8 +295,9 @@ func _separate_victim() -> void:
 		victim.capture.separate()
 
 
-## Suelta a la víctima si la tiene atrapada y emite [code]victim_released[/code]. Si ya la
-## decapitaron, siempre suelta sus restos: aunque la muerte aún no haya llegado a este peer.
+## Suelta a la víctima si la tiene atrapada, emite [code]victim_released[/code] y da el agarre
+## por resuelto. Si ya la decapitaron, siempre suelta sus restos: aunque la muerte aún no haya
+## llegado a este peer.
 ## Recibe: [param alive] — [code]true[/code] para soltarla viva y de pie; [code]false[/code]
 ## para soltar su cuerpo en el suelo.
 func _release_victim(alive: bool) -> void:
@@ -317,6 +310,7 @@ func _release_victim(alive: bool) -> void:
 	else:
 		victim.capture.release()
 	victim_released.emit(victim, not as_remains)
+	_resolve(victim, as_remains)
 
 
 ## Corta el agarre en este peer: suelta a la víctima como esté (viva o sus restos), devuelve la
@@ -330,13 +324,23 @@ func _abort_locally() -> void:
 	_end()
 
 
-## Da el agarre por terminado: olvida a la víctima, arranca el enfriamiento y emite
-## [code]grab_finished[/code].
+## Da el agarre por terminado: lo resuelve sin muerte si nadie lo resolvió antes, olvida a la
+## víctima, arranca el enfriamiento y emite [code]grab_finished[/code].
 func _end() -> void:
+	_resolve(get_victim(), false)
 	phase = Phase.IDLE
 	_victim = null
 	_cooldown_left = cooldown
 	grab_finished.emit()
+
+
+## Emite una sola vez, en el servidor, [code]attack_resolved[/code] sin daño y con [param killed].
+func _resolve(victim: Player, killed: bool) -> void:
+	if _resolved:
+		return
+	_resolved = true
+	if multiplayer.is_server():
+		attack_resolved.emit(victim, false, killed)
 
 
 ## Devuelve [code]true[/code] si la víctima existe y no está muerta.

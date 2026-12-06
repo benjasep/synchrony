@@ -1,7 +1,9 @@
 class_name AIDebugOverlay
 extends Node3D
 
-## Vista de depuración de la IA (F10): sentidos, camino, creencias y búsqueda de cada enemigo.
+## Vista de depuración de la IA (F10): sentidos, camino, creencias y búsqueda de cada enemigo,
+## quién lo observa, y del etéreo la sintonía, el haz, la hundida, la regla de costo, el anillo de
+## emergencia y el rumbo.
 
 const VISUAL_LAYER: int = Statics.BODY_VISUAL_LAYER
 const RESCAN_SECONDS: float = 1.0
@@ -14,6 +16,8 @@ const POST_HEIGHT: float = 1.2
 const LINES_PRIORITY: int = 3
 const LABEL_FONT_SIZE: int = 30
 const ESCAPE_NOTICE_SECONDS: float = 3.0
+const HEADING_ARROW_LENGTH: float = 2.0
+const CALL_TOPICS: Array[StringName] = [EnemyMemory.BELIEF_PULSE, EnemyMemory.BELIEF_BLACKOUT]
 
 const SIGHT_COLOR: Color = Color(0.3, 1.0, 0.4)
 const TOUCH_COLOR: Color = Color(0.2, 0.9, 1.0)
@@ -36,6 +40,8 @@ const SEARCH_COLOR: Color = Color(0.3, 0.95, 1.0)
 const VISITED_COLOR: Color = Color(0.3, 0.95, 1.0, 0.45)
 const CANDIDATE_COLOR: Color = Color(1.0, 1.0, 1.0)
 const UNREACHABLE_COLOR: Color = Color(1.0, 0.3, 0.25)
+const EMERGE_COLOR: Color = Color(0.85, 0.5, 1.0)
+const OBSERVED_COLOR: Color = Color(1.0, 0.95, 0.55)
 
 var _enemy_ids: Array[int] = []
 var _rescan_left: float = 0.0
@@ -203,11 +209,13 @@ func _draw_enemy(enemy: Enemy) -> void:
 			_draw_senses(brain.senses)
 		if brain.locomotion:
 			_draw_path(brain.locomotion)
+		_draw_observers(enemy)
 	if brain.memory:
 		_draw_memory(brain.memory)
 	var investigate: InvestigateState = brain.current_state as InvestigateState
 	if investigate:
 		_draw_search(investigate)
+	_draw_ethereal(brain)
 	_add_label(_describe(enemy, brain), enemy.global_position + Vector3.UP * LABEL_HEIGHT,
 		LABEL_COLOR, LABEL_FONT_SIZE)
 
@@ -243,6 +251,7 @@ func _describe(enemy: Enemy, brain: EnemyBrain) -> String:
 		if is_escape_notice_visible(enemy):
 			lines.append("¡ESCAPADA POR HUECO! (%d)"
 				% memory.count(EnemyMemory.EVENT_ESCAPED_THROUGH_PASSAGE))
+	lines.append_array(_describe_ethereal(enemy, brain))
 	var walker: NavLocomotion = brain.locomotion as NavLocomotion
 	if walker:
 		var phase: String = ""
@@ -354,7 +363,13 @@ func _draw_route(memory: EnemyMemory, belief: EnemyBelief, color: Color) -> void
 
 ## Dibuja la búsqueda de Investigar: candidatos, puntos visitados y el punto hacia el que va.
 func _draw_search(investigate: InvestigateState) -> void:
-	var query: SpotQuery = investigate.get_last_query()
+	_draw_spot_search(investigate.get_last_query(), investigate.get_visited_points(),
+		investigate.has_search_point(), investigate.get_search_point())
+
+
+## Dibuja los candidatos de [param query], los puntos visitados y el punto hacia el que va.
+func _draw_spot_search(query: SpotQuery, visited: PackedVector3Array, has_point: bool,
+		point: Vector3) -> void:
 	if query:
 		var best: float = 0.0
 		var worst: float = INF
@@ -370,10 +385,9 @@ func _draw_search(investigate: InvestigateState) -> void:
 				else CANDIDATE_COLOR
 			color.a = lerpf(0.12, 0.6, weight)
 			_add_cross(candidate.position, lerpf(0.06, 0.22, weight), color)
-	for point: Vector3 in investigate.get_visited_points():
-		_add_cross(point, 0.25, VISITED_COLOR)
-	if investigate.has_search_point():
-		var point: Vector3 = investigate.get_search_point()
+	for visited_point: Vector3 in visited:
+		_add_cross(visited_point, 0.25, VISITED_COLOR)
+	if has_point:
 		var ground: Vector3 = point + Vector3.UP * GROUND_LIFT
 		var size: float = 0.2
 		var corners: Array[Vector3] = [ground + Vector3(size, 0.0, 0.0),
@@ -382,6 +396,93 @@ func _draw_search(investigate: InvestigateState) -> void:
 		for i: int in corners.size():
 			_add_line(corners[i], corners[(i + 1) % corners.size()], SEARCH_COLOR)
 		_add_line(ground, ground + Vector3.UP * POST_HEIGHT * 0.5, SEARCH_COLOR)
+
+
+## Dibuja una línea desde quien observa al enemigo hasta el punto de su cuerpo que ve.
+func _draw_observers(enemy: Enemy) -> void:
+	for child: Node in enemy.get_children():
+		var sense: ObservedSense = child as ObservedSense
+		if not sense or not sense.is_observed() or not sense.get_observer():
+			continue
+		var seen: Vector3 = sense.get_seen_point()
+		_add_line(sense.get_observer().origin, seen, OBSERVED_COLOR)
+		_add_line(seen + Vector3(0.0, -0.15, 0.0), seen + Vector3(0.0, 0.15, 0.0), OBSERVED_COLOR)
+
+
+## Dibuja lo del etéreo: sus llamadas con el rumbo, el anillo de emergencia y la búsqueda.
+func _draw_ethereal(brain: EnemyBrain) -> void:
+	if brain.memory:
+		for topic: StringName in CALL_TOPICS:
+			var call_belief: EnemyBelief = brain.memory.get_belief(topic)
+			if call_belief:
+				_draw_call(call_belief)
+	var answer: AnswerCallState = brain.current_state as AnswerCallState
+	if answer:
+		_draw_emergence(answer)
+	var search: SearchState = brain.current_state as SearchState
+	if search:
+		_draw_spot_search(search.get_last_query(), search.get_visited_points(),
+			search.has_search_point(), search.get_search_point())
+
+
+## Dibuja una llamada y, si la tiene, la flecha de su rumbo.
+func _draw_call(call_belief: EnemyBelief) -> void:
+	var kind: Statics.StimulusKind = Statics.StimulusKind.PULSE \
+		if call_belief.topic == EnemyMemory.BELIEF_PULSE else Statics.StimulusKind.UNSTABLE_LIGHT
+	var color: Color = _faded(get_stimulus_color(kind), call_belief.certainty)
+	_add_marker(call_belief.position, color)
+	var direction: Vector3 = call_belief.get_direction()
+	if direction.length_squared() > 0.0:
+		var from: Vector3 = call_belief.position + Vector3.UP * 0.3
+		_add_arrow(from, from + direction * HEADING_ARROW_LENGTH, color)
+		_add_label("rumbo", from + direction * HEADING_ARROW_LENGTH, color, LABEL_FONT_SIZE)
+
+
+## Dibuja el anillo de emergencia de la llamada que atiende y el punto elegido.
+func _draw_emergence(answer: AnswerCallState) -> void:
+	var center: Vector3 = answer.get_call_center() + Vector3.UP * GROUND_LIFT
+	_add_circle(center, answer.get_ring_inner(), EMERGE_COLOR)
+	_add_circle(center, answer.get_ring_outer(), EMERGE_COLOR)
+	if answer.has_emerge_point():
+		var point: Vector3 = answer.get_emerge_point()
+		_add_marker(point, EMERGE_COLOR)
+		_add_line(center, point + Vector3.UP * GROUND_LIFT, EMERGE_COLOR)
+
+
+## Devuelve las líneas de la etiqueta del etéreo: sintonía, haz, hundida y la última regla de
+## costo.
+func _describe_ethereal(enemy: Enemy, brain: EnemyBrain) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	var ethereal: EtherealLocomotion = brain.locomotion as EtherealLocomotion
+	var attunement: EtherealAttunement = ethereal.attunement if ethereal else null
+	if not attunement:
+		attunement = enemy.get_node_or_null(^"Attunement") as EtherealAttunement
+	if attunement:
+		lines.append("sintonía %s %.2f" % [make_bar(attunement.value), attunement.value])
+	if ethereal and ethereal.is_lit():
+		lines.append("ILUMINADO · velocidad ×%.2f" % ethereal.get_speed_multiplier())
+	if ethereal and ethereal.is_sinking():
+		lines.append("%s %d%%" % [ethereal.get_sink_phase_name(),
+			roundi(ethereal.get_phase_progress() * 100.0)])
+	for state_name: StringName in brain.get_state_names():
+		var answer: AnswerCallState = brain.get_state(state_name) as AnswerCallState
+		if answer and answer.last_method != AnswerCallState.Method.NONE:
+			lines.append(_describe_decision(answer))
+			break
+	return lines
+
+
+## Devuelve la última decisión de la regla de costo de [param answer].
+func _describe_decision(answer: AnswerCallState) -> String:
+	var times: String = "flotar %.1f s · hundirse %.1f s" % [answer.last_float_time,
+		answer.last_sink_time]
+	if answer.last_redirected:
+		return "costo: cambia dónde emerge (%s)" % times
+	if answer.last_method == AnswerCallState.Method.SINK:
+		return "costo: se hunde (%s)" % times
+	if answer.last_sink_blocked:
+		return "costo: flota, no puede hundirse (%s)" % times
+	return "costo: flota (%s)" % times
 
 
 ## Dibuja el contorno de un hueco.

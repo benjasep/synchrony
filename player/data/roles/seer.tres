@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="4_body"]
 [ext_resource type="Resource" path="res://player/data/echo_vision.tres" id="5_echo"]
 [ext_resource type="Script" uid="uid://cs37o40wpba4" path="res://player/data/proficiency/card_deck_proficiency.gd" id="6_deck"]
-[ext_resource type="Resource" path="res://player/data/normal_vision.tres" id="7_normal"]
+[ext_resource type="Resource" path="res://player/data/seer_normal_vision.tres" id="7_normal"]
 
 [sub_resource type="Resource" id="Resource_deck_expert"]
 script = ExtResource("6_deck")

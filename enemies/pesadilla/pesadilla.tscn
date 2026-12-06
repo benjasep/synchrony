@@ -207,8 +207,8 @@ disabled = true
 [node name="Health" parent="." index="2"]
 max_health = 300.0
 
-[node name="Combat" parent="." index="3" node_paths=PackedStringArray("grab")]
-grab = NodePath("../Grab")
+[node name="Combat" parent="." index="3" node_paths=PackedStringArray("finisher")]
+finisher = NodePath("../Grab")
 
 [node name="HitReaction" parent="." index="5" node_paths=PackedStringArray("grab")]
 grab = NodePath("../Grab")

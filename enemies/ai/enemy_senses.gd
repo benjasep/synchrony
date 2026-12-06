@@ -131,7 +131,8 @@ func get_facing() -> Vector3:
 
 ## Devuelve [code]true[/code] si ve ahora a [param player].
 func check_sight(player: Player) -> bool:
-	if not enemy or not is_instance_valid(player) or not player.is_inside_tree():
+	if not enemy or sight_range <= 0.0 or not is_instance_valid(player) \
+			or not player.is_inside_tree():
 		return false
 	var eye: Vector3 = get_eye_position()
 	var target: Vector3 = _get_sight_point(player)

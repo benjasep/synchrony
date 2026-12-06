@@ -83,7 +83,7 @@ func _verify_level_1_layout(level: Node) -> void:
 	for child: Node in level.get_node("SpawnPoints").get_children():
 		var spawn: Marker3D = child as Marker3D
 		_check("la Pesadilla está fuera del alcance del punto %s" % spawn.name,
-			enemy.global_position.distance_to(spawn.global_position) > brain.combat.melee.reach)
+			enemy.global_position.distance_to(spawn.global_position) > brain.combat.basic_attack.reach)
 	for house: String in ["root_casa4", "root_casa10"]:
 		var door: Node3D = level.get_node("StaticBody3D/Nivel/RootNivel/%s/casa/Door_Frame" % house) as Node3D
 		for side: float in [-1.0, 1.0]:

@@ -196,11 +196,12 @@ func get_flat_distance_to(point: Vector3) -> float:
 	return offset.length()
 
 
-## Devuelve [code]true[/code] si no debe moverse: retirado o atacando.
+## Devuelve [code]true[/code] si no debe moverse: retirado o con un ataque en curso que no le
+## deja moverse.
 func is_suspended() -> bool:
 	if not enemy or enemy.is_retreated:
 		return true
-	return combat != null and combat.is_busy()
+	return combat != null and combat.blocks_movement()
 
 
 ## Devuelve hacia dónde mira el modelo, en planta y normalizado.
