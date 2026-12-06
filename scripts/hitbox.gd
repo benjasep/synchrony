@@ -10,6 +10,7 @@ extends Area3D
 ## aplicado: con la hitbox (lo que distingue una rodilla de la otra, que comparten zona), el daño
 ## final y el causante. [code]HealthComponent.damaged[/code] solo lleva la zona.
 signal hit_received(hitbox: Hitbox, amount: float, source: Node)
+signal impacted(hitbox: Hitbox, point: Vector3, direction: Vector3)
 
 ## Es una máscara: 16 = capa 5, la de hitboxes, que mira el rayo del disparo. No puede ser la 4
 ## de [Enemy]: esa caja de movimiento envuelve las hitboxes y se tragaría el tiro.
@@ -73,3 +74,8 @@ func receive_hit(amount: float, damage_types: int, source: Node = null) -> bool:
 	# Después del daño: quien escuche ve ya su efecto (la muerte y la retirada, si la hubo).
 	hit_received.emit(self, final_amount, source)
 	return true
+
+
+## Emite [code]impacted[/code] en este peer: el aviso cosmético de un impacto con daño.
+func show_impact(point: Vector3, direction: Vector3) -> void:
+	impacted.emit(self, point, direction)

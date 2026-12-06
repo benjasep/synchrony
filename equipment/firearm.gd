@@ -208,6 +208,10 @@ func _play_fire_effects(origin: Vector3, end: Vector3, hitbox_path: NodePath, zo
 		damage_dealt: float) -> void:
 	if Debug.combat_debug:
 		Debug.combat_debug.add_shot(origin, end, hitbox_path, zone, damage_dealt)
+	if damage_dealt > 0.0 and not hitbox_path.is_empty():
+		var hitbox: Hitbox = get_node_or_null(hitbox_path) as Hitbox
+		if hitbox:
+			hitbox.show_impact(end, (end - origin).normalized())
 
 
 ## Crea o libera el rayo de depuración al cambiar el modo debug de combate.

@@ -22,6 +22,8 @@ extends Node
 ## [code]reaction[/code] de una [Hitbox].
 
 @export var tree: AnimationTree
+## Efecto que salpica en el mundo donde un impacto hace daño; vacío, ninguno.
+@export var impact_effect: PackedScene
 
 @export_group("Árbol")
 ## [AnimationNodeOneShot] en modo ADD por los que se alternan las reacciones: nombres de nodos
@@ -177,6 +179,37 @@ func _get_input_names(slot: int) -> PackedStringArray:
 	for i: int in transition.get_input_count():
 		names.append(transition.get_input_name(i))
 	return names
+
+
+## Salpica [code]impact_effect[/code] en el mundo en [param point], con +Z contra [param direction].
+func play_impact(point: Vector3, direction: Vector3, visual_layer: int) -> Node3D:
+	if not impact_effect or not is_inside_tree():
+		return null
+	var instance: Node = impact_effect.instantiate()
+	var effect: Node3D = instance as Node3D
+	if not effect:
+		instance.free()
+		push_warning("HitReactionRig: impact_effect no es un Node3D")
+		return null
+	var parent: Node = get_tree().current_scene
+	if not parent:
+		parent = get_tree().root
+	var placement: Transform3D = Transform3D(_facing_basis(-direction), point)
+	var parent_3d: Node3D = parent as Node3D
+	if parent_3d:
+		placement = parent_3d.global_transform.affine_inverse() * placement
+	effect.transform = placement
+	Statics.force_visual_layer(effect, visual_layer)
+	parent.add_child(effect)
+	return effect
+
+
+## Devuelve una base con su +Z hacia [param forward], estable aunque apunte casi en vertical.
+static func _facing_basis(forward: Vector3) -> Basis:
+	if forward.is_zero_approx():
+		forward = Vector3.UP
+	var up: Vector3 = Vector3.UP if absf(forward.normalized().y) < 0.99 else Vector3.BACK
+	return Basis.looking_at(forward, up, true)
 
 
 ## Devuelve la ruta del parámetro [param parameter] del OneShot de [param slot].

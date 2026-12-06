@@ -69,10 +69,13 @@ func can_react() -> bool:
 ## sus hitboxes. Sin rig no escucha nada.
 func _bind() -> void:
 	_rig = enemy.hit_reaction_rig
-	if not has_rig():
+	if not _rig:
 		return
+	var animated: bool = has_rig()
 	for hitbox: Hitbox in enemy.hitboxes:
-		hitbox.hit_received.connect(_on_hit_received)
+		hitbox.impacted.connect(_on_impacted)
+		if animated:
+			hitbox.hit_received.connect(_on_hit_received)
 
 
 ## Solo servidor: ante un impacto que hizo daño, si puede reaccionar y pasó
@@ -97,6 +100,11 @@ func _on_hit_received(hitbox: Hitbox, _amount: float, _source: Node) -> void:
 func _play(reaction: StringName) -> void:
 	if can_react() and _rig.play(reaction):
 		reacted.emit(reaction)
+
+
+## En todos los peers, hace salpicar al modelo donde el disparo hizo daño, aunque esté retirado.
+func _on_impacted(_hitbox: Hitbox, point: Vector3, direction: Vector3) -> void:
+	_rig.play_impact(point, direction, enemy.get_visual_layer())
 
 
 ## Al empezar un agarre (en todos los peers), desvanece la reacción que suene.

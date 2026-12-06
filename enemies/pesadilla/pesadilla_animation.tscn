@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/hit_reaction_rig.gd" id="9_hit_reaction_rig"]
 [ext_resource type="Script" path="res://scripts/squeeze_modifier.gd" id="10_squeeze"]
 [ext_resource type="Script" path="res://scripts/squeeze_limb.gd" id="11_squeeze_limb"]
+[ext_resource type="PackedScene" path="res://enemies/pesadilla/ichor_burst.tscn" id="12_ichor"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
 animation = &"idle"
@@ -436,6 +437,7 @@ events = Array[ExtResource("6_marker")]([SubResource("Resource_event_impacto"), 
 [node name="HitReactionRig" type="Node" parent="." node_paths=PackedStringArray("tree")]
 script = ExtResource("9_hit_reaction_rig")
 tree = NodePath("../AnimationTree")
+impact_effect = ExtResource("12_ichor")
 
 [node name="Hitboxes" type="Node3D" parent="."]
 
