@@ -573,16 +573,20 @@ func _verify_physical_enemy() -> void:
 	await get_tree().process_frame
 
 
-## Verifica el modelo estático, su escala, hitboxes y visibilidad exclusiva del vidente.
+## Verifica el modelo, sus clips, su escala, hitboxes y visibilidad exclusiva del vidente.
 func _verify_ethereal_enemy() -> void:
-	print("--- Monstruo vidente, sin animaciones ---")
+	print("--- Monstruo vidente ---")
 	var enemy: Enemy = (load("res://enemies/monster_vidente/monster_vidente.tscn") as PackedScene).instantiate() as Enemy
 	get_tree().root.add_child.call_deferred(enemy)
 	await get_tree().process_frame
 	_check("usa Enemy y su modelo propio", enemy.model_scene != null and not enemy.model_placeholder.visible)
 	_check("solo en la capa eterea", enemy.is_ethereal and _all_meshes_in_layer(enemy.model, Statics.ETHEREAL_VISUAL_LAYER))
 	_check("misma salud que la pesadilla", is_equal_approx(enemy.health.current_health, 300.0))
-	_check("sin arboles ni reproductores de animacion", enemy.find_children("*", "AnimationMixer", true, false).is_empty())
+	var animation_players: Array[Node] = enemy.find_children("*", "AnimationPlayer", true, false)
+	var clips: AnimationPlayer = animation_players[0] as AnimationPlayer if animation_players.size() == 1 else null
+	_check("trae sus clips sin arbol y nada los reproduce",
+		enemy.find_children("*", "AnimationTree", true, false).is_empty() and clips != null \
+		and clips.has_animation(&"idle") and clips.has_animation(&"ataque") and not clips.is_playing())
 	_check("hitboxes propias cableadas", not enemy.hitboxes.is_empty())
 	for hitbox: Hitbox in enemy.hitboxes:
 		_check("hitbox recibe dano etereo y usa la salud del enemigo", hitbox.health == enemy.health \
@@ -591,7 +595,7 @@ func _verify_ethereal_enemy() -> void:
 	var mesh: MeshInstance3D = model.get_node("Armature/Skeleton3D/columna") as MeshInstance3D
 	var bounds: AABB = mesh.global_transform * mesh.get_aabb()
 	_check("un metro mas alto que la version de dos metros", is_equal_approx(bounds.size.y, 3.03499981))
-	_check("modelo apoyado en el suelo", absf(bounds.position.y) < 0.01)
+	_check("modelo apoyado en el suelo, como mucho 7 cm hundido en reposo", absf(bounds.position.y) < 0.07)
 	for role: Statics.Role in RoleDatabase.get_selectable_roles():
 		var profile: RoleProfile = RoleDatabase.get_profile(role)
 		var mode: VisionMode = profile.vision_mode

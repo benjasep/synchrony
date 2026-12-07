@@ -74,7 +74,7 @@ func _ready() -> void:
 ## Busca el nodo del baño en la escena raíz y usa su posición global.
 func _find_bathroom_respawn_point() -> void:
 	var bathroom_node: Node3D = get_tree().root.find_child("SM_portable_Toilet_0012", true, false) as Node3D
-	if bathroom_node and bathroom_node.is_valid_node():
+	if bathroom_node:
 		respawn_position = bathroom_node.global_position
 		print("Player: baño de respawn encontrado en %s" % respawn_position)
 	else:
