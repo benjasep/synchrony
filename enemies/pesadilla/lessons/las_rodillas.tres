@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Lesson" format=3]
+
+[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_count"]
+[ext_resource type="Script" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
+[ext_resource type="Script" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
+
+[sub_resource type="Resource" id="Resource_cuts"]
+script = ExtResource("2_count")
+events = Array[StringName]([&"carga_cortada"])
+min_count = 2
+
+[sub_resource type="Resource" id="Resource_closer"]
+script = ExtResource("4_property")
+node = NodePath("Brain/Acecho")
+properties = Dictionary[StringName, Variant]({
+&"distance_tolerance": 0.5,
+&"stalk_distance": 3.5
+})
+
+[resource]
+script = ExtResource("1_lesson")
+id = &"las_rodillas"
+trigger = SubResource("Resource_cuts")
+effects = Array[ExtResource("3_effect")]([SubResource("Resource_closer")])

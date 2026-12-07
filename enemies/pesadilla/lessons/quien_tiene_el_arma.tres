@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Lesson" format=3]
+
+[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/damage_from_one_player_condition.gd" id="2_damage"]
+[ext_resource type="Script" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
+[ext_resource type="Script" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
+[ext_resource type="Script" path="res://enemies/ai/selectors/farthest_from_firearm_target_selector.gd" id="5_selector"]
+
+[sub_resource type="Resource" id="Resource_damage"]
+script = ExtResource("2_damage")
+min_damage = 75.0
+
+[sub_resource type="Resource" id="Resource_selector"]
+script = ExtResource("5_selector")
+switch_margin = 2.0
+
+[sub_resource type="Resource" id="Resource_choose"]
+script = ExtResource("4_property")
+node = NodePath("Brain")
+properties = Dictionary[StringName, Variant]({
+&"target_selector": SubResource("Resource_selector")
+})
+
+[resource]
+script = ExtResource("1_lesson")
+id = &"quien_tiene_el_arma"
+trigger = SubResource("Resource_damage")
+effects = Array[ExtResource("3_effect")]([SubResource("Resource_choose")])

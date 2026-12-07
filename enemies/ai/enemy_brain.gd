@@ -23,6 +23,7 @@ signal state_changed(previous: StringName, current: StringName)
 @export var memory: EnemyMemory
 @export var locomotion: EnemyLocomotion
 @export var combat: EnemyCombat
+@export var learning: EnemyLearning
 
 var current_state: EnemyState = null
 

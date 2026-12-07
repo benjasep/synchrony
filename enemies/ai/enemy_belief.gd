@@ -22,6 +22,7 @@ var subject: Node3D = null
 var passage: Passage = null
 var passage_side: float = 0.0
 var passage_age: float = 0.0
+var renewable: bool = true
 
 
 ## Envejece la creencia [param delta] segundos y gasta su certeza.
@@ -45,8 +46,10 @@ func is_exhausted() -> bool:
 	return certainty <= 0.0
 
 
-## Sube la certeza hasta [param to_certainty]; nunca la baja.
+## Sube la certeza hasta [param to_certainty] si se puede renovar; nunca la baja.
 func reinforce(to_certainty: float) -> void:
+	if not renewable:
+		return
 	certainty = maxf(certainty, clampf(to_certainty, 0.0, 1.0))
 
 

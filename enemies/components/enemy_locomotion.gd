@@ -145,6 +145,13 @@ func measure_path(target: Vector3, squeeze: bool = true) -> float:
 	return enemy.global_position.distance_to(target)
 
 
+## Devuelve los puntos del camino hasta [param target], o vacío si no llega.
+func find_path(target: Vector3, squeeze: bool = true) -> PackedVector3Array:
+	if not can_reach(target, squeeze):
+		return PackedVector3Array()
+	return PackedVector3Array([enemy.global_position, target])
+
+
 ## Devuelve el punto más cercano a [param target] por el que podría moverse.
 func get_nearest_reachable_point(target: Vector3) -> Vector3:
 	return target

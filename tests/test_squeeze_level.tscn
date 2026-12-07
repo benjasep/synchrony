@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dusr6rebfe0hj" path="res://levels/greybox/passage_wall.gd" id="2_wall"]
 [ext_resource type="Script" uid="uid://d1tvolhnbqthp" path="res://scripts/passage.gd" id="3_passage"]
 [ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="4_pesadilla"]
+[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="5_lesson"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/colarse.tres" id="6_colarse"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ajhss"]
 resource_local_to_scene = true
@@ -211,3 +213,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 
 [node name="Pesadilla" parent="Enemies" index="0" unique_id=435428787 instance=ExtResource("4_pesadilla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+
+[node name="Learning" parent="Enemies/Pesadilla"]
+preloaded_lessons = Array[ExtResource("5_lesson")]([ExtResource("6_colarse")])
+
+[editable path="Enemies/Pesadilla"]

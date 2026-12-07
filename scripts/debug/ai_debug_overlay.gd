@@ -35,6 +35,7 @@ const LABEL_COLOR: Color = Color(1.0, 1.0, 1.0)
 const NOISE_STIMULUS_COLOR: Color = Color(1.0, 0.6, 0.2)
 const PULSE_STIMULUS_COLOR: Color = Color(0.4, 0.6, 1.0)
 const LIGHT_STIMULUS_COLOR: Color = Color(1.0, 1.0, 0.7)
+const FLASHLIGHT_BELIEF_COLOR: Color = Color(1.0, 0.85, 0.3)
 const GOAL_COLOR: Color = Color(0.55, 1.0, 0.8)
 const SEARCH_COLOR: Color = Color(0.3, 0.95, 1.0)
 const VISITED_COLOR: Color = Color(0.3, 0.95, 1.0, 0.45)
@@ -42,6 +43,10 @@ const CANDIDATE_COLOR: Color = Color(1.0, 1.0, 1.0)
 const UNREACHABLE_COLOR: Color = Color(1.0, 0.3, 0.25)
 const EMERGE_COLOR: Color = Color(0.85, 0.5, 1.0)
 const OBSERVED_COLOR: Color = Color(1.0, 0.95, 0.55)
+
+const AMBUSH_COLOR: Color = Color(1.0, 0.45, 0.65)
+const AMBUSH_SITE_COLOR: Color = Color(0.95, 0.2, 0.5)
+const AMBUSH_ABANDONED_COLOR: Color = Color(0.95, 0.2, 0.5, 0.4)
 
 var _enemy_ids: Array[int] = []
 var _rescan_left: float = 0.0
@@ -212,10 +217,12 @@ func _draw_enemy(enemy: Enemy) -> void:
 		_draw_observers(enemy)
 	if brain.memory:
 		_draw_memory(brain.memory)
+		_draw_flashlight_belief(brain.memory)
 	var investigate: InvestigateState = brain.current_state as InvestigateState
 	if investigate:
 		_draw_search(investigate)
 	_draw_ethereal(brain)
+	_draw_ambush(brain)
 	_add_label(_describe(enemy, brain), enemy.global_position + Vector3.UP * LABEL_HEIGHT,
 		LABEL_COLOR, LABEL_FONT_SIZE)
 
@@ -252,6 +259,7 @@ func _describe(enemy: Enemy, brain: EnemyBrain) -> String:
 			lines.append("¡ESCAPADA POR HUECO! (%d)"
 				% memory.count(EnemyMemory.EVENT_ESCAPED_THROUGH_PASSAGE))
 	lines.append_array(_describe_ethereal(enemy, brain))
+	lines.append_array(_describe_ambush(brain))
 	var walker: NavLocomotion = brain.locomotion as NavLocomotion
 	if walker:
 		var phase: String = ""
@@ -261,9 +269,22 @@ func _describe(enemy: Enemy, brain: EnemyBrain) -> String:
 			NavLocomotion.CrossingPhase.CROSSING:
 				phase = "cruce: cruza · "
 		lines.append("%scolarse: %s" % [phase, "sí" if walker.can_squeeze else "no"])
+	lines.append_array(_describe_learning(brain))
 	if enemy.is_retreated:
 		lines.append("RETIRADA")
 	return "\n".join(lines)
+
+
+## Devuelve la línea de la etiqueta con las lecciones aprendidas, o "ingenua" si no sabe ninguna.
+func _describe_learning(brain: EnemyBrain) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	if not brain.learning:
+		return lines
+	var names: PackedStringArray = PackedStringArray()
+	for lesson: Lesson in brain.learning.get_learned():
+		names.append(lesson.describe())
+	lines.append("aprendió: %s" % ", ".join(names) if not names.is_empty() else "ingenua")
+	return lines
 
 
 ## Dibuja el cono de vista, el círculo del tacto y una línea a cada jugador percibido.
@@ -329,6 +350,18 @@ func _draw_memory(memory: EnemyMemory) -> void:
 	var color: Color = _faded(get_source_color(trail.source), trail.certainty)
 	_add_marker(trail.position, color)
 	_draw_route(memory, trail, color)
+
+
+## Dibuja la creencia de la linterna que vio, como las demás y con su nombre.
+func _draw_flashlight_belief(memory: EnemyMemory) -> void:
+	var belief: EnemyBelief = memory.get_belief(EnemyMemory.BELIEF_FLASHLIGHT)
+	if not belief:
+		return
+	var color: Color = _faded(FLASHLIGHT_BELIEF_COLOR, belief.certainty)
+	_add_circle(belief.position + Vector3.UP * GROUND_LIFT, 0.6, color)
+	_add_line(belief.position, belief.position + Vector3.UP * POST_HEIGHT, color)
+	_add_label("linterna", belief.position + Vector3.UP * POST_HEIGHT, color, LABEL_FONT_SIZE)
+	_draw_route(memory, belief, color)
 
 
 ## Dibuja la velocidad, la predicción, el hueco, la barrera y el destino de [param belief].
@@ -657,3 +690,43 @@ func _player_name(player: Player) -> String:
 ## Devuelve [code]true[/code] en el servidor o sin peer.
 func _is_server() -> bool:
 	return multiplayer.multiplayer_peer == null or multiplayer.is_server()
+
+
+## Dibuja la Emboscada: la hipótesis, el camino predicho, el sitio, los dejados, los candidatos y
+## adónde se aparta al rendirse.
+func _draw_ambush(brain: EnemyBrain) -> void:
+	var ambush: AmbushState = brain.current_state as AmbushState
+	if not ambush or not brain.active:
+		return
+	var hypothesis: Vector3 = ambush.get_hypothesis() + Vector3.UP * GROUND_LIFT
+	_add_circle(hypothesis, 0.8, AMBUSH_COLOR)
+	_add_circle(hypothesis, 0.4, AMBUSH_COLOR)
+	_add_line(hypothesis, hypothesis + Vector3.UP * POST_HEIGHT, AMBUSH_COLOR)
+	_add_line(ambush.get_path_origin() + Vector3.UP * GROUND_LIFT, hypothesis, AMBUSH_COLOR)
+	_draw_spot_search(ambush.get_last_query(), PackedVector3Array(), false, Vector3.ZERO)
+	for abandoned: Vector3 in ambush.get_abandoned_sites():
+		_add_cross(abandoned, 0.35, AMBUSH_ABANDONED_COLOR)
+	if ambush.has_site():
+		var site: Vector3 = ambush.get_site()
+		_add_marker(site, AMBUSH_SITE_COLOR)
+		_add_line(site + Vector3.UP * POST_HEIGHT, hypothesis + Vector3.UP * POST_HEIGHT,
+			AMBUSH_SITE_COLOR)
+	if (ambush.get_phase() == AmbushState.Phase.GIVING_UP \
+			or ambush.get_phase() == AmbushState.Phase.ASIDE) and ambush.has_withdraw_point():
+		var withdraw: Vector3 = ambush.get_withdraw_point()
+		_add_marker(withdraw, AMBUSH_COLOR)
+		_add_line(brain.enemy.global_position + Vector3.UP * GROUND_LIFT,
+			withdraw + Vector3.UP * GROUND_LIFT, AMBUSH_COLOR)
+
+
+## Devuelve las líneas de la etiqueta de la Emboscada: fase, respaldo y cuánto la ven.
+func _describe_ambush(brain: EnemyBrain) -> PackedStringArray:
+	var lines: PackedStringArray = PackedStringArray()
+	var ambush: AmbushState = brain.current_state as AmbushState
+	if not ambush or not brain.active:
+		return lines
+	lines.append("emboscada: %s%s" % [ambush.get_phase_name(),
+		" · respaldo" if ambush.used_fallback() else ""])
+	lines.append("la ven %.1f / %.1f s · reubicada %d" % [ambush.get_seen_seconds(),
+		ambush.seen_seconds, ambush.get_relocations()])
+	return lines

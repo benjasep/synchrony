@@ -30,6 +30,20 @@
 [ext_resource type="Script" path="res://enemies/ai/conditions/attacking_condition.gd" id="29_attacking"]
 [ext_resource type="Script" path="res://enemies/ai/conditions/target_reachable_condition.gd" id="30_target_reachable"]
 [ext_resource type="Script" path="res://enemies/ai/conditions/belief_certainty_condition.gd" id="31_belief_certainty"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_learning.gd" id="32_learning"]
+[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="40_lesson"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/colarse.tres" id="41_colarse"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/quien_tiene_el_arma.tres" id="42_quien_tiene_el_arma"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/las_rodillas.tres" id="43_las_rodillas"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/la_luz_delata.tres" id="44_la_luz_delata"]
+[ext_resource type="Script" path="res://enemies/ai/observed_sense.gd" id="45_observed"]
+[ext_resource type="Script" path="res://enemies/ai/observer_source.gd" id="46_observer_source"]
+[ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="47_flashlights"]
+[ext_resource type="Script" path="res://enemies/ai/light_sense.gd" id="48_light_sense"]
+[ext_resource type="Script" path="res://enemies/ai/states/ambush_state.gd" id="60_ambush"]
+[ext_resource type="Script" path="res://enemies/ai/observers/player_eyes_observer_source.gd" id="63_player_eyes"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/target_within_condition.gd" id="64_target_within"]
+[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/el_arma_duele.tres" id="66_el_arma_duele"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pesadilla"]
 size = Vector3(1.9, 1.8, 1.5)
@@ -83,7 +97,7 @@ conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_stal
 
 [sub_resource type="Resource" id="Resource_cond_certainty_spent"]
 script = ExtResource("31_belief_certainty")
-topics = Array[StringName]([&"rastro", &"ruido"])
+topics = Array[StringName]([&"rastro", &"ruido", &"linterna"])
 below = 0.05
 
 [sub_resource type="Resource" id="Resource_cond_weak_spot_hit"]
@@ -191,6 +205,34 @@ memory_event = &"carga_cortada"
 [sub_resource type="Resource" id="Resource_selector"]
 script = ExtResource("11_closest")
 
+[sub_resource type="Resource" id="Resource_lec_flashlights"]
+script = ExtResource("47_flashlights")
+
+[sub_resource type="Resource" id="Resource_emb_player_eyes"]
+script = ExtResource("63_player_eyes")
+
+[sub_resource type="Resource" id="Resource_emb_cond_prey_close"]
+script = ExtResource("64_target_within")
+distance = 4.0
+
+[sub_resource type="Resource" id="Resource_emb_cond_strike"]
+script = ExtResource("26_all_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_emb_cond_prey_close"), SubResource("Resource_cond_target_reachable")])
+
+[sub_resource type="Resource" id="Resource_emb_t_strike"]
+script = ExtResource("9_transition")
+from = &"Emboscada"
+to = &"Carga"
+condition = SubResource("Resource_emb_cond_strike")
+priority = 20
+
+[sub_resource type="Resource" id="Resource_emb_t_give_up"]
+script = ExtResource("9_transition")
+from = &"Emboscada"
+to = &"Patrulla"
+condition = SubResource("Resource_cond_finished")
+priority = 10
+
 [node name="Pesadilla" node_paths=PackedStringArray("squeeze_collision") instance=ExtResource("1_base")]
 model_scene = ExtResource("2_model")
 squeeze_collision = NodePath("SqueezeCollision")
@@ -223,6 +265,7 @@ enemy = NodePath("..")
 combat = NodePath("../Combat")
 forward = Vector3(-1, 0, 0)
 midline_offset = Vector3(0, 0, 0.27)
+can_squeeze = false
 
 [node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("6_senses")
@@ -230,29 +273,32 @@ enemy = NodePath("..")
 eye_height = 1.1
 forward = Vector3(-1, 0, 0)
 
-[node name="Memory" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion")]
+[node name="Memory" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion", "lit_sense")]
 script = ExtResource("7_memory")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
 combat = NodePath("../Combat")
 locomotion = NodePath("../Locomotion")
+lit_sense = NodePath("../Iluminada")
 
-[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat")]
+[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat", "learning")]
 script = ExtResource("8_brain")
 initial_state = &"Patrulla"
-transitions = Array[ExtResource("9_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_low_health"), SubResource("Resource_t_return"), SubResource("Resource_t_patrol_stalk"), SubResource("Resource_t_patrol_investigate"), SubResource("Resource_t_investigate_stalk"), SubResource("Resource_t_investigate_patrol"), SubResource("Resource_t_investigate_give_up"), SubResource("Resource_t_stalk_patrol"), SubResource("Resource_t_stalk_investigate"), SubResource("Resource_t_stalk_charge"), SubResource("Resource_t_charge_stalk"), SubResource("Resource_t_charge_cut")])
+transitions = Array[ExtResource("9_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_low_health"), SubResource("Resource_t_return"), SubResource("Resource_t_patrol_stalk"), SubResource("Resource_t_patrol_investigate"), SubResource("Resource_t_investigate_stalk"), SubResource("Resource_t_investigate_patrol"), SubResource("Resource_t_investigate_give_up"), SubResource("Resource_t_stalk_patrol"), SubResource("Resource_t_stalk_investigate"), SubResource("Resource_t_stalk_charge"), SubResource("Resource_t_charge_stalk"), SubResource("Resource_t_charge_cut"), SubResource("Resource_emb_t_strike"), SubResource("Resource_emb_t_give_up")])
 target_selector = SubResource("Resource_selector")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
 memory = NodePath("../Memory")
 locomotion = NodePath("../Locomotion")
 combat = NodePath("../Combat")
+learning = NodePath("../Learning")
 
 [node name="Patrulla" type="Node" parent="Brain"]
 script = ExtResource("12_patrol")
 
 [node name="Investigar" type="Node" parent="Brain"]
 script = ExtResource("13_investigate")
+focus_topics = Array[StringName]([&"rastro", &"ruido", &"linterna"])
 
 [node name="Acecho" type="Node" parent="Brain"]
 script = ExtResource("14_stalk")
@@ -262,3 +308,33 @@ script = ExtResource("15_charge")
 
 [node name="Retirada" type="Node" parent="Brain"]
 script = ExtResource("16_retreat")
+
+[node name="Learning" type="Node" parent="." node_paths=PackedStringArray("enemy", "brain")]
+script = ExtResource("32_learning")
+lessons = Array[ExtResource("40_lesson")]([ExtResource("41_colarse"), ExtResource("42_quien_tiene_el_arma"), ExtResource("43_las_rodillas"), ExtResource("44_la_luz_delata"), ExtResource("66_el_arma_duele")])
+enemy = NodePath("..")
+brain = NodePath("../Brain")
+
+[node name="Iluminada" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("45_observed")
+enemy = NodePath("..")
+sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_lec_flashlights")])
+body_points = PackedVector3Array(-1, 1.1, 0.27, -0.4, 1, 0.27, 0.2, 0.9, 0.27, 0.7, 0.8, 0.27)
+
+[node name="Linternas" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "lit_sense")]
+script = ExtResource("48_light_sense")
+sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_lec_flashlights")])
+enemy = NodePath("..")
+senses = NodePath("../Senses")
+memory = NodePath("../Memory")
+lit_sense = NodePath("../Iluminada")
+
+[node name="Visto" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("45_observed")
+enemy = NodePath("..")
+sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_emb_player_eyes")])
+body_points = PackedVector3Array(-0.8, 1, 0.27, -0.4, 1.25, 0.27, 0.1, 1.55, 0.27, 0.7, 1.2, 0.27, -0.1, 0.6, 0.27)
+
+[node name="Emboscada" type="Node" parent="Brain" node_paths=PackedStringArray("watched")]
+script = ExtResource("60_ambush")
+watched = NodePath("../../Visto")

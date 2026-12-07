@@ -27,6 +27,10 @@ const MIN_HEARING_INTERVAL: float = 0.25
 const MIN_PREDICTION_SPEED: float = 0.2
 const PASSAGE_VERTICAL_MARGIN: float = 1.0
 
+const EVENT_WOUNDED_WHILE_LIT: StringName = &"herida_iluminada"
+const BELIEF_FLASHLIGHT: StringName = &"linterna"
+const BELIEF_AMBUSH: StringName = &"emboscada"
+
 @export var enemy: Enemy
 @export var senses: EnemySenses
 @export var combat: EnemyCombat
@@ -73,6 +77,9 @@ const PASSAGE_VERTICAL_MARGIN: float = 1.0
 @export var remembers_calls: bool = false
 ## Segundos que tarda en agotarse la certeza de una llamada.
 @export var call_lifetime: float = 40.0
+
+@export_group("Iluminada")
+@export var lit_sense: ObservedSense
 
 var last_stimulus: Stimulus = null
 var last_stimulus_usec: int = 0
@@ -228,9 +235,10 @@ func get_beliefs() -> Array[EnemyBelief]:
 	return list
 
 
-## Sostiene este frame la creencia sobre [param topic] para que no pierda certeza.
+## Sostiene este frame la creencia sobre [param topic] para que no pierda certeza, si se puede
+## renovar.
 func hold(topic: StringName) -> void:
-	if _beliefs.has(topic):
+	if _beliefs.has(topic) and _beliefs[topic].renewable:
 		_holds[topic] = Engine.get_physics_frames()
 
 
@@ -750,6 +758,8 @@ func _on_enemy_damaged(amount: float, zone: Statics.HitZone, source: Node) -> vo
 	var player: Player = source as Player
 	if player and player.data:
 		damage_by_player[player.data.id] = damage_by_player.get(player.data.id, 0.0) + amount
+	if lit_sense and lit_sense.is_observed():
+		bump(EVENT_WOUNDED_WHILE_LIT)
 
 
 ## Cuenta los golpes que conecta y las presas que mata.
@@ -763,3 +773,28 @@ func _on_attack_resolved(_target: Player, hit: bool, killed: bool) -> void:
 ## Devuelve [code]true[/code] en el servidor o sin peer.
 func _is_server() -> bool:
 	return multiplayer.multiplayer_peer == null or multiplayer.is_server()
+
+
+## Devuelve adónde habrá llegado lo que describe [param belief] en [param horizon] segundos,
+## como mucho a [param max_distance] metros, cortado antes de los muros y sobre su malla.
+func project_belief(belief: EnemyBelief, horizon: float, max_distance: float) -> Vector3:
+	if not belief:
+		return enemy.global_position if enemy else Vector3.ZERO
+	var origin: Vector3 = belief.position
+	var raw: Vector3 = origin
+	var speed: float = belief.get_speed()
+	if speed >= MIN_PREDICTION_SPEED:
+		raw = origin + belief.get_direction() * minf(speed * maxf(horizon, 0.0), max_distance)
+	return _snap_to_mesh(_cut_at_wall(origin, raw))
+
+
+## Mueve la creencia sobre [param topic] a [param position] con [param velocity], sin tocar su
+## certeza, su vida ni su edad.
+func relocate(topic: StringName, position: Vector3, velocity: Vector3) -> void:
+	var belief: EnemyBelief = get_belief(topic)
+	if not belief:
+		return
+	belief.position = position
+	belief.velocity = _flatten(velocity)
+	_invalidate(topic)
+	belief_updated.emit(belief)

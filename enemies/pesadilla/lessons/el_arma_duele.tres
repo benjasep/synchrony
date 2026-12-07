@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="Lesson" format=3]
+
+[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_event_count"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="3_transition"]
+[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="4_condition"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/all_of_condition.gd" id="5_all_of"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/time_in_state_condition.gd" id="6_time_in_state"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/armed_near_target_condition.gd" id="7_armed_near"]
+
+[sub_resource type="Resource" id="Resource_trigger"]
+script = ExtResource("2_event_count")
+events = Array[StringName]([&"ahuyentada", &"retirada_voluntaria"])
+min_count = 2
+
+[sub_resource type="Resource" id="Resource_stalk_time"]
+script = ExtResource("6_time_in_state")
+min_seconds = 1.0
+max_seconds = 1.0
+
+[sub_resource type="Resource" id="Resource_armed_near"]
+script = ExtResource("7_armed_near")
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_ambush_ready"]
+script = ExtResource("5_all_of")
+conditions = Array[ExtResource("4_condition")]([SubResource("Resource_stalk_time"), SubResource("Resource_armed_near")])
+
+[sub_resource type="Resource" id="Resource_stalk_ambush"]
+script = ExtResource("3_transition")
+from = &"Acecho"
+to = &"Emboscada"
+condition = SubResource("Resource_ambush_ready")
+priority = 15
+
+[resource]
+script = ExtResource("1_lesson")
+id = &"el_arma_duele"
+trigger = SubResource("Resource_trigger")
+transitions = Array[ExtResource("3_transition")]([SubResource("Resource_stalk_ambush")])
