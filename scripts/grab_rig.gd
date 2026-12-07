@@ -175,29 +175,30 @@ func _on_mixer_applied() -> void:
 	_advance(playback.get_current_node(), playback.get_current_play_position())
 
 
-## Dispara los eventos entre la posición del frame anterior y [param position]. Si el estado
+## Dispara los eventos entre la posición del frame anterior y [param play_position]. Si el estado
 ## cambió, antes cierra el anterior hasta donde llegó (sus eventos pendientes, si el clip acabó
 ## entre dos frames) y emite [code]hold_started[/code] al entrar en [code]hold_state[/code].
-## Recibe: [param state] — estado actual de la sub-máquina; [param position] — segundos dentro
-## de ese estado.
-func _advance(state: StringName, position: float) -> void:
+## Recibe: [param state] — estado actual de la sub-máquina; [param play_position] — segundos
+## dentro de ese estado.
+func _advance(state: StringName, play_position: float) -> void:
 	if state != _last_state:
 		if _last_state != &"":
 			# Lo que avanzó el árbol este frame, menos lo que ya lleva el estado
 			# nuevo, es lo que le faltó al anterior: llega al final si acabó por
 			# sí solo y se queda donde estaba si se le sacó con travel().
 			var elapsed: float = get_process_delta_time()
-			_emit_between(_last_state, _last_position, _last_position + maxf(elapsed - position, 0.0))
+			_emit_between(_last_state, _last_position,
+					_last_position + maxf(elapsed - play_position, 0.0))
 		_last_state = state
 		_last_position = -1.0
 		if state == hold_state:
 			hold_started.emit()
-	if position < _last_position:
+	if play_position < _last_position:
 		# Un bucle que dio la vuelta.
 		_emit_between(state, _last_position, INF)
 		_last_position = -1.0
-	_emit_between(state, _last_position, position)
-	_last_position = position
+	_emit_between(state, _last_position, play_position)
+	_last_position = play_position
 
 
 ## Emite, en orden de tiempo, los eventos de [param state] con tiempo en

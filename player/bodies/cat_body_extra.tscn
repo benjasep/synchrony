@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://6ai0s1xwniqe" path="res://scripts/locomotion_animator.gd" id="2_animator"]
 [ext_resource type="AnimationLibrary" uid="uid://dfxuh3r88lytt" path="res://player/bodies/cat_animations.tres" id="3_animations"]
 [ext_resource type="Script" uid="uid://cnih30bdw25q7" path="res://player/bodies/player_body.gd" id="4_body"]
+[ext_resource type="Script" uid="uid://cxyo6q43dh040" path="res://player/bodies/head_aim_modifier.gd" id="5_aim"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_forcejeo"]
 animation = &"forcejeo"
@@ -47,11 +48,12 @@ states/locomotion/node = SubResource("AnimationNodeBlendSpace1D_locomotion")
 states/locomotion/position = Vector2(360, 100)
 transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTransition_start"), "locomotion", "forcejeo", SubResource("AnimationNodeStateMachineTransition_locomotion_forcejeo"), "forcejeo", "locomotion", SubResource("AnimationNodeStateMachineTransition_forcejeo_locomotion")]
 
-[node name="CatBody" type="Node3D" unique_id=1 node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree")]
+[node name="CatBody" type="Node3D" unique_id=1 node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree", "head_aim")]
 script = ExtResource("4_body")
 skeleton = NodePath("Model/Armature/Skeleton3D")
 skinned_mesh = NodePath("Model/Armature/Skeleton3D/Torso")
 animation_tree = NodePath("AnimationTree")
+head_aim = NodePath("Model/Armature/Skeleton3D/HeadAim")
 
 [node name="Model" parent="." unique_id=2071890739 instance=ExtResource("1_model")]
 transform = Transform3D(-0.237, 0, 0, 0, 0.237, 0, 0, 0, -0.237, 0, 0, 0)
@@ -81,6 +83,9 @@ bones/28/rotation = Quaternion(-1.8805832e-07, 4.1438582e-08, 0.5866137, 0.80986
 bones/29/rotation = Quaternion(1.1458721e-07, -2.1623835e-08, 0.0038798735, 0.9999925)
 bones/30/rotation = Quaternion(-1.8000443e-07, -5.143636e-08, -0.58807784, 0.8088043)
 bones/31/rotation = Quaternion(1.1459459e-07, 2.164023e-08, -0.003879882, 0.9999925)
+
+[node name="HeadAim" type="SkeletonModifier3D" parent="Model/Armature/Skeleton3D" unique_id=1583920474]
+script = ExtResource("5_aim")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1583920471]
 libraries/ = ExtResource("3_animations")

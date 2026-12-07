@@ -621,11 +621,11 @@ func _cut_at_wall(from: Vector3, to: Vector3) -> Vector3:
 func _snap_to_mesh(point: Vector3) -> Vector3:
 	if not locomotion:
 		return point
-	var snapped: Vector3 = locomotion.get_nearest_reachable_point(point)
+	var snapped_point: Vector3 = locomotion.get_nearest_reachable_point(point)
 	var lift: Vector3 = Vector3.UP * trail_ray_height
-	if not _cast_trail_ray(point + lift, snapped + lift).is_empty():
+	if not _cast_trail_ray(point + lift, snapped_point + lift).is_empty():
 		return point
-	return snapped
+	return snapped_point
 
 
 ## Lanza un rayo contra el mundo de [param from] a [param to].

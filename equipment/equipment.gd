@@ -9,6 +9,9 @@ extends Node3D
 signal equipped(player: Player)
 signal unequipped(player: Player)
 signal used
+## Carga restante (0..1) mientras el item está en mano. La base solo la declara: la emiten las
+## subclases con estado ([Flashlight]) y la consume el HUD, que se conecta al item empuñado.
+@warning_ignore("unused_signal")
 signal charge_changed(ratio: float)
 
 @export var tag: Statics.EquipmentTag = Statics.EquipmentTag.NONE
@@ -18,6 +21,9 @@ signal charge_changed(ratio: float)
 
 var wielder: Player = null
 var proficiency: ProficiencyProfile = null
+const GRAVITY: float = 9.8
+var velocity_y: float = 0.0
+
 
 
 ## Comprueba si el rol de [param player] puede empuñar este item según su competencia.
@@ -130,3 +136,13 @@ func _on_equipped() -> void:
 ## asignado, para poder quitarle los modificadores que le aplicó el item.
 func _on_unequipped() -> void:
 	pass
+	
+
+func _physics_process(delta: float) -> void:
+	# Aplicar gravedad
+	velocity_y -= GRAVITY * delta
+	position.y += velocity_y * delta
+	# Límite: no bajar de 0
+	if position.y <= 0.0:
+		position.y = 0.0
+		velocity_y = 0.0

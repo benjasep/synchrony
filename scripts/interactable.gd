@@ -10,10 +10,17 @@ signal interacted(player: Player)
 
 ## Es una máscara: 4 = capa 3, la única que mira el rayo de [InteractionComponent].
 const INTERACTION_LAYER: int = 4
+const GRAVITY: float = 9.8
+var velocity_y: float = 0.0
+
 
 @export var prompt: String = "Interactuar"
 @export var enabled: bool = true
 @export var is_local_only: bool = false
+## Cae hasta la base de su contenedor. Solo los items soltados (que nacen elevados sobre los
+## pies del jugador) caen; un pickup colocado por el nivel nace donde va y se queda ahí, sin
+## hundirse en la geometría: el altar de la capilla tiene el suyo a un metro del suelo.
+@export var falls: bool = false
 
 
 ## Fuerza la capa de interacción y anula la máscara de colisión, sin fiarse de la escena.
@@ -36,3 +43,14 @@ func can_interact(player: Player) -> bool:
 ## Recibe: [param player] — quien interactúa.
 func perform(player: Player) -> void:
 	interacted.emit(player)
+	
+func _physics_process(delta: float) -> void:
+	if not falls:
+		return
+	# Aplicar gravedad
+	velocity_y -= GRAVITY * delta
+	position.y += velocity_y * delta
+	# Límite: no bajar de 0
+	if position.y <= 0.0:
+		position.y = 0.0
+		velocity_y = 0.0

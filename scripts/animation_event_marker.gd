@@ -30,11 +30,11 @@ static func get_events_between(markers: Array[AnimationEventMarker], state: Stri
 	return names
 
 
-## Devuelve el tiempo de [param event] sobre [param state] en [param markers], o [code]-1[/code]
-## si no está.
+## Devuelve el tiempo de [param event_name] sobre [param state] en [param markers], o
+## [code]-1[/code] si no está.
 static func find_time(markers: Array[AnimationEventMarker], state: StringName,
-		event: StringName) -> float:
+		event_name: StringName) -> float:
 	for marker: AnimationEventMarker in markers:
-		if marker and marker.animation == state and marker.event == event:
+		if marker and marker.animation == state and marker.event == event_name:
 			return marker.time
 	return -1.0

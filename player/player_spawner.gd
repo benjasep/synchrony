@@ -164,14 +164,18 @@ func _get_roster() -> Array[Statics.PlayerData]:
 	return roster
 
 
-## Genera en todos los peers un item soltado; solo en el servidor.
-func spawn_pickup(scene_path: String, state: Dictionary, drop_transform: Transform3D) -> void:
+## Genera en todos los peers un item soltado; solo en el servidor. [param falls] distingue un
+## item que cae (el soltado, que nace elevado sobre los pies) de uno que el nivel ya deja
+## colocado (un objetivo de misión): el segundo se queda donde lo puso su marcador.
+func spawn_pickup(scene_path: String, state: Dictionary, drop_transform: Transform3D,
+		falls: bool = false) -> void:
 	if not multiplayer.is_server() or scene_path.is_empty():
 		return
 	pickups_spawner.spawn({
 		"scene_path": scene_path,
 		"state": state,
 		"transform": drop_transform,
+		"falls": falls,
 	})
 
 
@@ -207,6 +211,7 @@ func _spawn_pickup(spawn_data: Variant) -> Node:
 		push_error("pickup_scene no es un EquipmentPickup")
 		return null
 	pickup.setup(dict.get("scene_path", ""), dict.get("state", {}))
+	pickup.falls = bool(dict.get("falls", false))
 	pickup.transform = dict.get("transform", Transform3D.IDENTITY)
 	return pickup
 

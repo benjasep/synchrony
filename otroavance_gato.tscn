@@ -1,0 +1,6 @@
+[gd_scene load_steps=3 format=3]
+
+; Versión actualizada del gato con la malla texturizada (assets/gatoTexturizado/avanceFinalGato.glb).
+
+[ext_resource type="PackedScene" path="res://assets/gatoTexturizado/avanceFinalGato.glb" id="1_model"]
+[node name="otroavanceGato" instance=ExtResource("1_model")]

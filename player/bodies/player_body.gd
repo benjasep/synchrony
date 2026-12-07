@@ -4,9 +4,11 @@ extends Node3D
 ## Contrato del cuerpo visible de un jugador: va en la raíz del envoltorio del modelo
 ## ([code]cat_body.tscn[/code]) y es lo único que el resto del juego sabe de él. [Player] lo
 ## guarda al instanciar el [code]body_scene[/code] del rol y le pide el forcejeo;
-## [CaptureComponent] le pide los restos cuando una decapitación lo parte. Ni [GrabAttack] ni
-## [Player] saben qué cuerpo es: si el [code]body_scene[/code] no es un [PlayerBody] (la cápsula
-## de referencia), no hay forcejeo ni restos y todo sigue igual que sin él.
+## [CaptureComponent] le pide los restos cuando una decapitación lo parte, y por
+## [code]set_aim()[/code] le pasa hacia dónde mira el jugador: la cabeza visible lo sigue. Ni
+## [GrabAttack] ni [Player] saben qué cuerpo es: si el [code]body_scene[/code] no es un
+## [PlayerBody] (la cápsula de referencia), no hay forcejeo ni restos ni mirada, y todo sigue
+## igual que sin él.
 ##
 ## Al entrar al árbol parte su malla skinneada en dos, cabeza y cuerpo, por islas (trozos de
 ## malla conexos, contando como uno los vértices que comparten posición): una isla va a la
@@ -89,6 +91,11 @@ class UnionFind:
 ## Hueso de la cabeza: ella y sus descendientes se separan del cuerpo.
 @export var head_bone: StringName = &"cabeza"
 
+@export_group("Mirada")
+## Modificador que hace que la cabeza siga la vista del jugador. Sin él, o sin [code]aim[/code],
+## la cabeza se queda con lo que diga la animación.
+@export var head_aim: HeadAimModifier
+
 @export_group("Estados")
 ## Ruta de los parámetros de la máquina de estados con la locomoción y el forcejeo:
 ## [code]parameters[/code] si es la raíz del árbol.
@@ -147,6 +154,16 @@ func get_split() -> MeshSplit:
 ## Devuelve [code]true[/code] mientras está en el estado de forcejeo.
 func is_struggling() -> bool:
 	return _struggling
+
+
+## Pone la cabeza a seguir la mirada del jugador. La llama [Player] al instanciar el modelo.
+## Recibe: [param body_frame] — nodo del cuerpo del jugador, el que gira con retraso;
+## [param aim] — su cámara, hacia donde mira.
+func set_aim(body_frame: Node3D, aim: Node3D) -> void:
+	if not head_aim:
+		return
+	head_aim.body = body_frame
+	head_aim.aim = aim
 
 
 ## Viaja al estado de forcejeo o vuelve a la locomoción. Con el árbol apagado (el cuerpo del
