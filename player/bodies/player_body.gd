@@ -103,6 +103,8 @@ class UnionFind:
 @export var locomotion_state: StringName = &"locomotion"
 ## Estado mientras algo lo tiene atrapado.
 @export var struggle_state: StringName = &"forcejeo"
+## Hueso que sostiene el revólver durante la recarga.
+@export var reload_hand_bone: StringName = &"manoD"
 
 @export_group("Restos")
 ## Nodos que solo se ven en la pieza de la cabeza de los restos (el muñón del cuello).
@@ -129,12 +131,15 @@ var body_mesh: MeshInstance3D = null
 
 var _split: MeshSplit = null
 var _struggling: bool = false
+var _reload_hand: int = -1
 
 
 ## Parte la malla y oculta los nodos que solo existen en los restos. Corre al añadirse bajo
 ## [code]Player.body[/code], antes de que [Player] fuerce la capa visual de cuerpos: así esa capa
 ## llega también a la malla nueva de la cabeza.
 func _ready() -> void:
+	if skeleton:
+		_reload_hand = skeleton.find_bone(reload_hand_bone)
 	for node: Node3D in head_remains_only + body_remains_only:
 		if node:
 			node.hide()
@@ -174,6 +179,20 @@ func set_struggling(enabled: bool) -> void:
 	var playback: AnimationNodeStateMachinePlayback = _get_playback()
 	if playback:
 		playback.travel(struggle_state if enabled else locomotion_state)
+
+
+## Mezcla el gesto con el paso actual y lo posa en la fracción de recarga indicada.
+func set_reload_pose(progress: float, weight: float) -> void:
+	if animation_tree and animation_tree.has_animation(&"recarga"):
+		animation_tree.set(&"parameters/locomotion/tiempo/seek_request", progress)
+		animation_tree.set(&"parameters/locomotion/gesto/blend_amount", weight)
+
+
+## Posición de la pata que sujeta el arma en el mundo.
+func get_reload_grip_position(fallback: Vector3) -> Vector3:
+	if _reload_hand < 0:
+		return fallback
+	return skeleton.to_global(skeleton.get_bone_global_pose(_reload_hand).origin)
 
 
 ## Copia el cuerpo en dos piezas, cabeza y cuerpo, con la pose actual del esqueleto congelada.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3]
 
 ; Cuerpo del gato con la malla texturizada (assets/gatoTexturizado/avanceFinalGato.glb), como
 ; alternativa a cat_body.tscn. Mismo contrato (PlayerBody), mismas animaciones
@@ -9,29 +9,7 @@
 [ext_resource type="AnimationLibrary" path="res://player/bodies/cat_animations.tres" id="3_animations"]
 [ext_resource type="Script" uid="uid://cnih30bdw25q7" path="res://player/bodies/player_body.gd" id="4_body"]
 [ext_resource type="Script" uid="uid://cxyo6q43dh040" path="res://player/bodies/head_aim_modifier.gd" id="5_aim"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_caminar"]
-animation = &"caminar"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_correr"]
-animation = &"correr"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
-min_space = 0.0
-max_space = 8.0
-value_label = "m/s"
-blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
-blend_point_0/pos = 0.0
-blend_point_0/name = &"0"
-blend_point_1/node = SubResource("AnimationNodeAnimation_caminar")
-blend_point_1/pos = 1.3
-blend_point_1/name = &"1"
-blend_point_2/node = SubResource("AnimationNodeAnimation_correr")
-blend_point_2/pos = 2.6
-blend_point_2/name = &"2"
+[ext_resource type="AnimationNodeBlendTree" path="res://player/bodies/cat_locomotion.tres" id="6_locomotion"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_forcejeo"]
 animation = &"forcejeo"
@@ -46,7 +24,7 @@ xfade_time = 0.2
 xfade_time = 0.2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_root"]
-states/locomotion/node = SubResource("AnimationNodeBlendSpace1D_locomotion")
+states/locomotion/node = ExtResource("6_locomotion")
 states/locomotion/position = Vector2(360, 100)
 states/forcejeo/node = SubResource("AnimationNodeAnimation_forcejeo")
 states/forcejeo/position = Vector2(600, 100)
@@ -72,11 +50,11 @@ root_node = NodePath("../Model/CatBody")
 tree_root = SubResource("AnimationNodeStateMachine_root")
 anim_player = NodePath("../AnimationPlayer")
 root_node = NodePath("../Model/CatBody")
-parameters/locomotion/blend_position = 0.0
 
 [node name="LocomotionAnimator" type="Node" parent="." node_paths=PackedStringArray("tree", "tracked")]
 script = ExtResource("2_animator")
 tree = NodePath("../AnimationTree")
 tracked = NodePath("..")
+blend_parameter = &"parameters/locomotion/marcha/blend_position"
 
 [editable path="Model"]

@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Genera las animaciones del gato (idle, caminar, correr, forcejeo) en
+## Genera las animaciones del gato (idle, caminar, correr, forcejeo y recarga) en
 ## player/bodies/cat_animations.tres, la AnimationLibrary de cat_body.tscn.
 ##
 ##   "$GODOT" --headless --path . --script res://player/bodies/cat_animations_generator.gd
@@ -123,6 +123,7 @@ func _initialize() -> void:
 	# copia de idle hasta que se haga la animación real. Ya existe para que el estado del árbol
 	# y su clip estén en su sitio: cambiarlo será tocar solo esta línea.
 	library.add_animation(&"forcejeo", _build(IDLE_LENGTH, _idle_pose))
+	library.add_animation(&"recarga", _build_reload())
 	# Una librería nueva se guarda sin uid: se conserva el del archivo que se sobrescribe.
 	var uid: int = ResourceLoader.get_resource_uid(OUTPUT_PATH)
 	var error: Error = ResourceSaver.save(library, OUTPUT_PATH)
@@ -214,6 +215,45 @@ func _measure(body: Node3D) -> void:
 
 func _rest_origin(bone: StringName) -> Vector3:
 	return _skeleton.get_bone_global_rest(_skeleton.find_bone(bone)).origin
+
+
+## El tiempo del clip va de 0 a 1 para que el arma pueda posarlo según su progreso.
+## Cada Vector3 describe un brazo en grados: elevación, giro hacia el centro y flexión del codo.
+func _build_reload() -> Animation:
+	var clip: Animation = Animation.new()
+	clip.length = 1.0
+	for bone: StringName in [&"brazoD", &"antebrazoD", &"brazoI", &"antebrazoI", &"cabeza"]:
+		var track: int = clip.add_track(Animation.TYPE_ROTATION_3D)
+		clip.track_set_path(track, NodePath("%s:%s" % [SKELETON_PATH, bone]))
+		clip.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
+	# Recoge el revólver hacia el pecho y busca con la pata libre junto a la cadera.
+	_reload_key(clip, 0.00, Vector3(47, 21, 59), Vector3(0, 0, 12), 0.0)
+	_reload_key(clip, 0.22, Vector3(34, 52, 91), Vector3(-16, 51, 73), 1.0)
+	# Acerca la pata izquierda y da un toque corto al costado del revólver.
+	_reload_key(clip, 0.45, Vector3(34, 52, 91), Vector3(14, 39, 74), 1.0)
+	_reload_key(clip, 0.60, Vector3(36, 56, 95), Vector3(55, 60, 65), 1.0)
+	_reload_key(clip, 0.69, Vector3(42, 52, 87), Vector3(61, 62, 63), 0.85)
+	_reload_key(clip, 0.80, Vector3(35, 45, 94), Vector3(25, 42, 72), 0.55)
+	_reload_key(clip, 1.00, Vector3(47, 21, 59), Vector3(0, 0, 12), 0.0)
+	return clip
+
+
+func _reload_key(clip: Animation, time: float, right_arm: Vector3, left_arm: Vector3,
+		focus: float) -> void:
+	var pose: Pose = Pose.new()
+	pose.turn(&"brazoD", _forward, 70.0)
+	pose.turn(&"brazoD", _right, right_arm.x)
+	pose.turn(&"brazoD", _up, right_arm.y)
+	pose.turn(&"antebrazoD", _up, right_arm.z)
+	pose.turn(&"brazoI", _forward, -70.0)
+	pose.turn(&"brazoI", _right, left_arm.x)
+	pose.turn(&"brazoI", _up, -left_arm.y)
+	pose.turn(&"antebrazoI", _up, -left_arm.z)
+	pose.turn(&"cabeza", _right, -13.0 * focus)
+	pose.turn(&"cabeza", _forward, 5.0 * focus)
+	for track: int in clip.get_track_count():
+		var bone: StringName = clip.track_get_path(track).get_subname(0)
+		clip.rotation_track_insert_key(track, time, _to_local(bone, pose.rotations[bone]))
 
 
 ## Muestrea pose_at(t) a FPS y la convierte en una Animation en bucle.

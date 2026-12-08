@@ -113,6 +113,16 @@ func is_local_player() -> bool:
 	return is_multiplayer_authority()
 
 
+## El dueño inicia el mismo gesto en las copias del revólver que sigue empuñado.
+@rpc("authority", "call_local", "reliable")
+func play_firearm_reload(slot: int) -> void:
+	if not inventory or is_captured() or (health and health.is_dead):
+		return
+	var firearm: Firearm = inventory.active_item as Firearm
+	if firearm and slot >= 0 and inventory.get_item_index(firearm) == slot:
+		firearm.start_reload()
+
+
 ## Devuelve [code]true[/code] si algo lo tiene atrapado.
 func is_captured() -> bool:
 	return capture != null and capture.is_captured()
@@ -356,6 +366,8 @@ func _show_live_body(shown: bool) -> void:
 ## Activa o desactiva el movimiento, la interacción, el uso de items y el ratón.
 func _set_controls_enabled(enabled: bool) -> void:
 	var is_owner: bool = is_multiplayer_authority()
+	if not enabled and inventory and inventory.active_item is Firearm:
+		(inventory.active_item as Firearm).cancel_reload()
 	if movement:
 		movement.set_physics_process(enabled and is_owner)
 	if interaction:

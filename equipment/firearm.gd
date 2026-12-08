@@ -40,7 +40,9 @@ var in_magazine: int = 0
 var reserve_ammo: int = 40
 
 var _cooldown_left: float = 0.0
-var _is_reloading: bool = false
+var _reload_duration: float = 0.0
+var _reload_elapsed: float = 0.0
+var _model_rest: Transform3D
 var _debug_aim: FirearmDebugAim = null
 
 
@@ -54,6 +56,8 @@ class ShotResult:
 ## Llena el cargador y escucha el modo debug de combate.
 func _ready() -> void:
 	in_magazine = magazine_size
+	if model:
+		_model_rest = model.transform
 	Debug.combat_debug_toggled.connect(_on_combat_debug_toggled)
 
 
@@ -79,7 +83,7 @@ func _on_equipped() -> void:
 func _on_unequipped() -> void:
 	if wielder and wielder.view:
 		wielder.view.remove_modifier(SWAY_SOURCE)
-	_is_reloading = false
+	cancel_reload()
 	_update_debug_aim(false)
 
 
@@ -90,7 +94,7 @@ func get_muzzle_position() -> Vector3:
 
 ## Dispara, o recarga si el cargador está vacío.
 func use() -> void:
-	if not is_equipped() or _cooldown_left > 0.0 or _is_reloading:
+	if not is_equipped() or _cooldown_left > 0.0 or _reload_duration > 0.0:
 		return
 	if in_magazine <= 0:
 		reload()
@@ -115,27 +119,83 @@ func alt_use() -> void:
 	reload()
 
 
-## Espera el tiempo de recarga y pasa balas de la reserva al cargador.
+## Solo el dueño comprueba su munición e inicia la recarga en todos los peers.
 func reload() -> void:
-	if _is_reloading or in_magazine >= magazine_size or reserve_ammo <= 0:
+	if not is_equipped() or not wielder.is_local_player() or _reload_duration > 0.0:
 		return
-	_is_reloading = true
-	await get_tree().create_timer(base_reload_time * _get_reload_multiplier()).timeout
-	if not is_instance_valid(self):
+	if in_magazine >= magazine_size or reserve_ammo <= 0:
+		return
+	wielder.play_firearm_reload.rpc(wielder.inventory.get_item_index(self))
+
+
+func start_reload() -> void:
+	_reload_elapsed = 0.0
+	_reload_duration = maxf(0.001, base_reload_time * _get_reload_multiplier())
+
+
+func cancel_reload() -> void:
+	if _reload_duration <= 0.0:
+		return
+	_reload_duration = 0.0
+	if model:
+		model.transform = _model_rest
+	if wielder.player_body:
+		wielder.player_body.set_reload_pose(0.0, 0.0)
+
+
+## Al terminar el gesto solo el dueño transfiere munición, igual que al disparar.
+func _finish_reload() -> void:
+	cancel_reload()
+	if not wielder.is_local_player():
+		_align_with_paw(0.0, Basis.IDENTITY)
 		return
 	var needed: int = magazine_size - in_magazine
 	var loaded: int = mini(needed, reserve_ammo)
 	in_magazine += loaded
 	reserve_ammo -= loaded
-	_is_reloading = false
 	ammo_changed.emit(in_magazine, reserve_ammo)
 	reloaded.emit()
 
 
-## Descuenta el cooldown entre disparos.
+## El revólver, las patas y la transferencia de munición comparten el reloj de la recarga.
 func _process(delta: float) -> void:
 	if _cooldown_left > 0.0:
 		_cooldown_left = maxf(_cooldown_left - delta, 0.0)
+	if _reload_duration > 0.0:
+		_reload_elapsed += delta
+		if _reload_elapsed >= _reload_duration:
+			_finish_reload()
+		else:
+			_pose_reload(_reload_elapsed / _reload_duration)
+	elif is_equipped() and not wielder.is_local_player():
+		_align_with_paw(0.0, Basis.IDENTITY)
+
+
+func _pose_reload(progress: float) -> void:
+	var weight: float = smoothstep(0.0, 0.22, progress) * (1.0 - smoothstep(0.80, 1.0, progress))
+	var cat: PlayerBody = wielder.player_body
+	if cat:
+		cat.set_reload_pose(progress, weight)
+	if not model:
+		return
+	# Inclina el arma y marca el toque de la pata antes de volver a apuntar.
+	var tap: float = smoothstep(0.58, 0.68, progress) * (1.0 - smoothstep(0.68, 0.80, progress))
+	var tilt: Basis = Basis.from_euler(Vector3(0.22 + 0.12 * tap, 0.23, 0.62 - 0.12 * tap))
+	var offset: Vector3 = Vector3(-0.09, -0.04 + 0.02 * tap, -0.04)
+	var pose: Transform3D = _model_rest * Transform3D(tilt, offset)
+	model.transform = _model_rest.interpolate_with(pose, weight)
+	if not wielder.is_local_player():
+		_align_with_paw(weight, tilt)
+
+
+## En tercera persona la empuñadura acompaña la pata al entrar y salir del gesto.
+func _align_with_paw(weight: float, tilt: Basis) -> void:
+	var cat: PlayerBody = wielder.player_body
+	if not model or not cat:
+		return
+	var aim: Transform3D = global_transform * _model_rest
+	var grip: Vector3 = cat.get_reload_grip_position(aim.origin)
+	model.global_transform = Transform3D(aim.basis.slerp(cat.global_basis * tilt, weight), grip)
 
 
 ## Añade a la vista del portador el temblor de su [FirearmProficiency].

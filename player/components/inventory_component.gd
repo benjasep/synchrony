@@ -260,7 +260,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"use_item"):
 		active_item.use()
-	elif Input.is_action_just_pressed(&"alt_use_item"):
+	elif event.is_action_pressed(&"reload") and active_item is Firearm:
+		(active_item as Firearm).reload()
+	elif event.is_action_pressed(&"alt_use_item"):
 		active_item.alt_use()
 	elif Input.is_action_just_pressed(&"drop_item"):
 		request_drop(get_item_index(active_item))
