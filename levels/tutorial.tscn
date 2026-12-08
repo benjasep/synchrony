@@ -1,23 +1,69 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dhpiakudwsv0s"]
 
-[ext_resource type="PackedScene" path="res://levels/greybox_level.tscn" id="1_map"]
-[ext_resource type="PackedScene" path="res://levels/level_1.tscn" id="2_next"]
+[ext_resource type="PackedScene" uid="uid://3vkq0abxiy15" path="res://levels/greybox_level.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://dq8tobeflpkwj" path="res://levels/level_1.tscn" id="2_next"]
+[ext_resource type="Script" uid="uid://c2jlrwkn2suy5" path="res://mission/revive_station.gd" id="3_ok11k"]
 
-[node name="Tutorial" instance=ExtResource("1_map")]
+[sub_resource type="NavigationMesh" id="NavigationMesh_rbh7r"]
+resource_local_to_scene = true
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+cell_size = 0.2
+cell_height = 0.1
+agent_height = 1.1
+agent_radius = 0.4
+agent_max_climb = 0.1
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_0fvvq"]
+resource_local_to_scene = true
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+cell_size = 0.2
+cell_height = 0.1
+agent_height = 1.8
+agent_radius = 1.0
+agent_max_climb = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
+
+[node name="Tutorial" unique_id=1250862307 instance=ExtResource("1_map")]
 
 [node name="MissionDirector" parent="." index="1"]
 next_level = ExtResource("2_next")
 
-[node name="TutorialInstructions" type="CanvasLayer" parent="." index="10"]
+[node name="Navigation" parent="." index="2"]
+navigation_mesh = SubResource("NavigationMesh_rbh7r")
+
+[node name="TutorialInstructions" type="CanvasLayer" parent="." index="10" unique_id=1133303583]
 layer = 2
 
-[node name="Instructions" type="Label" parent="TutorialInstructions"]
+[node name="Instructions" type="Label" parent="TutorialInstructions" index="0" unique_id=1168843693]
+anchors_preset = 10
 anchor_right = 1.0
 offset_top = 16.0
 offset_bottom = 70.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-text = "TUTORIAL\nRecoge los dos informes y el carnet. Luego reúnete con tu equipo en la extracción."
+text = "TUTORIAL
+Recoge los dos informes y el carnet. Luego reúnete con tu equipo en la extracción."
 horizontal_alignment = 1
+
+[node name="EnemyNavigation" parent="." index="12"]
+navigation_mesh = SubResource("NavigationMesh_0fvvq")
+
+[node name="Area3D" type="Area3D" parent="." index="13" unique_id=1111649839 node_paths=PackedStringArray("respawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.128597)
+script = ExtResource("3_ok11k")
+respawn_point = NodePath("../Marker3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1651227991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5560045, 0)
+shape = SubResource("BoxShape3D_a1n5f")
+
+[node name="Marker3D" type="Marker3D" parent="." index="14" unique_id=1856463494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.007462)
