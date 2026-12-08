@@ -41,11 +41,12 @@ func can_be_equipped_by(player: Player) -> bool:
 ## Empuña el item: cachea la competencia del portador (único cruce item × rol, así no hay
 ## lookups por frame), muestra el modelo, lo pasa a la capa de viewmodel, llama a
 ## [code]_on_equipped()[/code] y emite [code]equipped[/code].
-## Recibe: [param player] — quien lo empuña.
+## [param player] lo empuña y [param play_sound] permite el sonido si cambia de portador.
 ## Devuelve: [code]false[/code], sin efectos, si [param player] no puede equiparlo.
-func equip(player: Player) -> bool:
+func equip(player: Player, play_sound: bool = true) -> bool:
 	if not can_be_equipped_by(player):
 		return false
+	var was_equipped: bool = wielder == player
 	wielder = player
 	proficiency = player.profile.get_proficiency(tag)
 	if model:
@@ -55,6 +56,8 @@ func equip(player: Player) -> bool:
 	# capa 1 se lo tragaría el post-proceso y empuñaría un item invisible.
 	Statics.force_visual_layer(self, Statics.VIEWMODEL_VISUAL_LAYER)
 	_on_equipped()
+	if play_sound and not was_equipped:
+		_play_equip_sound()
 	equipped.emit(player)
 	return true
 
@@ -135,6 +138,11 @@ func alt_use() -> void:
 ## Gancho para subclases, llamado por [code]equip()[/code] con portador y competencia ya
 ## asignados y antes de emitir [code]equipped[/code].
 func _on_equipped() -> void:
+	pass
+
+
+## Gancho para el sonido de empuñar. La recogida puede equipar el item con su propio sonido.
+func _play_equip_sound() -> void:
 	pass
 
 

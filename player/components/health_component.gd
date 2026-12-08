@@ -10,6 +10,8 @@ signal health_changed(current: float, maximum: float)
 ## las reglas de punto débil lo escuchan a él y no a [code]health_changed[/code], que no sabe
 ## dónde entró el tiro.
 signal damaged(amount: float, zone: Statics.HitZone, source: Node)
+## Se emite en todos los peers cuando un impacto quita vida.
+signal hit_received
 signal died
 signal revived
 
@@ -39,7 +41,7 @@ func configure(profile: RoleProfile) -> void:
 func apply_damage(amount: float, source: Node = null, zone: Statics.HitZone = Statics.HitZone.CUERPO) -> void:
 	if not multiplayer.is_server() or is_dead or amount <= 0.0:
 		return
-	_set_health.rpc(maxf(current_health - amount, 0.0))
+	_set_health.rpc(maxf(current_health - amount, 0.0), true)
 	# Antes de morir, para que quien escuche la zona vea el impacto que mató.
 	damaged.emit(amount, zone, source)
 	if current_health <= 0.0:
@@ -48,12 +50,12 @@ func apply_damage(amount: float, source: Node = null, zone: Statics.HitZone = St
 
 ## Mata en el acto, sin pasar por [code]damaged[/code]: deja la vida a 0 y replica la muerte.
 ## Solo actúa en el servidor y si no estaba muerto ya.
-## Recibe: [param _source] — causante de la muerte (aún sin usar).
-func kill(_source: Node = null) -> void:
+## Si se indica un atacante en [param source], la pérdida de vida también cuenta como impacto.
+func kill(source: Node = null) -> void:
 	if not multiplayer.is_server() or is_dead:
 		return
 	if current_health > 0.0:
-		_set_health.rpc(0.0)
+		_set_health.rpc(0.0, source != null)
 	_set_dead.rpc()
 
 
@@ -78,11 +80,14 @@ func revive(health: float = 0.0) -> void:
 
 
 ## Fija la salud en todos los peers y emite [code]health_changed[/code]. Lo envía el servidor.
-## Recibe: [param value] — salud nueva, ya acotada por quien llama.
+## [param value] es la salud nueva y [param from_hit] indica que el cambio vino de un impacto.
 @rpc("authority", "call_local", "reliable")
-func _set_health(value: float) -> void:
+func _set_health(value: float, from_hit: bool = false) -> void:
+	var took_hit: bool = from_hit and value < current_health
 	current_health = value
 	health_changed.emit(current_health, max_health)
+	if took_hit:
+		hit_received.emit()
 
 
 ## Marca la muerte en todos los peers y emite [code]died[/code]. Lo envía el servidor.

@@ -20,6 +20,8 @@ signal grab_started(victim: Player)
 ## ([code]cabeza_agarrada[/code], [code]mordida[/code], [code]crujido[/code],
 ## [code]golpe_suelo[/code]): el gancho para sonidos y efectos.
 signal sequence_event(event: StringName, victim: Player)
+## Se emite en cada peer en el fotograma en que aparecen los restos de la víctima.
+signal victim_separated(victim: Player)
 ## Se emite en todos los peers al soltar a la víctima.
 ## Recibe: [param alive] — [code]false[/code] si lo que se soltó fue su cuerpo.
 signal victim_released(victim: Player, alive: bool)
@@ -291,8 +293,10 @@ func _catch_victim() -> void:
 ## [code]CaptureComponent.separate()[/code]). La muerte la decide aparte el servidor.
 func _separate_victim() -> void:
 	var victim: Player = get_victim()
-	if victim and victim.capture and victim.capture.is_captured():
+	if victim and victim.capture and victim.is_captured() and not victim.capture.has_remains():
 		victim.capture.separate()
+		if victim.capture.has_remains():
+			victim_separated.emit(victim)
 
 
 ## Suelta a la víctima si la tiene atrapada, emite [code]victim_released[/code] y da el agarre

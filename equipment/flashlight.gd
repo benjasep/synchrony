@@ -12,6 +12,7 @@ signal toggled(is_on: bool)
 const GROUP: StringName = &"flashlight"
 
 @export var light: SpotLight3D
+@export var switch_audio: AudioStreamPlayer3D
 
 @export_group("Haz")
 @export var base_range: float = 12.0
@@ -84,15 +85,18 @@ func get_charge_ratio() -> float:
 
 ## Enciende o apaga la luz y emite [code]toggled[/code]. Es un RPC a todos los peers porque
 ## la luz es estado del mundo. Ignora la orden de encender si no queda batería.
-## Recibe: [param value] — [code]true[/code] para encender.
+## [param value] indica si queda encendida y [param play_switch] si se accionó el interruptor.
 @rpc("any_peer", "call_local", "reliable")
-func set_light_state(value: bool) -> void:
+func set_light_state(value: bool, play_switch: bool = true) -> void:
 	if value and battery <= 0.0:
 		return
+	var switched: bool = is_on != value
 	is_on = value
 	_reset_flicker()
 	if light:
 		light.visible = is_on
+	if switched and play_switch and switch_audio:
+		switch_audio.play()
 	toggled.emit(is_on)
 
 
@@ -109,7 +113,7 @@ func _process(delta: float) -> void:
 
 	if battery <= 0.0:
 		if multiplayer.is_server() or is_equipped():
-			set_light_state.rpc(false)
+			set_light_state.rpc(false, false)
 		return
 
 	_process_flicker(delta)

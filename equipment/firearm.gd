@@ -13,6 +13,7 @@ const MAX_ORIGIN_OFFSET: float = 3.0
 const NO_ZONE: int = -1
 
 @export var muzzle: Node3D
+@export var sounds: SoundBank
 
 @export_group("Balística")
 ## Daño por disparo.
@@ -73,10 +74,15 @@ func set_state(state: Dictionary) -> void:
 	ammo_changed.emit(in_magazine, reserve_ammo)
 
 
-## Aplica el temblor de vista al portador y, si toca, crea el rayo de depuración.
+## Actualiza la vista del portador.
 func _on_equipped() -> void:
 	_apply_proficiency_modifiers()
 	_update_debug_aim(_wants_debug_aim())
+
+
+func _play_equip_sound() -> void:
+	if sounds:
+		sounds.play(&"equipar")
 
 
 ## Quita el temblor de vista, cancela la recarga y libera el rayo de depuración.
@@ -101,6 +107,7 @@ func use() -> void:
 		return
 
 	in_magazine -= 1
+	var last_round: bool = in_magazine == 0
 	_cooldown_left = 1.0 / maxf(fire_rate, 0.01)
 	ammo_changed.emit(in_magazine, reserve_ammo)
 
@@ -111,7 +118,7 @@ func use() -> void:
 	fired.emit(origin, direction)
 	used.emit()
 
-	_request_fire.rpc_id(Statics.SERVER_ID, origin, direction)
+	_request_fire.rpc_id(Statics.SERVER_ID, origin, direction, last_round)
 
 
 ## Recarga.
@@ -146,6 +153,8 @@ func cancel_reload() -> void:
 ## Al terminar el gesto solo el dueño transfiere munición, igual que al disparar.
 func _finish_reload() -> void:
 	cancel_reload()
+	if sounds:
+		sounds.play(&"recargar")
 	if not wielder.is_local_player():
 		_align_with_paw(0.0, Basis.IDENTITY)
 		return
@@ -213,7 +222,7 @@ func _apply_proficiency_modifiers() -> void:
 
 ## Valida en el servidor el disparo pedido y lo resuelve en el siguiente frame de física.
 @rpc("any_peer", "call_local", "reliable")
-func _request_fire(origin: Vector3, direction: Vector3) -> void:
+func _request_fire(origin: Vector3, direction: Vector3, last_round: bool) -> void:
 	if not multiplayer.is_server() or not wielder:
 		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
@@ -228,11 +237,12 @@ func _request_fire(origin: Vector3, direction: Vector3) -> void:
 	await get_tree().physics_frame
 	if not is_inside_tree() or not is_instance_valid(shooter):
 		return
-	_resolve_and_broadcast(shooter, origin, aim)
+	_resolve_and_broadcast(shooter, origin, aim, last_round)
 
 
 ## Resuelve el disparo, emite su ruido y difunde los efectos a todos los peers.
-func _resolve_and_broadcast(shooter: Player, origin: Vector3, aim: Vector3) -> void:
+func _resolve_and_broadcast(shooter: Player, origin: Vector3, aim: Vector3,
+		last_round: bool = false) -> void:
 	var shot: ShotResult = _resolve_shot(shooter, origin, aim)
 	StimulusBus.broadcast(Statics.StimulusKind.NOISE, Stimulus.CAUSE_SHOT, origin, noise_radius,
 		shooter)
@@ -241,7 +251,7 @@ func _resolve_and_broadcast(shooter: Player, origin: Vector3, aim: Vector3) -> v
 	if shot.hitbox:
 		hitbox_path = shot.hitbox.get_path()
 		zone = shot.hitbox.zone
-	_play_fire_effects.rpc(origin, shot.end, hitbox_path, zone, shot.damage)
+	_play_fire_effects.rpc(origin, shot.end, hitbox_path, zone, shot.damage, last_round)
 
 
 ## Lanza el rayo del disparo contra el mundo y las [Hitbox] y aplica el daño.
@@ -262,10 +272,12 @@ func _resolve_shot(shooter: Player, origin: Vector3, aim: Vector3) -> ShotResult
 	return shot
 
 
-## Muestra en cada peer los efectos del disparo resuelto.
+## Reproduce en cada peer los efectos visuales y el sonido del disparo resuelto.
 @rpc("authority", "call_local", "reliable")
 func _play_fire_effects(origin: Vector3, end: Vector3, hitbox_path: NodePath, zone: int,
-		damage_dealt: float) -> void:
+		damage_dealt: float, last_round: bool) -> void:
+	if sounds:
+		sounds.play(&"ultimo_disparo" if last_round else &"disparo", noise_radius)
 	if Debug.combat_debug:
 		Debug.combat_debug.add_shot(origin, end, hitbox_path, zone, damage_dealt)
 	if damage_dealt > 0.0 and not hitbox_path.is_empty():

@@ -177,6 +177,8 @@ func play_local(event: StringName, radius: float = 0.0) -> void:
 
 ## Lleva el bucle de giro a [param level] solo en este peer; se apaga solo si no se renueva.
 func set_spin_level_local(level: float) -> void:
+	if level > 0.0 and not _locked:
+		return
 	_spin_hold_left = SPIN_HOLD if level > 0.0 else 0.0
 	if sounds:
 		sounds.set_level(SPIN_EVENT, level)
@@ -188,6 +190,8 @@ func _apply_state(locked_now: bool, pins_now: int, open_now: bool, animate: bool
 	_locked = locked_now
 	_pins_set = pins_now
 	_open = open_now
+	if not _locked and _spin_hold_left > 0.0:
+		set_spin_level_local(0.0)
 	if passage:
 		passage.closed = not _open
 	_move_leaf(animate)
@@ -279,6 +283,8 @@ func _apply_size() -> void:
 		passage.depth = depth
 	if lock_point:
 		lock_point.position.x = size.x * 0.5 - LOCK_EDGE_INSET
+		if sounds:
+			sounds.position = lock_point.position
 	_set_box(doorway_shape, Vector3(size.x, size.y, depth + DOORWAY_MARGIN * 2.0))
 	_set_box(interact_shape, Vector3(size.x, size.y, depth + INTERACT_MARGIN * 2.0))
 

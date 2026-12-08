@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://bjbmfckstgb1m"]
 
 [ext_resource type="Script" uid="uid://c3y8pkc0x1mi7" path="res://player/abilities/seer_echo_ability.gd" id="1_echo"]
+[ext_resource type="AudioStream" path="res://assets/audios/poder_vidente.wav" id="2_pulse"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pulse"]
+random_pitch_semitones = 0.5
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("2_pulse")
 
 [node name="SeerEchoAbility" type="Node" unique_id=518964879]
 script = ExtResource("1_echo")
 cooldown = 6.0
 duration = 2.5
+
+[node name="Activacion" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_pulse")
+volume_db = 5.0
+
+[connection signal="activated" from="." to="Activacion" method="play"]

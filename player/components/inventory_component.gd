@@ -15,6 +15,7 @@ signal item_dropped(item: Equipment, drop_transform: Transform3D)
 const SLOT_ACTIONS: Array[StringName] = [&"slot_1", &"slot_2", &"slot_3", &"slot_4"]
 
 @export var hand_anchor: Node3D
+@export var pickup_sounds: SoundBank
 @export var max_slots: int = 4
 @export var drop_distance: float = 1.2
 @export var drop_height: float = 0.6
@@ -95,7 +96,9 @@ func add_item_from_scene(scene_path: String, state: Dictionary) -> bool:
 		return false
 	if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
 		return false
-	_apply_add.rpc(scene_path, state)
+	var mission: MissionDirector = MissionDirector.instance
+	var required_for_mission: bool = mission != null and mission.requires_item(scene_path)
+	_apply_add.rpc(scene_path, state, required_for_mission)
 	return true
 
 
@@ -138,9 +141,9 @@ func _request_drop(index: int) -> void:
 
 ## Instancia el item en todos los peers, le restaura el estado y lo empuña si no había item
 ## activo. Lo difunde el servidor desde [code]add_item_from_scene()[/code].
-## Recibe: [param scene_path] — escena del [Equipment]; [param state] — estado del item.
+## [param required_for_mission] indica si el servidor lo exige para completar la misión.
 @rpc("authority", "call_local", "reliable")
-func _apply_add(scene_path: String, state: Dictionary) -> void:
+func _apply_add(scene_path: String, state: Dictionary, required_for_mission: bool) -> void:
 	var scene: PackedScene = load(scene_path) as PackedScene
 	if not scene:
 		return
@@ -149,10 +152,10 @@ func _apply_add(scene_path: String, state: Dictionary) -> void:
 		return
 	_attach_item(item, state)
 
-	# Con las manos vacías se empuña al recogerlo: si no, habría que pulsar su
-	# tecla para ver siquiera qué se ha cogido.
 	if not active_item:
-		_apply_equip(items.size() - 1)
+		_apply_equip(items.size() - 1, false)
+	if pickup_sounds and is_owner():
+		pickup_sounds.play(&"importante" if required_for_mission else &"normal")
 
 
 ## Desequipa el item activo y empuña el indicado; emite [code]item_equipped[/code]. Si
@@ -160,13 +163,13 @@ func _apply_add(scene_path: String, state: Dictionary) -> void:
 ## anterior ya quedó desequipado. Lo difunde el servidor y también se llama en local.
 ## Recibe: [param index] — posición del item en [code]items[/code]; fuera de rango no hace nada.
 @rpc("authority", "call_local", "reliable")
-func _apply_equip(index: int) -> void:
+func _apply_equip(index: int, play_sound: bool = true) -> void:
 	if index < 0 or index >= items.size() or not player:
 		return
 	var item: Equipment = items[index]
 	if active_item and active_item != item:
 		active_item.unequip()
-	if not item.equip(player):
+	if not item.equip(player, play_sound):
 		return
 	active_item = item
 	item_equipped.emit(item)

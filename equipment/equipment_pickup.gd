@@ -33,7 +33,7 @@ func setup(equipment_scene_path: String, state: Dictionary) -> void:
 ## Devuelve: [code]true[/code] si está habilitado, contiene un item y el inventario de
 ## [param player] tiene un hueco libre.
 func can_interact(player: Player) -> bool:
-	if not super(player) or scene_path.is_empty():
+	if is_queued_for_deletion() or not super(player) or scene_path.is_empty():
 		return false
 	return player.inventory != null and player.inventory.has_free_slot()
 
@@ -43,10 +43,10 @@ func can_interact(player: Player) -> bool:
 ## rechaza, no hace nada.
 ## Recibe: [param player] — quien lo recoge.
 func perform(player: Player) -> void:
-	if not player.inventory.add_item_from_scene(scene_path, item_state):
+	if is_queued_for_deletion() or not player.inventory.add_item_from_scene(scene_path, item_state):
 		return
-	interacted.emit(player)
 	queue_free()
+	interacted.emit(player)
 
 
 ## Instancia la escena del item como hijo solo para mostrar su modelo y, si el prompt es el

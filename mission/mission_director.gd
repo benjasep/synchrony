@@ -32,6 +32,9 @@ static var instance: MissionDirector
 @export_group("Nodos")
 @export var end_screen: CanvasLayer
 @export var end_label: Label
+@export var start_audio: AudioStreamPlayer
+@export var victory_audio: AudioStreamPlayer
+@export var defeat_audio: AudioStreamPlayer
 
 ## Solo servidor: los objetos que se colocaron y dónde.
 var placements: Array[Placement] = []
@@ -45,6 +48,11 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Solo servidor: escena de cada objeto colocado → cuántas copias hay que llevar.
 var _required: Dictionary[String, int] = {}
 var _check_left: float = 0.0
+
+
+## Devuelve si la misión activa exige llevar este tipo de item a la extracción. Solo servidor.
+func requires_item(scene_path: String) -> bool:
+	return is_running and _required.has(scene_path)
 
 
 ## Se registra como [code]MissionDirector.instance[/code].
@@ -140,6 +148,15 @@ func _start() -> void:
 	is_running = true
 	_check_left = check_interval
 	set_physics_process(true)
+	if not _get_players().is_empty():
+		_play_level_start.rpc()
+
+
+## El servidor da la señal de inicio cuando ya está el equipo en este nivel.
+@rpc("authority", "call_local", "reliable")
+func _play_level_start() -> void:
+	if start_audio and not has_ended:
+		start_audio.play()
 
 
 ## Solo servidor. Elige al azar una [ExtractionZone] del mapa y la activa en todos los peers.
@@ -195,6 +212,11 @@ func _end_match(victory: bool) -> void:
 		end_label.text = VICTORY_TEXT if victory else DEFEAT_TEXT
 	if end_screen:
 		end_screen.show()
+	if start_audio:
+		start_audio.stop()
+	var result_audio: AudioStreamPlayer = victory_audio if victory else defeat_audio
+	if result_audio:
+		result_audio.play()
 	_freeze_local_player()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	match_ended.emit(victory)

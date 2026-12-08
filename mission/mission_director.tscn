@@ -1,11 +1,56 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://mission/mission_director.gd" id="1_director"]
+[ext_resource type="AudioStream" path="res://assets/audios/inicio_partida/inicio_partida.wav" id="2_inicio"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/lose.wav" id="3_derrota"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_000.ogg" id="4_campana_0"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_001.ogg" id="5_campana_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_002.ogg" id="6_campana_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_003.ogg" id="7_campana_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_004.ogg" id="8_campana_4"]
 
-[node name="MissionDirector" type="Node" node_paths=PackedStringArray("end_screen", "end_label")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_inicio"]
+random_pitch_semitones = 0.5
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("2_inicio")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_victoria"]
+random_pitch_semitones = 0.5
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("4_campana_0")
+stream_1/stream = ExtResource("5_campana_1")
+stream_2/stream = ExtResource("6_campana_2")
+stream_3/stream = ExtResource("7_campana_3")
+stream_4/stream = ExtResource("8_campana_4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_derrota"]
+random_pitch_semitones = 0.5
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("3_derrota")
+
+[node name="MissionDirector" type="Node" node_paths=PackedStringArray("end_screen", "end_label", "start_audio", "victory_audio", "defeat_audio")]
 script = ExtResource("1_director")
 end_screen = NodePath("EndScreen")
 end_label = NodePath("EndScreen/Label")
+start_audio = NodePath("Sonidos/Inicio")
+victory_audio = NodePath("Sonidos/Victoria")
+defeat_audio = NodePath("Sonidos/Derrota")
+
+[node name="Sonidos" type="Node" parent="."]
+
+[node name="Inicio" type="AudioStreamPlayer" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_inicio")
+volume_db = 6.0
+
+[node name="Victoria" type="AudioStreamPlayer" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_victoria")
+
+[node name="Derrota" type="AudioStreamPlayer" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_derrota")
+volume_db = -6.0
 
 [node name="EndScreen" type="CanvasLayer" parent="."]
 layer = 100

@@ -4,10 +4,25 @@
 [ext_resource type="Texture2D" uid="uid://cq08fqfs8a7sd" path="res://assets/texturesItems/iconFlashlight.png" id="2_r1j82"]
 
 [ext_resource type="PackedScene" uid="uid://dn4fvh11ywp3v" path="res://assets/Linterna.glb" id="3_model"]
+[ext_resource type="AudioStream" path="res://assets/audios/linterna/linterna.1.wav" id="4_switch_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/linterna/linterna.2.wav" id="5_switch_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/linterna/linterna.3.wav" id="6_switch_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/linterna/linterna.4_interruptor.wav" id="7_switch_4"]
 
-[node name="Flashlight" type="Node3D" unique_id=1556848621 node_paths=PackedStringArray("light", "model")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_interruptor"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("4_switch_1")
+stream_1/stream = ExtResource("5_switch_2")
+stream_2/stream = ExtResource("6_switch_3")
+stream_3/stream = ExtResource("7_switch_4")
+
+[node name="Flashlight" type="Node3D" unique_id=1556848621 node_paths=PackedStringArray("light", "switch_audio", "model")]
 script = ExtResource("1_flashlight")
 light = NodePath("Light")
+switch_audio = NodePath("Interruptor")
 tag = 2
 display_name = "Linterna"
 icon = ExtResource("2_r1j82")
@@ -24,3 +39,10 @@ visible = false
 light_energy = 4.0
 spot_range = 12.0
 spot_angle = 32.0
+
+[node name="Interruptor" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0, -0.18)
+stream = SubResource("AudioStreamRandomizer_interruptor")
+volume_db = -7.0
+unit_size = 1.2
+max_distance = 8.0

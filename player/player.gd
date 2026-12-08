@@ -22,6 +22,7 @@ signal equipment_changed(item: Equipment)
 @export var synchronizer: MultiplayerSynchronizer
 ## Escena del HUD de inventario.
 @export var inventory_hud_scene: PackedScene
+@export var hit_heartbeat: AudioStreamPlayer
 
 @export_group("Componentes")
 @export var movement: MovementComponent
@@ -298,6 +299,12 @@ func _connect_signals() -> void:
 		capture.separated.connect(_handle_separated)
 	if inventory:
 		inventory.item_equipped.connect(func(item: Equipment) -> void: equipment_changed.emit(item))
+
+
+## El dueño oye sus propios latidos durante la reacción al golpe.
+func _play_hit_heartbeat() -> void:
+	if hit_heartbeat and is_local_player() and not hit_heartbeat.playing:
+		hit_heartbeat.play()
 
 
 ## Retira sus restos, muestra el cuerpo vivo y le devuelve los controles.
