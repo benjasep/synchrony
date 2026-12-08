@@ -5,6 +5,7 @@ extends Node3D
 
 signal player_spawned(player: Player)
 signal all_players_spawned
+signal peer_level_loaded(peer_id: int)
 
 static var instance: PlayerSpawner
 
@@ -123,7 +124,7 @@ func _spawn_when_timeout_expires() -> void:
 	spawn_all_players(true)
 
 
-## Marca en el servidor al emisor como listo, se lo confirma e intenta generar.
+## Marca en el servidor al emisor como listo, se lo confirma, intenta generar y avisa si es nuevo.
 @rpc("any_peer", "call_local", "reliable")
 func _report_level_ready() -> void:
 	if not multiplayer.is_server():
@@ -131,10 +132,13 @@ func _report_level_ready() -> void:
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if sender_id == 0:
 		sender_id = Statics.SERVER_ID
+	var is_new: bool = not _peers_with_level.get(sender_id, false)
 	_peers_with_level[sender_id] = true
 	if sender_id != Statics.SERVER_ID:
 		_acknowledge_level_ready.rpc_id(sender_id)
 	spawn_all_players()
+	if is_new:
+		peer_level_loaded.emit(sender_id)
 
 
 ## Confirma al cliente que el servidor recibió su aviso.

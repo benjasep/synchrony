@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://levels/doors/door.tscn" id="2_door"]
+[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="3_pesadilla"]
+[ext_resource type="PackedScene" path="res://mission/extraction_zone.tscn" id="4_extraction"]
+[ext_resource type="Script" path="res://mission/objective_zone.gd" id="5_zone"]
+
+[sub_resource type="Environment" id="Environment_doors"]
+background_mode = 1
+background_color = Color(0.05, 0.06, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.5, 0.6, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.3, 0.32, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.62, 0.6, 0.56, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(20, 1, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector3(20, 1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_x"]
+size = Vector3(20.3, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_x"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(20.3, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_z"]
+size = Vector3(0.3, 3, 24.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_z"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(0.3, 3, 24.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_divider"]
+size = Vector3(9, 3, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_divider"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(9, 3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lintel"]
+size = Vector3(2, 0.6, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lintel"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(2, 0.6, 0.3)
+
+[node name="TestDoors" instance=ExtResource("1_base")]
+
+[node name="PlayerSpawner" parent="." index="0" node_paths=PackedStringArray("spawn_points")]
+spawn_points = [NodePath("../SpawnPoints/A"), NodePath("../SpawnPoints/B"), NodePath("../SpawnPoints/C")]
+debug_role = 2
+
+[node name="Environment" type="WorldEnvironment" parent="." index="5"]
+environment = SubResource("Environment_doors")
+
+[node name="Sun" type="DirectionalLight3D" parent="." index="6"]
+transform = Transform3D(0.8192, -0.4394, 0.3687, 0, 0.6428, 0.766, -0.5736, -0.6275, 0.5266, 0, 10, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Map" type="Node3D" parent="." index="7" groups=["navigation_source"]]
+
+[node name="Ground" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="North" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/North"]
+shape = SubResource("BoxShape3D_wall_x")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/North"]
+mesh = SubResource("BoxMesh_wall_x")
+
+[node name="South" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 12)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/South"]
+shape = SubResource("BoxShape3D_wall_x")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/South"]
+mesh = SubResource("BoxMesh_wall_x")
+
+[node name="West" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/West"]
+shape = SubResource("BoxShape3D_wall_z")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/West"]
+mesh = SubResource("BoxMesh_wall_z")
+
+[node name="East" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/East"]
+shape = SubResource("BoxShape3D_wall_z")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/East"]
+mesh = SubResource("BoxMesh_wall_z")
+
+[node name="DividerWest" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/DividerWest"]
+shape = SubResource("BoxShape3D_divider")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/DividerWest"]
+mesh = SubResource("BoxMesh_divider")
+
+[node name="DividerEast" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/DividerEast"]
+shape = SubResource("BoxShape3D_divider")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/DividerEast"]
+mesh = SubResource("BoxMesh_divider")
+
+[node name="Lintel" type="StaticBody3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Map/Lintel"]
+shape = SubResource("BoxShape3D_lintel")
+
+[node name="Mesh" type="MeshInstance3D" parent="Map/Lintel"]
+mesh = SubResource("BoxMesh_lintel")
+
+[node name="Puerta" parent="Map" instance=ExtResource("2_door")]
+
+[node name="Rótulo" type="Label3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0.2)
+layers = 8
+billboard = 1
+outline_size = 16
+font_size = 48
+pixel_size = 0.004
+text = "Puerta con llave
+Ganzúa en la mano (tecla 2) y clic izquierdo para forzarla
+Ratón en círculos: rápido es ruidoso y puede trabar el perno
+Si se traba, ratón quieto y teclea las flechas con WASD a tiempo
+Clic derecho para soltar"
+
+[node name="Capilla" type="Node3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+script = ExtResource("5_zone")
+tag = &"capilla"
+
+[node name="Altar" type="Marker3D" parent="Map/Capilla"]
+
+[node name="Archivo" type="Node3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -8)
+script = ExtResource("5_zone")
+tag = &"casa"
+
+[node name="Estante" type="Marker3D" parent="Map/Archivo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Caja" type="Marker3D" parent="Map/Archivo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Oficina" type="Node3D" parent="Map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+script = ExtResource("5_zone")
+tag = &"casa"
+
+[node name="Escritorio" type="Marker3D" parent="Map/Oficina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Cajón" type="Marker3D" parent="Map/Oficina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Extraction" type="Node3D" parent="." index="8"]
+
+[node name="Salida" parent="Extraction" instance=ExtResource("4_extraction")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 8)
+
+[node name="SpawnPoints" type="Node3D" parent="." index="9"]
+
+[node name="A" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+
+[node name="B" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 7)
+
+[node name="C" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 7)
+
+[node name="EnemySpawns" type="Node3D" parent="." index="10"]
+
+[node name="West" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+
+[node name="East" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+
+[node name="Back" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="Enemies" type="Node3D" parent="." index="11"]
+
+[node name="Pesadilla" parent="Enemies" instance=ExtResource("3_pesadilla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)

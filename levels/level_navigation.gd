@@ -4,20 +4,24 @@ extends NavigationRegion3D
 ## Malla de navegación del nivel para un tamaño de agente, con enlaces por los huecos del mapa.
 
 signal baked(polygon_count: int)
+signal passage_links_changed(passage: Passage)
 
 const SOURCE_GROUP: StringName = &"navigation_source"
+const EXCLUDED_GROUP: StringName = &"navigation_excluded"
 
 const PLAYER_AGENT: StringName = &"jugador"
 const LARGE_AGENT: StringName = &"pesadilla"
 
 const WALK_LAYER: int = 1
 const SQUEEZE_LAYER: int = 2
+const CLOSED_LAYER: int = 4
 const LINK_SNAP: float = 0.4
 const LINK_HEIGHT_SNAP: float = 1.0
 const LINK_STEP: float = 0.25
 const OPEN_MARGIN: float = 0.5
 const LINK_WAIT_TIMEOUT: float = 1.0
 const MESH_RESEND_FRAMES: int = 30
+const LINK_SYNC_FRAMES: int = 10
 
 enum PassageMode {
 	NONE,
@@ -33,6 +37,7 @@ class PassageLink:
 	var passage: Passage
 	var rid: RID = RID()
 	var squeezes: bool = false
+	var closed: bool = false
 	var reach: PackedFloat32Array = PackedFloat32Array()
 	var ends: PackedVector3Array = PackedVector3Array()
 
@@ -66,6 +71,7 @@ var _waiting_for_links: bool = false
 var _links_iteration: int = 0
 var _links_wait_id: int = 0
 var _map_wait_frames: int = 0
+var _changed_passages: Dictionary[Passage, int] = {}
 
 
 ## Devuelve la malla del nivel para [param wanted_agent], o [code]null[/code].
@@ -110,10 +116,12 @@ func _ready() -> void:
 		bake.call_deferred()
 
 
-## Comprueba cada frame si el mapa ya absorbió la malla y los enlaces.
+## Comprueba cada frame si el mapa ya absorbió la malla, los enlaces y sus cambios de capa.
 func _physics_process(_delta: float) -> void:
+	_flush_passage_changes()
 	if not _waiting_for_map and not _waiting_for_links:
-		set_physics_process(false)
+		if _changed_passages.is_empty():
+			set_physics_process(false)
 		return
 	if _waiting_for_map:
 		_map_wait_frames += 1
@@ -132,7 +140,9 @@ func bake() -> void:
 	_waiting_for_map = false
 	_waiting_for_links = false
 	_free_passage_links()
+	var excluded: Dictionary[CollisionObject3D, int] = _exclude_bodies()
 	bake_navigation_mesh(true)
+	_restore_bodies(excluded)
 
 
 ## Devuelve cuántos polígonos tiene la malla actual.
@@ -271,6 +281,7 @@ func _build_passage_links() -> void:
 		var link: PassageLink = PassageLink.new()
 		link.passage = passage
 		link.squeezes = mode == PassageMode.SQUEEZE
+		link.closed = passage.closed
 		for side: float in [-1.0, 1.0]:
 			var along: float = _find_link_reach(map, passage, side)
 			if along < 0.0:
@@ -284,13 +295,86 @@ func _build_passage_links() -> void:
 		NavigationServer3D.link_set_map(link.rid, map)
 		NavigationServer3D.link_set_owner_id(link.rid, passage.get_instance_id())
 		NavigationServer3D.link_set_bidirectional(link.rid, true)
-		NavigationServer3D.link_set_navigation_layers(link.rid,
-			SQUEEZE_LAYER if link.squeezes else WALK_LAYER)
+		NavigationServer3D.link_set_navigation_layers(link.rid, _get_link_layers(link))
 		NavigationServer3D.link_set_enter_cost(link.rid, squeeze_cost if link.squeezes else 0.0)
 		NavigationServer3D.link_set_start_position(link.rid, link.ends[0])
 		NavigationServer3D.link_set_end_position(link.rid, link.ends[1])
 		NavigationServer3D.link_set_enabled(link.rid, true)
 		_links[link.rid] = link
+		if not passage.closed_changed.is_connected(_on_passage_closed_changed):
+			passage.closed_changed.connect(_on_passage_closed_changed)
+
+
+## Devuelve la capa de navegación de [param link]: la de cerrado mientras su hueco lo está.
+func _get_link_layers(link: PassageLink) -> int:
+	if link.closed:
+		return CLOSED_LAYER
+	return SQUEEZE_LAYER if link.squeezes else WALK_LAYER
+
+
+## Pasa los enlaces de [param passage] a la capa de cerrado o de vuelta a la suya.
+func _on_passage_closed_changed(passage: Passage) -> void:
+	var changed: bool = false
+	for link: PassageLink in _links.values():
+		if link.passage != passage or link.closed == passage.closed:
+			continue
+		link.closed = passage.closed
+		NavigationServer3D.link_set_navigation_layers(link.rid, _get_link_layers(link))
+		changed = true
+	if changed:
+		_changed_passages[passage] = 0
+		set_physics_process(true)
+
+
+## Emite [code]passage_links_changed[/code] por cada hueco cuyo cambio ya refleja el mapa.
+func _flush_passage_changes() -> void:
+	for passage: Passage in _changed_passages.keys():
+		var frames: int = _changed_passages[passage] + 1
+		_changed_passages[passage] = frames
+		if frames < LINK_SYNC_FRAMES and not _is_passage_synced(passage):
+			continue
+		_changed_passages.erase(passage)
+		if is_instance_valid(passage):
+			passage_links_changed.emit(passage)
+
+
+## Devuelve [code]true[/code] si el mapa ya usa o deja de usar los enlaces de [param passage].
+func _is_passage_synced(passage: Passage) -> bool:
+	for link: PassageLink in _links.values():
+		if link.passage == passage and _is_link_on_its_path(link) == link.closed:
+			return false
+	return true
+
+
+## Devuelve [code]true[/code] si el camino entre los extremos de [param link] lo toma.
+func _is_link_on_its_path(link: PassageLink) -> bool:
+	var query: NavigationPathQueryParameters3D = NavigationPathQueryParameters3D.new()
+	query.map = get_navigation_map()
+	query.start_position = link.ends[0]
+	query.target_position = link.ends[1]
+	query.navigation_layers = WALK_LAYER | SQUEEZE_LAYER
+	query.metadata_flags = NavigationPathQueryParameters3D.PATH_METADATA_INCLUDE_RIDS
+	var result: NavigationPathQueryResult3D = NavigationPathQueryResult3D.new()
+	NavigationServer3D.query_path(query, result)
+	return result.path_rids.has(link.rid)
+
+
+## Saca de la capa de colisión los cuerpos que no van en la malla y devuelve sus capas.
+func _exclude_bodies() -> Dictionary[CollisionObject3D, int]:
+	var excluded: Dictionary[CollisionObject3D, int] = {}
+	for node: Node in get_tree().get_nodes_in_group(EXCLUDED_GROUP):
+		var body: CollisionObject3D = node as CollisionObject3D
+		if body:
+			excluded[body] = body.collision_layer
+			body.collision_layer = 0
+	return excluded
+
+
+## Devuelve a cada cuerpo de [param excluded] la capa que tenía.
+func _restore_bodies(excluded: Dictionary[CollisionObject3D, int]) -> void:
+	for body: CollisionObject3D in excluded:
+		if is_instance_valid(body):
+			body.collision_layer = excluded[body]
 
 
 ## Devuelve a qué distancia del muro de [param passage] empieza el cruce por el lado [param side].

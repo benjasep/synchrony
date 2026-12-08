@@ -37,6 +37,11 @@ func can_interact(player: Player) -> bool:
 	return enabled and player != null
 
 
+## Texto del aviso que ve [param _player]; las subclases lo cambian según su estado.
+func get_prompt(_player: Player) -> String:
+	return prompt
+
+
 ## Ejecuta la interacción. Solo lo llama el servidor tras validar al emisor y
 ## [code]can_interact()[/code]; las subclases lo sobrescriben. La base emite
 ## [code]interacted[/code].

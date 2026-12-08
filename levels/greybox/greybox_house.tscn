@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://mission/objective_zone.gd" id="1_zone"]
-[ext_resource type="Script" path="res://scripts/passage.gd" id="9_passage"]
+[ext_resource type="PackedScene" path="res://levels/doors/door.tscn" id="2_door"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
 albedo_color = Color(0.62, 0.6, 0.56, 1)
@@ -92,10 +92,11 @@ shape = SubResource("BoxShape3D_lintel")
 [node name="Mesh" type="MeshInstance3D" parent="Walls/Lintel"]
 mesh = SubResource("BoxMesh_lintel")
 
-[node name="Door" type="Node3D" parent="."]
+[node name="Door" parent="." instance=ExtResource("2_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
-script = ExtResource("9_passage")
 size = Vector2(2, 2.4)
+locked = false
+start_open = true
 
 [node name="ObjectiveZone" type="Node3D" parent="."]
 script = ExtResource("1_zone")

@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/doors/door.gd" id="1_door"]
+[ext_resource type="Script" path="res://levels/doors/door_interactable.gd" id="2_interact"]
+[ext_resource type="Script" path="res://scripts/passage.gd" id="3_passage"]
+[ext_resource type="Script" path="res://scripts/sound_bank.gd" id="4_sounds"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leaf"]
+albedo_color = Color(0.42, 0.38, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leaf"]
+material = SubResource("StandardMaterial3D_leaf")
+size = Vector3(1.96, 2.36, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leaf"]
+size = Vector3(1.96, 2.36, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_doorway"]
+size = Vector3(2, 2.4, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(2, 2.4, 0.5)
+
+[node name="Door" type="Node3D" node_paths=PackedStringArray("hinge", "leaf", "leaf_shape", "leaf_box", "model", "passage", "lock_point", "doorway", "doorway_shape", "interact", "interact_shape", "sounds")]
+script = ExtResource("1_door")
+hinge = NodePath("Hinge")
+leaf = NodePath("Hinge/Leaf")
+leaf_shape = NodePath("Hinge/Leaf/Collision")
+leaf_box = NodePath("Hinge/Leaf/Placeholder")
+model = NodePath("Hinge/Leaf/Model")
+passage = NodePath("Passage")
+lock_point = NodePath("LockPoint")
+doorway = NodePath("Doorway")
+doorway_shape = NodePath("Doorway/Shape")
+interact = NodePath("Interact")
+interact_shape = NodePath("Interact/Shape")
+sounds = NodePath("Sonidos")
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0.15)
+
+[node name="Leaf" type="AnimatableBody3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2, -0.03)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="Hinge/Leaf"]
+shape = SubResource("BoxShape3D_leaf")
+
+[node name="Placeholder" type="MeshInstance3D" parent="Hinge/Leaf"]
+mesh = SubResource("BoxMesh_leaf")
+
+[node name="Model" type="Node3D" parent="Hinge/Leaf"]
+
+[node name="Passage" type="Node3D" parent="."]
+script = ExtResource("3_passage")
+size = Vector2(2, 2.4)
+
+[node name="LockPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1, 0)
+
+[node name="Doorway" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 10
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Doorway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_doorway")
+
+[node name="Interact" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interact")
+prompt = "Puerta"
+
+[node name="Shape" type="CollisionShape3D" parent="Interact"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="Sonidos" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("4_sounds")
+
+[node name="trabada" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="perno" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="raspon" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="desbloqueo" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="abrir" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="cerrar" type="AudioStreamPlayer3D" parent="Sonidos"]
+
+[node name="girando" type="AudioStreamPlayer3D" parent="Sonidos"]

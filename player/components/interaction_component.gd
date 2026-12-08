@@ -76,4 +76,4 @@ func _update_target() -> void:
 	current_target = found
 	target_changed.emit(current_target)
 	if debug_show_prompt and current_target and is_owner():
-		Debug.log("[%s]" % current_target.prompt)
+		Debug.log("[%s]" % InventoryHUD.format_prompt(current_target.get_prompt(player)))

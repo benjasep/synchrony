@@ -54,6 +54,12 @@ var _cooldown_source: PlayerAbility
 var _normal_style: StyleBoxFlat
 var _active_style: StyleBoxFlat
 var _interaction: InteractionComponent
+var _widget_source: Equipment = null
+var _item_widget: ItemHUDWidget = null
+var _prompt_text: String = ""
+var _pickup_text: String = ""
+
+static var _placeholder: RegEx = RegEx.create_from_string("\\{(\\w+)\\}")
 
 
 ## Ocupa toda la pantalla pero no intercepta el ratón.
@@ -74,10 +80,8 @@ func setup(inventory: InventoryComponent, ability: PlayerAbility = null, interac
 	_inventory = inventory
 	_interaction = interaction
 	_innate_ability = ability
-	_pickup_prompt.text = _get_pickup_prompt_text()
-	_pickup_prompt.reset_size()
-	_pickup_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_pickup_prompt.position.y += 32.0
+	_pickup_text = _get_pickup_prompt_text()
+	_set_prompt_text(_pickup_text)
 	_build_styles()
 	_build_layout(inventory.max_slots)
 	inventory.item_added.connect(_on_inventory_changed)
@@ -205,6 +209,7 @@ func _refresh() -> void:
 		var is_active: bool = item != null and item == _inventory.active_item
 		_panels[i].add_theme_stylebox_override(&"panel", _active_style if is_active else _normal_style)
 	_bind_charge_source(_inventory.active_item)
+	_bind_item_widget(_inventory.active_item)
 	var item_ability: PlayerAbility = _inventory.active_item.get_ability() if _inventory.active_item else null
 	_bind_cooldown_source(item_ability if item_ability else _innate_ability)
 
@@ -259,29 +264,92 @@ func _on_charge_changed(ratio: float) -> void:
 func _on_cooldown_changed(ratio: float) -> void:
 	_cooldown_bar.value = ratio
 
+
+## Cambia el widget del item empuñado: libera el anterior e instancia el del nuevo, si tiene.
+func _bind_item_widget(source: Equipment) -> void:
+	if source == _widget_source:
+		return
+	_widget_source = source
+	if is_instance_valid(_item_widget):
+		_item_widget.queue_free()
+	_item_widget = null
+	if not source or not source.hud_scene:
+		return
+	var node: Node = source.hud_scene.instantiate()
+	_item_widget = node as ItemHUDWidget
+	if not _item_widget:
+		push_error("hud_scene de %s no es un ItemHUDWidget" % source.display_name)
+		node.free()
+		return
+	add_child(_item_widget)
+	_item_widget.bind(source.get_hud_data())
+
+
+## Muestra el aviso del interactuable apuntado: "Recoger" para los pickups y el suyo para los
+## demás; nada mientras se ve el widget del item, que ocupa el centro.
 func _physics_process(_delta: float) -> void:
 	var target: Interactable = null
 	if _interaction:
 		target = _interaction.current_target
 
-	_pickup_prompt.visible = (
-		is_instance_valid(target)
-		and target is EquipmentPickup
-		and target.can_interact(_interaction.player)
-	)
+	var text: String = ""
+	var widget_shown: bool = is_instance_valid(_item_widget) and _item_widget.visible
+	if is_instance_valid(target) and not widget_shown and target.can_interact(_interaction.player):
+		if target is EquipmentPickup:
+			text = _pickup_text
+		else:
+			text = format_prompt(target.get_prompt(_interaction.player))
+	if text != _prompt_text:
+		_set_prompt_text(text)
+	_pickup_prompt.visible = not text.is_empty()
 
+
+## Cambia el texto del aviso y lo vuelve a centrar bajo la mira.
+func _set_prompt_text(text: String) -> void:
+	_prompt_text = text
+	_pickup_prompt.text = text
+	_pickup_prompt.reset_size()
+	_pickup_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_pickup_prompt.position.y += 32.0
+
+
+## Devuelve el aviso de los pickups con la tecla de interactuar.
 func _get_pickup_prompt_text() -> String:
-	for event: InputEvent in InputMap.action_get_events(&"interact"):
-		var key_event: InputEventKey = event as InputEventKey
-		if not key_event:
+	return format_prompt("{interact} Recoger")
+
+
+## Reemplaza cada {acción} del mapa de entrada por [tecla]; sin tecla asignada, la quita.
+static func format_prompt(text: String) -> String:
+	var result: String = text
+	for found: RegExMatch in _placeholder.search_all(text):
+		var action: StringName = StringName(found.get_string(1))
+		if not InputMap.has_action(action):
 			continue
+		var label: String = get_action_label(action)
+		result = result.replace(found.get_string(), "[%s]" % label if not label.is_empty() else "")
+	return result.strip_edges()
 
-		var keycode: Key = key_event.keycode
-		if keycode == KEY_NONE:
-			keycode = key_event.physical_keycode
-			if DisplayServer.get_name() != "headless":
-				keycode = DisplayServer.keyboard_get_keycode_from_physical(keycode)
-		if keycode != KEY_NONE:
-			return "[%s] Recoger" % OS.get_keycode_string(keycode)
 
-	return "Recoger"
+## Devuelve la tecla o el botón del ratón de [param action] ("E", "Clic"), o "" si no tiene.
+static func get_action_label(action: StringName) -> String:
+	for event: InputEvent in InputMap.action_get_events(action):
+		var key_event: InputEventKey = event as InputEventKey
+		if key_event:
+			var keycode: Key = key_event.keycode
+			if keycode == KEY_NONE:
+				keycode = key_event.physical_keycode
+				if DisplayServer.get_name() != "headless":
+					keycode = DisplayServer.keyboard_get_keycode_from_physical(keycode)
+			if keycode != KEY_NONE:
+				return OS.get_keycode_string(keycode)
+			continue
+		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
+		if mouse_event:
+			match mouse_event.button_index:
+				MOUSE_BUTTON_LEFT:
+					return "Clic"
+				MOUSE_BUTTON_RIGHT:
+					return "Clic derecho"
+				MOUSE_BUTTON_MIDDLE:
+					return "Clic central"
+	return ""

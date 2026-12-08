@@ -18,6 +18,8 @@ signal charge_changed(ratio: float)
 @export var display_name: String = ""
 @export var icon: Texture2D
 @export var model: Node3D
+## Widget del HUD que se muestra mientras el item está en la mano; vacío, ninguno.
+@export var hud_scene: PackedScene
 
 var wielder: Player = null
 var proficiency: ProficiencyProfile = null
@@ -110,6 +112,10 @@ func set_state(_state: Dictionary) -> void:
 
 func get_charge_ratio() -> float:
 	return -1.0
+
+## Datos que recibe el widget de [code]hud_scene[/code]; [code]null[/code] en la base.
+func get_hud_data() -> Object:
+	return null
 
 ## Poder disponible mientras este objeto está en mano, si lo tiene.
 func get_ability() -> PlayerAbility:

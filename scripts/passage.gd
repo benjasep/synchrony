@@ -3,12 +3,21 @@ extends Node3D
 
 ## Un hueco de paso del mapa, como una puerta o un boquete, descrito por su abertura.
 
+signal closed_changed(passage: Passage)
+
 const GROUP: StringName = &"passage"
 
 ## Ancho y alto libres del hueco, en metros.
 @export var size: Vector2 = Vector2(1.0, 2.0)
 ## Metros de grosor del muro que atraviesa.
 @export var depth: float = 0.3
+## Si está cerrado: mientras tanto ningún enemigo lo cruza.
+@export var closed: bool = false:
+	set(value):
+		if closed == value:
+			return
+		closed = value
+		closed_changed.emit(self)
 
 
 ## Se añade al grupo de los huecos.

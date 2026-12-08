@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://equipment/lockpick.gd" id="1_lockpick"]
+[ext_resource type="Script" path="res://scripts/sound_bank.gd" id="2_sounds"]
+[ext_resource type="PackedScene" path="res://HUD/lockpick_widget.tscn" id="3_widget"]
+
+[node name="Lockpick" type="Node3D" node_paths=PackedStringArray("sounds", "model")]
+script = ExtResource("1_lockpick")
+sounds = NodePath("Sonidos")
+tag = 3
+display_name = "Ganzúa"
+model = NodePath("Model")
+hud_scene = ExtResource("3_widget")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Sonidos" type="Node3D" parent="."]
+script = ExtResource("2_sounds")
+
+[node name="insertar" type="AudioStreamPlayer" parent="Sonidos"]
+
+[node name="traba" type="AudioStreamPlayer" parent="Sonidos"]
+
+[node name="retirar" type="AudioStreamPlayer" parent="Sonidos"]
+
+[node name="roce" type="AudioStreamPlayer" parent="Sonidos"]
+
+[node name="tecla" type="AudioStreamPlayer" parent="Sonidos"]
+
+[node name="caida" type="AudioStreamPlayer" parent="Sonidos"]

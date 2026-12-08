@@ -267,7 +267,35 @@ func _plan(target_point: Vector3) -> bool:
 	_path_links = links
 	_path_index = 0
 	_reset_stuck()
+	_watch_passages()
 	return true
+
+
+## Se entera de los huecos que se cierran en la malla de su agente.
+func _watch_passages() -> void:
+	var region: LevelNavigation = LevelNavigation.find(navigation_agent)
+	if region and not region.passage_links_changed.is_connected(_on_passage_links_changed):
+		region.passage_links_changed.connect(_on_passage_links_changed)
+
+
+## Recalcula el camino si se cerró un hueco por el que iba a pasar y aún no lo está cruzando.
+func _on_passage_links_changed(passage: Passage) -> void:
+	if not is_moving or not passage.closed or _phase == CrossingPhase.CROSSING:
+		return
+	if not _uses_passage_ahead(passage):
+		return
+	if not _plan(get_target()):
+		_finish_blocked()
+
+
+## Devuelve [code]true[/code] si el camino en curso aún tiene que pasar por [param passage].
+func _uses_passage_ahead(passage: Passage) -> bool:
+	if _phase == CrossingPhase.ALIGNING and _link and _link.passage == passage:
+		return true
+	for index: int in _path_links:
+		if index >= _path_index - 1 and _path_links[index].passage == passage:
+			return true
+	return false
 
 
 ## Devuelve [code]true[/code] si hay camino hasta [param target_point].

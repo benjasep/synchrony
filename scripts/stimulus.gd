@@ -9,6 +9,7 @@ const CAUSE_SPRINT: StringName = &"carrera"
 const CAUSE_PULSE: StringName = &"pulso"
 const CAUSE_BLACKOUT: StringName = &"apagon"
 const CAUSE_PULSE_HEADING: StringName = &"pulso_rumbo"
+const CAUSE_LOCKPICK: StringName = &"ganzua"
 
 var kind: Statics.StimulusKind = Statics.StimulusKind.NOISE
 var cause: StringName = &""

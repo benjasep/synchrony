@@ -82,7 +82,8 @@ func get_pickup_icon() -> Texture2D:
 func _add_echo_markers(model: Node3D, tag: Statics.EquipmentTag) -> void:
 	var is_evidence: bool = tag == Statics.EquipmentTag.EVIDENCE
 	if tag not in [Statics.EquipmentTag.EVIDENCE, Statics.EquipmentTag.FIREARM,
-			Statics.EquipmentTag.LIGHT_SOURCE, Statics.EquipmentTag.CARD_DECK]:
+			Statics.EquipmentTag.LIGHT_SOURCE, Statics.EquipmentTag.CARD_DECK,
+			Statics.EquipmentTag.LOCKPICK]:
 		return
 
 	var material: ShaderMaterial = ShaderMaterial.new()
