@@ -26,6 +26,71 @@
 [ext_resource type="Script" path="res://enemies/ai/observer_source.gd" id="24_observer_source"]
 [ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="25_flashlights"]
 [ext_resource type="Script" path="res://enemies/components/ethereal_distortion.gd" id="26_distortion"]
+[ext_resource type="Script" path="res://enemies/components/ethereal_sounds.gd" id="27_sounds"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/etereo.aparicion.wav" id="sfx_emerge"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/hundirse.wav" id="sfx_sink"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_1_corto.wav" id="sfx_hurt_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_2_corto.wav" id="sfx_hurt_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_3.wav" id="sfx_hurt_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_4_corto.wav" id="sfx_hurt_4"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_1_corto.wav" id="sfx_step_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_2_corto.wav" id="sfx_step_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_3_corto.wav" id="sfx_step_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_4.wav" id="sfx_step_4"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_5_corto.wav" id="sfx_step_5"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/radio_medio_bucle.wav" id="sfx_radio_medium"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/radio_cerca_bucle.wav" id="sfx_radio_near_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/etereo.radio_cerca_bucle.wav" id="sfx_radio_near_2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_paso"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("sfx_step_1")
+stream_1/stream = ExtResource("sfx_step_2")
+stream_2/stream = ExtResource("sfx_step_3")
+stream_3/stream = ExtResource("sfx_step_4")
+stream_4/stream = ExtResource("sfx_step_5")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dolor"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("sfx_hurt_1")
+stream_1/stream = ExtResource("sfx_hurt_2")
+stream_2/stream = ExtResource("sfx_hurt_3")
+stream_3/stream = ExtResource("sfx_hurt_4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hundirse"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_sink")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_aparecer"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_emerge")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_medio"]
+resource_local_to_scene = true
+random_pitch_semitones = 0.35
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_radio_medium")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_cerca"]
+resource_local_to_scene = true
+random_pitch_semitones = 0.35
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("sfx_radio_near_1")
+stream_1/stream = ExtResource("sfx_radio_near_2")
 
 [sub_resource type="Resource" id="Resource_cond_retreated"]
 script = ExtResource("16_retreated")
@@ -216,3 +281,51 @@ touch_radius = 8.0
 
 [node name="Retirada" type="Node" parent="Brain"]
 script = ExtResource("15_retreat")
+
+[node name="Sonidos" type="Node3D" parent="." node_paths=PackedStringArray("enemy", "locomotion")]
+position = Vector3(0, 1.2, 0)
+script = ExtResource("27_sounds")
+enemy = NodePath("..")
+locomotion = NodePath("../Locomotion")
+
+[node name="paso" type="AudioStreamPlayer3D" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_paso")
+volume_db = -13.0
+unit_size = 2.0
+max_distance = 12.0
+
+[node name="dolor" type="AudioStreamPlayer3D" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_dolor")
+volume_db = -3.0
+unit_size = 2.5
+max_distance = 16.0
+
+[node name="hundirse" type="AudioStreamPlayer3D" parent="Sonidos"]
+top_level = true
+stream = SubResource("AudioStreamRandomizer_hundirse")
+volume_db = -2.0
+unit_size = 2.5
+max_distance = 16.0
+
+[node name="aparecer" type="AudioStreamPlayer3D" parent="Sonidos"]
+top_level = true
+stream = SubResource("AudioStreamRandomizer_aparecer")
+volume_db = -4.0
+unit_size = 3.0
+max_distance = 18.0
+
+[node name="radio_medio" type="AudioStreamPlayer3D" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_radio_medio")
+volume_db = -17.0
+attenuation_model = 3
+
+[node name="radio_cerca" type="AudioStreamPlayer3D" parent="Sonidos"]
+stream = SubResource("AudioStreamRandomizer_radio_cerca")
+volume_db = -13.0
+attenuation_model = 3
+
+[connection signal="hit_received" from="Health" to="Sonidos" method="_on_hit_received"]
+[connection signal="sink_started" from="Locomotion" to="Sonidos" method="_on_sink_started"]
+[connection signal="emerge_started" from="Locomotion" to="Sonidos" method="_on_emerge_started"]
+[connection signal="retreated" from="." to="Sonidos" method="_on_enemy_retreated"]
+[connection signal="returned" from="." to="Sonidos" method="_on_enemy_returned"]

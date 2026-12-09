@@ -321,6 +321,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_insr7")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_footstep"]
+size = Vector3(6.66, 2, 8.76)
+
 [node name="root_casa" type="Node3D" unique_id=2107952373]
 metadata/_edit_lock_ = true
 
@@ -473,6 +476,16 @@ shape = SubResource("BoxShape3D_back_wall")
 transform = Transform3D(2.27619, 0, 0, 0, -0.9999958, 0.008467242, 0, 0.0029267892, 2.8930097, 3.4874792, 2.9834738, -4.5048256)
 mesh = SubResource("ArrayMesh_strkq")
 skeleton = NodePath("")
+
+[node name="SueloMadera" type="Area3D" parent="casa"]
+position = Vector3(3.5, 0.75, -4.48)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+metadata/footstep_surface = &"madera"
+
+[node name="Forma" type="CollisionShape3D" parent="casa/SueloMadera"]
+shape = SubResource("BoxShape3D_footstep")
 
 [node name="props" type="Node3D" parent="." unique_id=692888060]
 

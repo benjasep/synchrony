@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sound_bank.gd" id="1_sounds"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/concreto/pasos_concreto.1.wav" id="concreto_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/concreto/pasos_concreto.2.wav" id="concreto_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/concreto/pasos_concreto.3.wav" id="concreto_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/concreto/pasos_concreto.4_corto.wav" id="concreto_4"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.1.wav" id="madera_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.2.wav" id="madera_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.3.wav" id="madera_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.4.wav" id="madera_4"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.5.wav" id="madera_5"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.6.wav" id="madera_6"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/madera/madera.7_corto.wav" id="madera_7"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.1.wav" id="grava_1"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.2_corto.wav" id="grava_2"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.3.wav" id="grava_3"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.4.wav" id="grava_4"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.5.wav" id="grava_5"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.6.wav" id="grava_6"]
+[ext_resource type="AudioStream" path="res://assets/audios/pasos/grava/grava.7_corto.wav" id="grava_7"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_concreto"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("concreto_1")
+stream_1/stream = ExtResource("concreto_2")
+stream_2/stream = ExtResource("concreto_3")
+stream_3/stream = ExtResource("concreto_4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_madera"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 7
+stream_0/stream = ExtResource("madera_1")
+stream_1/stream = ExtResource("madera_2")
+stream_2/stream = ExtResource("madera_3")
+stream_3/stream = ExtResource("madera_4")
+stream_4/stream = ExtResource("madera_5")
+stream_5/stream = ExtResource("madera_6")
+stream_6/stream = ExtResource("madera_7")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_grava"]
+resource_local_to_scene = true
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.0
+streams_count = 7
+stream_0/stream = ExtResource("grava_1")
+stream_1/stream = ExtResource("grava_2")
+stream_2/stream = ExtResource("grava_3")
+stream_3/stream = ExtResource("grava_4")
+stream_4/stream = ExtResource("grava_5")
+stream_5/stream = ExtResource("grava_6")
+stream_6/stream = ExtResource("grava_7")
+
+[node name="Pasos" type="Node3D"]
+script = ExtResource("1_sounds")
+
+[node name="concreto" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_concreto")
+volume_db = -4.0
+unit_size = 1.5
+max_distance = 9.0
+max_polyphony = 2
+
+[node name="madera" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_madera")
+volume_db = -9.0
+unit_size = 1.5
+max_distance = 9.0
+max_polyphony = 2
+
+[node name="grava" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_grava")
+volume_db = -6.0
+unit_size = 1.5
+max_distance = 9.0
+max_polyphony = 2

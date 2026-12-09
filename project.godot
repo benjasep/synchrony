@@ -140,6 +140,10 @@ debug_ai={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_6="Superficies de pasos"
+
 [navigation]
 
 3d/default_cell_size=0.2

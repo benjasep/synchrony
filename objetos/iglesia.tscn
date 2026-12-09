@@ -3,7 +3,20 @@
 [ext_resource type="PackedScene" uid="uid://c7y1tnx5xp0bk" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/structures/church_c.scn" id="1_hw6mb"]
 [ext_resource type="PackedScene" path="res://assets/props/church_bench.glb" id="2_at61v"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_footstep"]
+size = Vector3(21.1, 1.5, 57.9)
+
 [node name="Iglesia" type="Node3D" unique_id=1925671312]
+
+[node name="SueloConcreto" type="Area3D" parent="."]
+position = Vector3(-0.16, 3.45, 0.7)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+metadata/footstep_surface = &"concreto"
+
+[node name="Forma" type="CollisionShape3D" parent="SueloConcreto"]
+shape = SubResource("BoxShape3D_footstep")
 
 [node name="Church_C" parent="." unique_id=849878584 instance=ExtResource("1_hw6mb")]
 

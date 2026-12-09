@@ -8,9 +8,17 @@ extends PlayerComponent
 signal jumped
 signal landed
 
+const FOOTSTEP_SURFACE_LAYER: int = 1 << 5
+const GRAVEL: StringName = &"grava"
+const WOOD: StringName = &"madera"
+const CONCRETE: StringName = &"concreto"
+
 @export var acceleration: float = 60.0
 @export var friction: float = 120.0
 @export var air_control: float = 1
+@export var footsteps: SoundBank
+@export_range(0.1, 2.0, 0.05, "suffix:m") var walk_step_distance: float = 0.5
+@export_range(0.1, 2.0, 0.05, "suffix:m") var sprint_step_distance: float = 0.75
 
 var move_speed: float = 4.0
 var sprint_speed: float = 6.5
@@ -21,6 +29,7 @@ var wants_sprint: bool = false
 
 var _modifiers: Dictionary[StringName, MovementModifier] = {}
 var _was_on_floor: bool = true
+var _step_progress: float = 0.0
 
 
 ## Deja el procesado solo en el dueño (vía la base) y copia del perfil las velocidades de
@@ -114,6 +123,7 @@ func apply_motion(delta: float) -> void:
 
 	if player.is_on_floor() and not _was_on_floor:
 		landed.emit()
+	_update_footsteps(not direction.is_zero_approx())
 	_was_on_floor = player.is_on_floor()
 
 
@@ -130,3 +140,44 @@ func _get_jump_multiplier() -> float:
 	for modifier: MovementModifier in _modifiers.values():
 		multiplier *= modifier.jump_multiplier
 	return multiplier
+
+
+## Acumula el desplazamiento real en suelo. El dueño elige la superficie y avisa al resto.
+func _update_footsteps(has_input: bool) -> void:
+	if not footsteps or not is_owner():
+		return
+	if not player.is_on_floor() or not _was_on_floor:
+		_step_progress = 0.0
+		return
+	if not has_input:
+		return
+	var stride: float = sprint_step_distance if is_sprinting() else walk_step_distance
+	var movement: Vector3 = player.get_position_delta()
+	_step_progress += Vector2(movement.x, movement.z).length() / stride
+	if _step_progress >= 1.0:
+		_step_progress = fposmod(_step_progress, 1.0)
+		_play_footstep.rpc(get_footstep_surface(player.global_position + Vector3.UP * 0.1))
+
+
+## Los interiores pueden compartir la misma colisión de suelo con la calle.
+func get_footstep_surface(point: Vector3) -> StringName:
+	var query: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
+	query.position = point
+	query.collision_mask = FOOTSTEP_SURFACE_LAYER
+	query.collide_with_bodies = false
+	query.collide_with_areas = true
+	var surface: StringName = GRAVEL
+	for result: Dictionary in player.get_world_3d().direct_space_state.intersect_point(query):
+		var area: Area3D = result.get("collider") as Area3D
+		var material: StringName = area.get_meta(&"footstep_surface", &"") if area else &""
+		if material == WOOD:
+			return WOOD
+		if material == CONCRETE:
+			surface = CONCRETE
+	return surface
+
+
+@rpc("authority", "call_local", "unreliable")
+func _play_footstep(surface: StringName) -> void:
+	if footsteps and surface in [GRAVEL, WOOD, CONCRETE]:
+		footsteps.play(surface)
