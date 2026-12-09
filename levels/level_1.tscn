@@ -1,10 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dq8tobeflpkwj"]
 
-[ext_resource type="PackedScene" path="res://tests/test_level.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://cfgh1er0gla8c" path="res://tests/test_level.tscn" id="1_map"]
 [ext_resource type="PackedScene" path="res://mission/mission_director.tscn" id="2_director"]
-[ext_resource type="Resource" path="res://mission/missions/level_1_mission.tres" id="3_mission"]
-[ext_resource type="Script" path="res://mission/objective_zone.gd" id="4_objective"]
+[ext_resource type="Resource" uid="uid://cm58syihhsqb3" path="res://mission/missions/level_1_mission.tres" id="3_mission"]
+[ext_resource type="Script" uid="uid://q1p0lrr3yh86" path="res://mission/objective_zone.gd" id="4_objective"]
 [ext_resource type="PackedScene" path="res://mission/extraction_zone.tscn" id="5_extraction"]
+[ext_resource type="Script" uid="uid://c2jlrwkn2suy5" path="res://mission/revive_station.gd" id="6_btoec"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]
 shading_mode = 0
@@ -17,49 +18,63 @@ ambient_light_source = 2
 ambient_light_color = Color(0.45, 0.52, 0.68, 1)
 ambient_light_energy = 0.2
 
-[node name="Level1" instance=ExtResource("1_map")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
 
-[node name="Sun" parent="." index="1"]
+[node name="Level1" unique_id=210873147 instance=ExtResource("1_map")]
+
+[node name="Sun" parent="." index="1" unique_id=183609652]
 light_color = Color(0.65, 0.74, 0.95, 1)
 light_energy = 0.25
 
-[node name="Pesadilla" parent="Enemies" index="1"]
-position = Vector3(8, 0, 14)
+[node name="Pesadilla" parent="Enemies" parent_id_path=PackedInt32Array(795720703) index="1" unique_id=1739204511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.1729336)
 
-[node name="PlayerSpawner" parent="." index="4"]
+[node name="PlayerSpawner" parent="." index="4" unique_id=1283289774]
 debug_player_count = 1
 
-[node name="MissionDirector" parent="." index="5" instance=ExtResource("2_director")]
+[node name="MissionDirector" parent="." index="5" unique_id=411773170 instance=ExtResource("2_director")]
 mission = ExtResource("3_mission")
 
-[node name="ObjectiveZones" type="Node3D" parent="." index="6"]
+[node name="ObjectiveZones" type="Node3D" parent="." index="6" unique_id=1179396494]
 
-[node name="SouthStreet" type="Node3D" parent="ObjectiveZones"]
+[node name="SouthStreet" type="Node3D" parent="ObjectiveZones" index="0" unique_id=1992429217]
 script = ExtResource("4_objective")
 
-[node name="Pickup" type="Marker3D" parent="ObjectiveZones/SouthStreet"]
-position = Vector3(5, 0, 8)
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/SouthStreet" index="0" unique_id=246491168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 8)
 
-[node name="WestStreet" type="Node3D" parent="ObjectiveZones"]
+[node name="WestStreet" type="Node3D" parent="ObjectiveZones" index="1" unique_id=296097852]
 script = ExtResource("4_objective")
 
-[node name="Pickup" type="Marker3D" parent="ObjectiveZones/WestStreet"]
-position = Vector3(-8, 0, 15)
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/WestStreet" index="0" unique_id=1233735740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 15)
 
-[node name="Crossing" type="Node3D" parent="ObjectiveZones"]
+[node name="Crossing" type="Node3D" parent="ObjectiveZones" index="2" unique_id=265007890]
 script = ExtResource("4_objective")
 tag = &"level_1_card"
 
-[node name="Pickup" type="Marker3D" parent="ObjectiveZones/Crossing"]
-position = Vector3(12, 0, 17)
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/Crossing" index="0" unique_id=1639655396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 17)
 
-[node name="Extraction" parent="." index="7" instance=ExtResource("5_extraction")]
-position = Vector3(20, 0, 7)
+[node name="Extraction" parent="." index="7" unique_id=705596276 instance=ExtResource("5_extraction")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 7)
 
 [node name="Beam" parent="Extraction/Indicator" index="1"]
 material_override = SubResource("StandardMaterial3D_beam")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="8"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="8" unique_id=597974390]
 environment = SubResource("Environment_level_1")
+
+[node name="Area3D" type="Area3D" parent="." index="9" unique_id=80667814 node_paths=PackedStringArray("respawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.852371, 0, -47.84981)
+script = ExtResource("6_btoec")
+respawn_point = NodePath("../revivir")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1935647000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21765327, 0.80899334, 0.2833786)
+shape = SubResource("BoxShape3D_a1n5f")
+
+[node name="revivir" type="Marker3D" parent="." index="10" unique_id=1367951638]
+position = Vector3(-20.63, 0, -45.9)
 
 [editable path="Extraction"]

@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://c0y61nd1aforj"]
 
-[ext_resource type="Material" uid="uid://dc8hpgmfkdvka" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/DoorAtlas_A.material" id="1_ahod3"]
 [ext_resource type="Material" uid="uid://doefotjvkvoid" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodSiding_B_A.material" id="1_xm46f"]
 [ext_resource type="Material" uid="uid://d0empcc3xyq" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_B.material" id="2_rxlxu"]
 [ext_resource type="Material" uid="uid://cthe1ujqiqs6y" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_A.material" id="3_ky1u2"]
+[ext_resource type="PackedScene" uid="uid://bybrgh8pvrgbf" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/scenes/parts/door/door_a_frame.tscn" id="6_qjwel"]
 [ext_resource type="Material" uid="uid://b5gin2hbi8sqv" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodFloor_A.material" id="6_sq0ec"]
 [ext_resource type="PackedScene" uid="uid://bifd0q06ji8fn" path="res://assets/props/cinta.tscn" id="7_6bql3"]
 [ext_resource type="PackedScene" uid="uid://8oash1b7b8j0" path="res://assets/props/SM_Motel_PillBottle.tscn" id="7_oxd2b"]
@@ -13,38 +13,6 @@
 [ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="9_75yh5"]
 [ext_resource type="PackedScene" uid="uid://cn0rm4atd5pu7" path="res://assets/props/cama.tscn" id="10_rxlxu"]
 [ext_resource type="PackedScene" uid="uid://buwxdl6xhakad" path="res://assets/props/SM_Motel_ShampooBottle.tscn" id="13_qjwel"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_v478n"]
-_surfaces = [{
-"aabb": AABB(-0.390503, 0, -0.0922509, 0.781006, 1.9642, 0.1845),
-"format": 34896654337,
-"index_count": 72,
-"index_data": PackedByteArray("AQAOAAYAAQAJAA4ABQAIAAAABQANAAgABAABAAYABAACAAEADQAPAAwADQAOAA8ABAAKAAIABAAPAAoACQAPAA4ACQAKAA8AAwAMAAcAAwALAAwABwAPAAQABwAMAA8ABQAEAAYABQAHAAQADAAIAA0ADAALAAgABQAOAA0ABQAGAA4AAAAHAAUAAAADAAcA"),
-"name": "DoorAtlas",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 16,
-"vertex_data": PackedByteArray("//8AAP7/AAAAAAAA/v8AAOQYAAD+/wAAGucAAP7/AADkGMfz//8AAP///////wAAAAD/////AAAa58fz//8AAP//AAAAAAAAAAAAAAAAAADkGAAAAAAAABrnAAAAAAAAGufH8wAAAAD/////AAAAAAAA//8AAAAA5BjH8wAAAAA=")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_j1c58"]
-resource_name = "ModularWoodenStructures_Door_Frame"
-_surfaces = [{
-"aabb": AABB(-0.390503, 0, -0.0922509, 0.781006, 1.9642, 0.1845),
-"attribute_data": PackedByteArray("/////8uS9KERpxM++M2ePsfz///LkvShEacTPvjNnj5Ugv//t64ENXB8tz6cVC+/jI7//7euBDVwfLc+nFQvv4yO//+3rnA4bHy3PpxUJ79Ugv//t65wOGx8tz6cVCe/x/P//8uSiJ4ZpxM++M2OPoyO///LkoieGacTPvjNjj6Mjravln3//+yJl7yappU///+2r5Z9///siZe8mqaVP1SCtq///3A461p7P3RUJ7///7CraaOT/AsWiz6appE/VIKwq2mjk/wLFos+mqaRP8fzsKtpo5P8CxaLPpqmkT9UgrCrg3mT/PbES72appE///+wq4N5k/z2xEu9mqaRP4yOsKuDeZP89sRLvZqmkT/H87avVp///xYsdj6appU/x/O2rxPkiJ57hkQ/RM6OPlSCtq9Wn///Fix2PpqmlT+MjravE+SInnuGRD9Ezo4+/////8uS9KERpxM++M2ePv7////LkvShEacTPvjNnj5Ugv//t64ENXB8tz6cVC+/VIL//7euBDVwfLc+nFQvv4yO//+3rnA4bHy3PpxUJ7+Mjv//t65wOGx8tz6cVCe/x/P//8uSiJ4ZpxM++M2OPlSC///LkoieGacTPvjNjj7H87avVp///xYsdj6appU/VIKwq1af//8WLHY+mqaVP1SCtq8T5Iiee4ZEP0TOjj7//7CraaOT/AsWiz6appE/VIK2r2mjk/wLFos+mqaRP///sKtpo5P8CxaLPpqmkT9UgrCrg3mT/PbES72appE///+2r4N5k/z2xEu9mqaRP1SCsKuDeZP89sRLvZqmkT+Mjrav//9wOOtaez90VCe/jI62r5Z9///siZe8mqaVP///sKuWff//7ImXvJqmlT+Mjrav//9wOOtaez90VCe/"),
-"format": 34896654455,
-"index_count": 72,
-"index_data": PackedByteArray("AwAlABAAAwAYACUADQAWAAEADQAiABYACAACAA4ACAAEAAIAIAAnAB0AIAAjACcACgAaAAUACgApABoAFwAmACMAFwAZACYABwAfABQABwAcAB8AEwAoAAkAEwAeACgACwAIAA4ACwARAAgAHQAVACAAHQAbABUADAAkACEADAAPACQAAAASAAsAAAAGABIA"),
-"material": ExtResource("1_ahod3"),
-"name": "DoorAtlas",
-"primitive": 3,
-"uv_scale": Vector4(0.654734, 1.98807, 1.96371, 2.33829),
-"vertex_count": 42,
-"vertex_data": PackedByteArray("//8AAP7/AID//wAA/v//vwAAAAD+/wCAAAAAAP7//7/kGAAA/v8AgOQYAAD+//+/GucAAP7/AIAa5wAA/v//v+QYx/P//wCA5BjH8//////kGMfz////v////////wCA////////////////////vwAA/////wCAAAD///////8AAP//////vxrnx/P//wCAGufH8///AIAa58fz/////xrnx/P///+///8AAAAAAAD//wAAAAD/vwAAAAAAAAAAAAAAAAAA/7/kGAAAAAAAAOQYAAAAAP+/GucAAAAAAAAa5wAAAAD/vxrnx/MAAAAAGufH8wAA//8a58fzAAD/v/////8AAAAA/////wAA////////AAD/vwAA//8AAAAAAAD//wAA//8AAP//AAD/v+QYx/MAAAAA5BjH8wAAAADkGMfzAAD//+QYx/MAAP+//3////9/AAD/f////3/+//9/////fwAA/3////9//v//f////3//P/9/AAD/f////3//v/9/AAD/f////3//v/9//v//f////3////9//z//f///////f/9/AAD///9//3/+/////3//fwAA////f/9//v////9//3//P/9///////9//3//v/9/AAD///9//3//v/9//v////9/////f/9//z//fwAA")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_v478n")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_a1scy"]
 _surfaces = [{
@@ -272,11 +240,11 @@ size = Vector3(2.75, 3, 0.12)
 [sub_resource type="BoxShape3D" id="BoxShape3D_door_right"]
 size = Vector3(0.67, 3, 0.12)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_front_right"]
-size = Vector3(1.09, 3, 0.12)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_door_lintel"]
 size = Vector3(1.46, 1.02, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_right"]
+size = Vector3(1.09, 3, 0.12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_window_edge"]
 size = Vector3(1.01, 1.02, 0.12)
@@ -328,11 +296,6 @@ size = Vector3(6.66, 2, 8.76)
 metadata/_edit_lock_ = true
 
 [node name="casa" type="Node3D" parent="." unique_id=969300205]
-
-[node name="Door_Frame" type="MeshInstance3D" parent="casa" unique_id=103371229]
-transform = Transform3D(1.85, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0, -0.04548502)
-mesh = SubResource("ArrayMesh_j1c58")
-skeleton = NodePath("")
 
 [node name="Roof_B_Half_3m2" type="MeshInstance3D" parent="casa" unique_id=37065719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3634348, 2.379146, 1.3021352)
@@ -436,40 +399,40 @@ skeleton = NodePath("")
 
 [node name="WallCollision" type="StaticBody3D" parent="casa" unique_id=1914249196]
 
-[node name="DoorLeft" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(1.345, 1.5, -0.065)
+[node name="DoorLeft" type="CollisionShape3D" parent="casa/WallCollision" unique_id=1120108718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.345, 1.5, -0.065)
 shape = SubResource("BoxShape3D_door_left")
 
-[node name="DoorRight" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(4.515, 1.5, -0.065)
+[node name="DoorRight" type="CollisionShape3D" parent="casa/WallCollision" unique_id=812205602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.515, 1.5, -0.065)
 shape = SubResource("BoxShape3D_door_right")
 
-[node name="DoorLintel" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(3.45, 2.49, -0.065)
+[node name="DoorLintel" type="CollisionShape3D" parent="casa/WallCollision" unique_id=1233466416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 2.49, -0.065)
 shape = SubResource("BoxShape3D_door_lintel")
 
-[node name="FrontRight" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(6.405, 1.5, -0.065)
+[node name="FrontRight" type="CollisionShape3D" parent="casa/WallCollision" unique_id=427024089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.405, 1.5, -0.065)
 shape = SubResource("BoxShape3D_front_right")
 
-[node name="WindowSill" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(5.355, 0.49, -0.065)
+[node name="WindowSill" type="CollisionShape3D" parent="casa/WallCollision" unique_id=1226160910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.355, 0.49, -0.065)
 shape = SubResource("BoxShape3D_window_edge")
 
-[node name="WindowLintel" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(5.355, 2.49, -0.065)
+[node name="WindowLintel" type="CollisionShape3D" parent="casa/WallCollision" unique_id=1239661680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.355, 2.49, -0.065)
 shape = SubResource("BoxShape3D_window_edge")
 
-[node name="SideLeft" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(0.0614, 1.5, -4.48)
+[node name="SideLeft" type="CollisionShape3D" parent="casa/WallCollision" unique_id=558803710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0614, 1.5, -4.48)
 shape = SubResource("BoxShape3D_side_wall")
 
-[node name="SideRight" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(6.9341, 1.5, -4.48)
+[node name="SideRight" type="CollisionShape3D" parent="casa/WallCollision" unique_id=1466116087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9341, 1.5, -4.48)
 shape = SubResource("BoxShape3D_side_wall")
 
-[node name="Back" type="CollisionShape3D" parent="casa/WallCollision"]
-position = Vector3(3.49, 1.5, -8.8993)
+[node name="Back" type="CollisionShape3D" parent="casa/WallCollision" unique_id=499453344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.49, 1.5, -8.8993)
 shape = SubResource("BoxShape3D_back_wall")
 
 [node name="Floor_Plane_3x3" type="MeshInstance3D" parent="casa" unique_id=1703210603]
@@ -486,6 +449,20 @@ metadata/footstep_surface = &"madera"
 
 [node name="Forma" type="CollisionShape3D" parent="casa/SueloMadera"]
 shape = SubResource("BoxShape3D_footstep")
+
+[node name="Door_Frame" parent="casa" unique_id=505254081 instance=ExtResource("6_qjwel")]
+transform = Transform3D(1.9339669, 0, 0, 0, 1.0682127, 0, 0, 0, 0.8815516, 3.4340973, 1.1920929e-07, -0.03185171)
+
+[node name="Door_A" parent="casa/Door_Frame" index="0"]
+transform = Transform3D(0, 0, 0.45582, 0, 1, 0, -2.19382, 0, 0, -0.314568, 0, -0.0275002)
+
+[node name="Door_A" parent="casa/Door_Frame/Door_A" index="0"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Door_A_Frame" parent="casa/Door_Frame" index="1"]
+collision_layer = 0
+collision_mask = 0
 
 [node name="props" type="Node3D" parent="." unique_id=692888060]
 
@@ -545,3 +522,5 @@ transform = Transform3D(0.6824779, 0, 1.3357484, 0, 1.5, 0, -1.3357484, 0, 0.682
 
 [node name="SM_Motel_CassetteTape3" parent="props" unique_id=741983309 instance=ExtResource("7_6bql3")]
 transform = Transform3D(1.0747067, 0, -1.0464252, 0, 1.5, 0, 1.0464252, 0, 1.0747067, 6.052216, 0, -0.8340893)
+
+[editable path="casa/Door_Frame"]

@@ -25,6 +25,9 @@ uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_57qmd"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_car_box"]
+size = Vector3(1.994606, 1.12516, 4.000966)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
 size = Vector3(123.92224, 0.30273438, 0.33288574)
 
@@ -34,6 +37,33 @@ size = Vector3(123.92224, 0.30273438, 0.33288574)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aula_pasos"]
 size = Vector3(10.1, 2, 16.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_desk"]
+size = Vector3(1.717033, 1.105134, 1.248845)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_teacher_desk"]
+size = Vector3(4.87929, 1.57345, 1.5697557)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_west"]
+size = Vector3(0.6, 3, 16.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_end"]
+size = Vector3(10.9, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_door_north"]
+size = Vector3(0.6, 3, 0.93)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_door_mid"]
+size = Vector3(0.6, 3, 13.88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_door_south"]
+size = Vector3(0.6, 3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_lintel"]
+size = Vector3(0.6, 1.3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_school_floor"]
+size = Vector3(10.9, 0.4, 16.9)
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=494792580]
 metadata/_edit_lock_ = true
@@ -582,6 +612,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.145897, 0, -53.672375)
 
 [node name="autos" type="Node3D" parent="." unique_id=513111307]
 
+[node name="CarCollision" type="StaticBody3D" parent="autos" unique_id=-889934092]
+
+[node name="CarCol0" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934091]
+transform = Transform3D(0.94832367, 0, -0.31730464, 0, 1, 0, 0.31730464, 0, 0.94832367, -19.685745, 0.572074, 35.76112)
+shape = SubResource("BoxShape3D_car_box")
+
+[node name="CarCol1" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934090]
+transform = Transform3D(0.91775465, 0, -0.3971479, 0, 1, 0, 0.3971479, 0, 0.91775465, -33.460346, 0.572074, 2.2184799)
+shape = SubResource("BoxShape3D_car_box")
+
+[node name="CarCol2" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934089]
+transform = Transform3D(0.92454606, 0, -0.38107038, 0, 1, 0, 0.38107038, 0, 0.92454606, -50.2575, 0.572074, -7.4463034)
+shape = SubResource("BoxShape3D_car_box")
+
+[node name="CarCol3" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934088]
+transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 46.0007, 0.572074, -9.262391)
+shape = SubResource("BoxShape3D_car_box")
+
+[node name="CarCol4" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934087]
+transform = Transform3D(0.8471219, 0, -0.5313986, 0, 1, 0, 0.5313986, 0, 0.8471219, 55.67595, 0.5832911, 9.605833)
+shape = SubResource("BoxShape3D_car_box")
+
+[node name="CarCol5" type="CollisionShape3D" parent="autos/CarCollision" unique_id=-889934086]
+transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 29.472586, 0.572074, 34.032795)
+shape = SubResource("BoxShape3D_car_box")
+
 [node name="muscle_car_lowpoly_lightsout_GLB9" parent="autos" unique_id=1546944336 instance=ExtResource("6_vxgx3")]
 transform = Transform3D(0.8746197, 0, -0.4848096, 0, 1, 0, 0.4848096, 0, 0.8746197, -19.684772, 0, 35.759365)
 
@@ -595,7 +651,7 @@ transform = Transform3D(0.8746197, 0, -0.4848096, 0, 1, 0, 0.4848096, 0, 0.87461
 transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 46.000114, 0, -9.264309)
 
 [node name="muscle_car_lowpoly_lightsout_GLB20" parent="autos" unique_id=392408190 instance=ExtResource("6_vxgx3")]
-transform = Transform3D(0.8746197, 0, -0.4848096, 0, 1, 0, 0.4848096, 0, 0.8746197, 55.7246, 0, 9.571491)
+transform = Transform3D(0.8746197, 0, -0.4848096, 0, 1, 0, 0.4848096, 0, 0.8746197, 55.691383, 0.0054397583, 9.610397)
 
 [node name="muscle_car_lowpoly_lightsout_GLB23" parent="autos" unique_id=702101751 instance=ExtResource("6_vxgx3")]
 transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 29.472, 0, 34.030876)
@@ -1056,16 +1112,368 @@ shadow_enabled = true
 shadow_blur = 1.5
 
 [node name="Aula_con_entrada" parent="." unique_id=614392616 instance=ExtResource("13_2a8g7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.318985, 0.012362838, -22.45316)
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 64.76389, 0.007664959, -19.431091)
+
+[node name="TableCollision" type="StaticBody3D" parent="Aula_con_entrada" unique_id=-889934292]
+
+[node name="DeskCol0" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol1" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol2" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol3" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol4" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol5" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol6" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol7" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol8" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol9" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol10" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol11" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="TeacherDeskCol" type="CollisionShape3D" parent="Aula_con_entrada/TableCollision" unique_id=-889933873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0958023, 0.774362, -3.918007)
+shape = SubResource("BoxShape3D_school_teacher_desk")
+
+[node name="WallCollision" type="StaticBody3D" parent="Aula_con_entrada" unique_id=-889934491]
+
+[node name="West" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.53, 1.5, 0.48)
+shape = SubResource("BoxShape3D_school_west")
+
+[node name="EndNorth" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, -7.93)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="EndSouth" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="DoorNorth" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, -7.47)
+shape = SubResource("BoxShape3D_school_door_north")
+
+[node name="DoorMid" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 1.94)
+shape = SubResource("BoxShape3D_school_door_mid")
+
+[node name="DoorSouth" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_door_south")
+
+[node name="DoorLintel" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 2.55, -6)
+shape = SubResource("BoxShape3D_school_lintel")
+
+[node name="Floor" type="CollisionShape3D" parent="Aula_con_entrada/WallCollision" unique_id=-889934483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, -0.2, 0.48)
+shape = SubResource("BoxShape3D_school_floor")
 
 [node name="Aula_con_entrada2" parent="." unique_id=496237746 instance=ExtResource("13_2a8g7")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 56.311474, 0.012362838, -21.53395)
+transform = Transform3D(-0.62, 0, -5.4202125e-08, 0, 0.62, 0, 5.4202125e-08, 0, -0.62, 56.766045, 0.007664959, -18.878225)
+
+[node name="TableCollision" type="StaticBody3D" parent="Aula_con_entrada2" unique_id=-889934282]
+
+[node name="DeskCol0" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol1" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol2" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol3" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol4" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol5" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol6" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol7" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol8" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol9" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol10" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol11" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="TeacherDeskCol" type="CollisionShape3D" parent="Aula_con_entrada2/TableCollision" unique_id=-889933853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.09581, 0.774362, -3.88727)
+shape = SubResource("BoxShape3D_school_teacher_desk")
+
+[node name="WallCollision" type="StaticBody3D" parent="Aula_con_entrada2" unique_id=-889934481]
+
+[node name="West" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.53, 1.5, 0.48)
+shape = SubResource("BoxShape3D_school_west")
+
+[node name="EndNorth" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, -7.93)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="EndSouth" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="DoorNorth" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, -7.47)
+shape = SubResource("BoxShape3D_school_door_north")
+
+[node name="DoorMid" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 1.94)
+shape = SubResource("BoxShape3D_school_door_mid")
+
+[node name="DoorSouth" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_door_south")
+
+[node name="DoorLintel" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 2.55, -6)
+shape = SubResource("BoxShape3D_school_lintel")
+
+[node name="Floor" type="CollisionShape3D" parent="Aula_con_entrada2/WallCollision" unique_id=-889934473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, -0.2, 0.48)
+shape = SubResource("BoxShape3D_school_floor")
 
 [node name="Aula_con_entrada3" parent="." unique_id=1860765609 instance=ExtResource("13_2a8g7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.34962, -0.013778567, -5.7221966)
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 64.784996, -0.008542711, -9.058347)
+
+[node name="TableCollision" type="StaticBody3D" parent="Aula_con_entrada3" unique_id=-889934272]
+
+[node name="DeskCol0" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol1" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol2" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol3" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol4" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol5" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol6" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol7" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol8" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol9" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol10" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol11" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="TeacherDeskCol" type="CollisionShape3D" parent="Aula_con_entrada3/TableCollision" unique_id=-889933833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0957947, 0.774362, -3.8836422)
+shape = SubResource("BoxShape3D_school_teacher_desk")
+
+[node name="WallCollision" type="StaticBody3D" parent="Aula_con_entrada3" unique_id=-889934471]
+
+[node name="West" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.53, 1.5, 0.48)
+shape = SubResource("BoxShape3D_school_west")
+
+[node name="EndNorth" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, -7.93)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="EndSouth" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="DoorNorth" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, -7.47)
+shape = SubResource("BoxShape3D_school_door_north")
+
+[node name="DoorMid" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 1.94)
+shape = SubResource("BoxShape3D_school_door_mid")
+
+[node name="DoorSouth" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_door_south")
+
+[node name="DoorLintel" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 2.55, -6)
+shape = SubResource("BoxShape3D_school_lintel")
+
+[node name="Floor" type="CollisionShape3D" parent="Aula_con_entrada3/WallCollision" unique_id=-889934463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, -0.2, 0.48)
+shape = SubResource("BoxShape3D_school_floor")
 
 [node name="Aula_con_entrada4" parent="." unique_id=878609702 instance=ExtResource("13_2a8g7")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 56.311474, 0.012362838, -4.8425484)
+transform = Transform3D(-0.62, 0, -5.4202125e-08, 0, 0.62, 0, 5.4202125e-08, 0, -0.62, 56.766045, 0.007664959, -8.456259)
+
+[node name="TableCollision" type="StaticBody3D" parent="Aula_con_entrada4" unique_id=-889934262]
+
+[node name="DeskCol0" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol1" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol2" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, -1.02729)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol3" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol4" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol5" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 1.473423)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol6" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol7" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol8" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 3.974136)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol9" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.024336, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol10" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296611, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="DeskCol11" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.577546, 0.583885, 6.474849)
+shape = SubResource("BoxShape3D_school_desk")
+
+[node name="TeacherDeskCol" type="CollisionShape3D" parent="Aula_con_entrada4/TableCollision" unique_id=-889933813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.09581, 0.774362, -3.8896704)
+shape = SubResource("BoxShape3D_school_teacher_desk")
+
+[node name="WallCollision" type="StaticBody3D" parent="Aula_con_entrada4" unique_id=-889934461]
+
+[node name="West" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.53, 1.5, 0.48)
+shape = SubResource("BoxShape3D_school_west")
+
+[node name="EndNorth" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, -7.93)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="EndSouth" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_end")
+
+[node name="DoorNorth" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, -7.47)
+shape = SubResource("BoxShape3D_school_door_north")
+
+[node name="DoorMid" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 1.94)
+shape = SubResource("BoxShape3D_school_door_mid")
+
+[node name="DoorSouth" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 1.5, 8.88)
+shape = SubResource("BoxShape3D_school_door_south")
+
+[node name="DoorLintel" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12, 2.55, -6)
+shape = SubResource("BoxShape3D_school_lintel")
+
+[node name="Floor" type="CollisionShape3D" parent="Aula_con_entrada4/WallCollision" unique_id=-889934453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.27, -0.2, 0.48)
+shape = SubResource("BoxShape3D_school_floor")
 
 [node name="SueloConcreto" type="Area3D" parent="Aula_con_entrada"]
 position = Vector3(-1.2, 0.75, 0.47)

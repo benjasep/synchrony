@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=4 uid="uid://bybrgh8pvrgbf"]
 
-[ext_resource type="Material" uid="uid://dc8hpgmfkdvka" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/DoorAtlas_A.material" id="1_8bp7u"]
+[ext_resource type="Material" uid="uid://dc8hpgmfkdvka" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/DoorAtlas_A.material" id="1_8bp7u"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_yflvb"]
 _surfaces = [{

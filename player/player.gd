@@ -9,8 +9,10 @@ signal died
 signal equipment_changed(item: Equipment)
 
 const AIM_COLLISION_MASK: int = 1 | Hitbox.HITBOX_LAYER
+## Escena de la cabeza que se suelta al morir.
+const HEAD_SCENE_PATH: String = "res://equipment/player_head.tscn"
 
-## Punto de respawn después de morir (se detecta el baño del nivel automáticamente).
+## Punto de respawn de reserva si el nivel no tiene [ReviveStation].
 @export var respawn_position: Vector3 = Vector3.ZERO
 
 @export_group("Nodos")
@@ -70,18 +72,14 @@ func setup(player_data: Statics.PlayerData) -> void:
 func _ready() -> void:
 	if data:
 		_apply_setup()
-	_find_bathroom_respawn_point()
 
 
-## Encuentra el baño del nivel para usarlo como punto de respawn después de morir.
-## Busca el nodo del baño en la escena raíz y usa su posición global.
-func _find_bathroom_respawn_point() -> void:
-	var bathroom_node: Node3D = get_tree().root.find_child("SM_portable_Toilet_0012", true, false) as Node3D
-	if bathroom_node:
-		respawn_position = bathroom_node.global_position
-		print("Player: baño de respawn encontrado en %s" % respawn_position)
-	else:
-		print("Player: no se encontró el baño de respawn; usando Vector3.ZERO")
+## Usa el punto de la estación o la posición de reserva cuando está configurada.
+func _get_revive_position() -> Vector3:
+	var station: ReviveStation = get_tree().get_first_node_in_group(ReviveStation.GROUP) as ReviveStation
+	if station:
+		return station.get_respawn_position()
+	return respawn_position if respawn_position != Vector3.ZERO else Vector3.INF
 
 
 ## Retrasa el giro del cuerpo visible respecto al del jugador (que va con la mirada), para que
@@ -341,24 +339,36 @@ func _handle_revived() -> void:
 		if player_body:
 			player_body.set_struggling(false)
 		_set_controls_enabled(true)
-	## Teletransportar al baño de respawn
-	if respawn_position != Vector3.ZERO:
-		global_position = respawn_position
-		print("Player: reapareciendo en el baño %s" % respawn_position)
+	# Reaparece en la estación de revivir (el baño químico).
+	var revive_position: Vector3 = _get_revive_position()
+	if revive_position.is_finite():
+		global_position = revive_position
+		velocity = Vector3.ZERO
 	revived.emit()
 
 
 ## Suelta el inventario en el servidor, le quita los controles y emite [code]died[/code].
 func _handle_died() -> void:
-	if multiplayer.is_server() and inventory and not is_captured():
-		inventory.drop_all()
+	if multiplayer.is_server():
+		if inventory and not is_captured():
+			inventory.drop_all()
+		_spawn_head_pickup()
 	_set_controls_enabled(false)
 	if ability:
 		ability.deactivate()
-	## Registrar que morimos (la posición ya la tenemos de _ready)
 	if view:
 		view.release_mouse()
 	died.emit()
+
+
+## Solo servidor: deja en el suelo una [PlayerHead] con la identidad de este jugador, para que
+## otro la lleve a una [ReviveStation]. Va por [PlayerSpawner] y se replica como cualquier pickup.
+func _spawn_head_pickup() -> void:
+	if not PlayerSpawner.instance or not data:
+		return
+	var head_transform: Transform3D = Transform3D(Basis.IDENTITY, global_position + Vector3.UP * 1.0)
+	PlayerSpawner.instance.spawn_pickup(HEAD_SCENE_PATH,
+			{"owner_id": data.id, "owner_name": data.name}, head_transform, true)
 
 
 ## Le quita los controles y hace forcejear su cuerpo.

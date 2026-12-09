@@ -20,7 +20,7 @@ func _run() -> void:
 	var tree: SceneTree = get_tree()
 	tree.current_scene = null
 	tree.create_timer(10.0).timeout.connect(func() -> void: tree.quit(1))
-	_check("el tutorial sigue siendo el mapa por defecto", Game.instance.main_scene.resource_path == TUTORIAL_PATH)
+	_check("Nivel 1 es el mapa de respaldo", Game.instance.main_scene.resource_path == LEVEL_1_PATH)
 	await _verify_map_tabs()
 	tree.change_scene_to_packed(Game.instance.get_level_scene(Game.instance.selected_level))
 	await tree.scene_changed

@@ -46,6 +46,7 @@ enum EquipmentTag {
 	RITUAL_TOOL,
 	EVIDENCE,
 	CARD_DECK,
+	REMAINS,
 }
 
 

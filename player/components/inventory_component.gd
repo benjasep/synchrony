@@ -111,6 +111,16 @@ func drop_all() -> void:
 		_apply_drop.rpc(index, _get_drop_transform())
 
 
+## Gasta un item del inventario: desaparece de todos los peers sin dejar pickup (a diferencia de
+## [code]_apply_drop[/code]). Lo usa, por ejemplo, [ReviveStation] al entregar una cabeza. Solo
+## actúa en el servidor.
+## Recibe: [param index] — posición del item en [code]items[/code].
+func consume_item(index: int) -> void:
+	if not multiplayer.is_server() or index < 0 or index >= items.size():
+		return
+	_apply_consume.rpc(index)
+
+
 ## Valida en el servidor que lo pide el dueño, que el índice existe y que el jugador puede usar
 ## el item, y difunde [code]_apply_equip[/code]. [code]call_local[/code] es obligatorio: el host
 ## se lo envía a sí mismo y sin él Godot rechaza la llamada.
@@ -200,6 +210,24 @@ func _apply_drop(index: int, drop_transform: Transform3D) -> void:
 	# Sin esto el item quedaba huérfano: fuera del árbol pero vivo.
 	item.queue_free()
 
+	if not active_item and not items.is_empty():
+		_apply_equip(0)
+
+
+## Quita el item del inventario en todos los peers y lo libera, sin crear pickup. Lo difunde el
+## servidor desde [code]consume_item()[/code].
+## Recibe: [param index] — posición del item en [code]items[/code].
+@rpc("authority", "call_local", "reliable")
+func _apply_consume(index: int) -> void:
+	if index < 0 or index >= items.size():
+		return
+	var item: Equipment = items[index]
+	if active_item == item:
+		item.unequip()
+		active_item = null
+	items.remove_at(index)
+	item_removed.emit(item)
+	item.queue_free()
 	if not active_item and not items.is_empty():
 		_apply_equip(0)
 
