@@ -1,11 +1,216 @@
 [gd_scene format=3 uid="uid://dxa306jcbwo8t"]
 
 [ext_resource type="PackedScene" uid="uid://c7y1tnx5xp0bk" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/structures/church_c.scn" id="1_hw6mb"]
-[ext_resource type="PackedScene" path="res://assets/props/church_bench.glb" id="2_at61v"]
+[ext_resource type="PackedScene" uid="uid://b3tp4awnw0ved" path="res://assets/props/church_bench.glb" id="2_at61v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_bench"]
+size = Vector3(1.6616211, 1.017075, 0.612413)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_nave_wall_north"]
+size = Vector3(0.8, 9, 30.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_apse"]
+size = Vector3(0.8, 9, 7.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_back"]
+size = Vector3(3.7, 9, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_front_seg"]
+size = Vector3(10.6, 9, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_front_lintel"]
+size = Vector3(4, 2.5, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_side"]
+size = Vector3(6.2, 9, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_outer"]
+size = Vector3(0.8, 9, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_nave_wall_south"]
+size = Vector3(0.8, 9, 7.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_ramp"]
+size = Vector3(12.2, 3, 6.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_floor"]
+size = Vector3(6.2, 0.5, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_ramp"]
+size = Vector3(6.2, 3, 6.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_floor_block"]
+size = Vector3(6.2, 3, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_floor_outer"]
+size = Vector3(0.8, 5, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_wing_floor_side"]
+size = Vector3(6.2, 5, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_church_floor_block"]
+size = Vector3(24.047388, 3, 52.28063)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cpwhs"]
+size = Vector3(12.185242, 3.4985352, 10.4401245)
 
 [node name="Iglesia" type="Node3D" unique_id=1925671312]
 
 [node name="Church_C" parent="." unique_id=849878584 instance=ExtResource("1_hw6mb")]
+
+[node name="BenchCollision" type="StaticBody3D" parent="Church_C" unique_id=-889934550]
+
+[node name="BenchCol1" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934491]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -2.3917503, 3.5370722, -14.267909)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol2" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934490]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -14.2553835)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol3" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934489]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -12.825305)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol4" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934488]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -12.825305)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol5" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934487]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -10.978264)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol6" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934486]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -10.978264)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol7" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934485]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -9.415968)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol8" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934484]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -9.415968)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol9" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934483]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -7.675325)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol10" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934482]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -7.675325)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol11" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934481]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -5.8055964)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol12" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934480]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -5.8055964)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol13" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934479]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -4.2099714)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol14" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934478]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -4.2099714)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol15" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934477]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, -0.3156242)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol16" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934476]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, -0.3156242)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol17" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934475]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 1.5569501)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol18" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934474]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 1.5569501)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol19" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934473]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 3.5893552)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol20" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934472]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 3.5893552)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol21" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934471]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 5.2616234)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol22" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934470]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 5.2616234)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol23" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934469]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 7.015774)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol24" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934468]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 7.015774)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol25" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934467]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 8.888348)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol26" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934466]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 8.888348)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol27" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934465]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 10.9207535)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol28" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934464]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 10.9207535)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol29" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934463]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 12.593021)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol30" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934462]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 12.593021)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol31" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934461]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 14.347624)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol32" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934460]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 14.347624)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol33" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934459]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 16.220198)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol34" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934458]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 16.220198)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol35" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934457]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 18.252604)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol36" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934456]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 18.252604)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol37" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934455]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, 2.990687, 3.5370722, 19.924871)
+shape = SubResource("BoxShape3D_church_bench")
+
+[node name="BenchCol38" type="CollisionShape3D" parent="Church_C/BenchCollision" unique_id=-889934454]
+transform = Transform3D(-2.9999268, 0, 0.0209437, 0, 1, 0, -0.0069812, 0, -0.9999756, -3.174996, 3.5370722, 19.924871)
+shape = SubResource("BoxShape3D_church_bench")
 
 [node name="Bench" parent="Church_C" unique_id=1219350264 instance=ExtResource("2_at61v")]
 transform = Transform3D(-2.9999268, 0, -0.0069812285, 0, 1, 0, 0.020943686, 0, -0.9999756, 2.8431962, 3.0285351, -14.310561)
@@ -120,3 +325,128 @@ transform = Transform3D(-2.9999268, 0, -0.0069812285, 0, 1, 0, 0.020943686, 0, -
 
 [node name="Bench38" parent="Church_C" unique_id=1097287184 instance=ExtResource("2_at61v")]
 transform = Transform3D(-2.9999268, 0, -0.0069812285, 0, 1, 0, 0.020943686, 0, -0.9999756, -3.3224866, 3.0285351, 19.869694)
+
+[node name="WallCollision" type="StaticBody3D" parent="." unique_id=-889934591]
+
+[node name="SideEast" type="CollisionShape3D" parent="WallCollision" unique_id=-889934590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 4.5, -6.85)
+shape = SubResource("BoxShape3D_church_nave_wall_north")
+
+[node name="SideWest" type="CollisionShape3D" parent="WallCollision" unique_id=-889934589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 4.5, -6.85)
+shape = SubResource("BoxShape3D_church_nave_wall_north")
+
+[node name="ApseRight" type="CollisionShape3D" parent="WallCollision" unique_id=-889934588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.5, -25.35)
+shape = SubResource("BoxShape3D_church_apse")
+
+[node name="ApseLeft" type="CollisionShape3D" parent="WallCollision" unique_id=-889934587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.5, -25.35)
+shape = SubResource("BoxShape3D_church_apse")
+
+[node name="ApseBack" type="CollisionShape3D" parent="WallCollision" unique_id=-889934561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -28.575)
+shape = SubResource("BoxShape3D_church_back")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="WallCollision" unique_id=-889934586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 4.5, 24)
+shape = SubResource("BoxShape3D_church_front_seg")
+
+[node name="FrontRight" type="CollisionShape3D" parent="WallCollision" unique_id=-889934585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 4.5, 24)
+shape = SubResource("BoxShape3D_church_front_seg")
+
+[node name="FrontLintel" type="CollisionShape3D" parent="WallCollision" unique_id=-889934584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 24)
+shape = SubResource("BoxShape3D_church_front_lintel")
+
+[node name="WingEBack" type="CollisionShape3D" parent="WallCollision" unique_id=-889934583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.05, 4.5, 8.2)
+shape = SubResource("BoxShape3D_church_wing_side")
+
+[node name="WingEFront" type="CollisionShape3D" parent="WallCollision" unique_id=-889934582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.05, 4.5, 16.2)
+shape = SubResource("BoxShape3D_church_wing_side")
+disabled = true
+
+[node name="WingWBack" type="CollisionShape3D" parent="WallCollision" unique_id=-889934581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.05, 4.5, 8.2)
+shape = SubResource("BoxShape3D_church_wing_side")
+
+[node name="WingWFront" type="CollisionShape3D" parent="WallCollision" unique_id=-889934580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.05, 4.5, 16.2)
+shape = SubResource("BoxShape3D_church_wing_side")
+disabled = true
+
+[node name="WingEOuter" type="CollisionShape3D" parent="WallCollision" unique_id=-889934579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.5, 12.35)
+shape = SubResource("BoxShape3D_church_wing_outer")
+
+[node name="WingWOuter" type="CollisionShape3D" parent="WallCollision" unique_id=-889934578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 4.5, 12.35)
+shape = SubResource("BoxShape3D_church_wing_outer")
+
+[node name="SideEastSouth" type="CollisionShape3D" parent="WallCollision" unique_id=-889934558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 4.5, 20.2)
+shape = SubResource("BoxShape3D_church_nave_wall_south")
+
+[node name="SideWestSouth" type="CollisionShape3D" parent="WallCollision" unique_id=-889934557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 4.5, 20.2)
+shape = SubResource("BoxShape3D_church_nave_wall_south")
+
+[node name="StairRamp" type="CollisionShape3D" parent="WallCollision" unique_id=-889934576]
+transform = Transform3D(1, 0, 0, 0, 0.7894, -0.614, 0, 0.614, 0.7894, 0, -0.118, 31.715)
+shape = SubResource("BoxShape3D_church_ramp")
+
+[node name="WingFloorE" type="CollisionShape3D" parent="WallCollision" unique_id=-889934556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.95, 2.75, 11.7)
+shape = SubResource("BoxShape3D_church_wing_floor")
+
+[node name="WingFloorW" type="CollisionShape3D" parent="WallCollision" unique_id=-889934555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.95, 2.75, 11.7)
+shape = SubResource("BoxShape3D_church_wing_floor")
+
+[node name="WingRampE" type="CollisionShape3D" parent="WallCollision" unique_id=-889934554]
+transform = Transform3D(1, 0, 0, 0, 0.7894, -0.614, 0, 0.614, 0.7894, 14.95, -0.118, 16.765)
+shape = SubResource("BoxShape3D_church_wing_ramp")
+
+[node name="WingRampW" type="CollisionShape3D" parent="WallCollision" unique_id=-889934553]
+transform = Transform3D(1, 0, 0, 0, 0.7894, -0.614, 0, 0.614, 0.7894, -14.95, -0.118, 16.765)
+shape = SubResource("BoxShape3D_church_wing_ramp")
+
+[node name="WingBlockE" type="CollisionShape3D" parent="WallCollision" unique_id=-889934552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.95, 1.25, 11.7)
+shape = SubResource("BoxShape3D_church_wing_floor_block")
+
+[node name="WingBlockW" type="CollisionShape3D" parent="WallCollision" unique_id=-889934551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.95, 1.25, 11.7)
+shape = SubResource("BoxShape3D_church_wing_floor_block")
+
+[node name="WingFloorEOuter" type="CollisionShape3D" parent="WallCollision" unique_id=-889934568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.5, 12.35)
+shape = SubResource("BoxShape3D_church_wing_floor_outer")
+
+[node name="WingFloorWOuter" type="CollisionShape3D" parent="WallCollision" unique_id=-889934567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2.5, 12.35)
+shape = SubResource("BoxShape3D_church_wing_floor_outer")
+
+[node name="WingFloorEBack" type="CollisionShape3D" parent="WallCollision" unique_id=-889934566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.05, 2.5, 8.2)
+shape = SubResource("BoxShape3D_church_wing_floor_side")
+
+[node name="WingFloorEFront" type="CollisionShape3D" parent="WallCollision" unique_id=-889934565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.05, 2.5, 16.2)
+shape = SubResource("BoxShape3D_church_wing_floor_side")
+disabled = true
+
+[node name="WingFloorWBack" type="CollisionShape3D" parent="WallCollision" unique_id=-889934564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2.5, 8.2)
+shape = SubResource("BoxShape3D_church_wing_floor_side")
+
+[node name="UnderpassBlocker" type="CollisionShape3D" parent="WallCollision" unique_id=-889934562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.073420525, 1.25, -2.0096855)
+shape = SubResource("BoxShape3D_church_floor_block")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallCollision" unique_id=2108486109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008182526, 1.2492676, 24.955662)
+shape = SubResource("BoxShape3D_cpwhs")
