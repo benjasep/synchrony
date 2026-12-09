@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoleProfile" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="RoleProfile" load_steps=12 format=3]
 
 [ext_resource type="Script" uid="uid://dncbybw87nx1w" path="res://player/data/role_profile.gd" id="1_role"]
 [ext_resource type="Resource" path="res://player/data/normal_vision.tres" id="2_vision"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bh8ge4hiqwe3h" path="res://player/data/proficiency/light_proficiency.gd" id="4_light"]
 [ext_resource type="PackedScene" path="res://equipment/flashlight.tscn" id="5_flashlight"]
 [ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
+[ext_resource type="PackedScene" path="res://assets/accesorios_tecnico.glb" id="headwear"]
 [ext_resource type="Script" uid="uid://cebljrwh6tgsp" path="res://player/data/proficiency/lockpick_proficiency.gd" id="7_lockpick"]
 [ext_resource type="PackedScene" path="res://equipment/lockpick.tscn" id="8_lockpick_scene"]
 
@@ -47,6 +48,7 @@ vision_mode = ExtResource("2_vision")
 starting_equipment = Array[PackedScene]([ExtResource("5_flashlight"), ExtResource("8_lockpick_scene")])
 proficiencies = Array[ExtResource("3_base")]([SubResource("Resource_light_expert"), SubResource("Resource_lockpick_expert")])
 body_scene = ExtResource("6_body")
+headwear_scene = ExtResource("headwear")
 eye_height = 0.9
 body_height = 1.1
 body_radius = 0.4

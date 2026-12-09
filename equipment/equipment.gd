@@ -18,11 +18,17 @@ signal charge_changed(ratio: float)
 @export var display_name: String = ""
 @export var icon: Texture2D
 @export var model: Node3D
+## Marcador hijo de [member model] en la parte que sujeta la mano. Su frente es -Z.
+@export var grip: Marker3D
+## El arma y la linterna siguen apuntando con la vista mientras la palma fija su posición.
+@export var follows_aim: bool = false
 ## Widget del HUD que se muestra mientras el item está en la mano; vacío, ninguno.
 @export var hud_scene: PackedScene
 
 var wielder: Player = null
 var proficiency: ProficiencyProfile = null
+var _model_rest: Transform3D = Transform3D.IDENTITY
+var _model_from_grip: Transform3D = Transform3D.IDENTITY
 const GRAVITY: float = 9.8
 var velocity_y: float = 0.0
 
@@ -38,9 +44,8 @@ func can_be_equipped_by(player: Player) -> bool:
 	return candidate != null and candidate.usable
 
 
-## Empuña el item: cachea la competencia del portador (único cruce item × rol, así no hay
-## lookups por frame), muestra el modelo, lo pasa a la capa de viewmodel, llama a
-## [code]_on_equipped()[/code] y emite [code]equipped[/code].
+## Empuña el item, muestra el modelo en la mano, aplica la competencia del portador y
+## emite [code]equipped[/code]. Cada peer usa la capa visual correspondiente a su vista.
 ## [param player] lo empuña y [param play_sound] permite el sonido si cambia de portador.
 ## Devuelve: [code]false[/code], sin efectos, si [param player] no puede equiparlo.
 func equip(player: Player, play_sound: bool = true) -> bool:
@@ -50,11 +55,13 @@ func equip(player: Player, play_sound: bool = true) -> bool:
 	wielder = player
 	proficiency = player.profile.get_proficiency(tag)
 	if model:
-		model.show()
-	# En la mano de alguien el item deja de ser geometría del mundo y pasa a ser
-	# viewmodel (capa 3). El vidente compone esa capa por encima de su eco; en la
-	# capa 1 se lo tragaría el post-proceso y empuñaría un item invisible.
-	Statics.force_visual_layer(self, Statics.VIEWMODEL_VISUAL_LAYER)
+		if not was_equipped:
+			_model_rest = model.transform
+		_model_from_grip = grip.transform.affine_inverse() if grip else _model_rest
+		var layer: int = (Statics.VIEWMODEL_VISUAL_LAYER if player.is_local_player()
+				else Statics.BODY_VISUAL_LAYER)
+		Statics.force_visual_layer(model, layer)
+		update_held_model()
 	_on_equipped()
 	if play_sound and not was_equipped:
 		_play_equip_sound()
@@ -72,9 +79,31 @@ func unequip() -> void:
 	_on_unequipped()
 	if model:
 		model.hide()
+		model.transform = _model_rest
 	wielder = null
 	proficiency = null
 	unequipped.emit(previous)
+
+
+## Mantiene el nodo de inventario en su ruta de RPC y actualiza solo el modelo.
+func update_held_model() -> void:
+	if not model or not wielder:
+		return
+	var local: bool = wielder.is_local_player()
+	var separated: bool = wielder.capture != null and wielder.capture.has_remains()
+	model.visible = not separated and (local or not wielder.body or wielder.body.visible)
+	model.global_transform = _get_grip_transform() * _model_from_grip
+
+
+func _get_grip_transform() -> Transform3D:
+	var camera_grip: Transform3D = global_transform
+	var cat: PlayerBody = wielder.player_body
+	if wielder.is_local_player() or not cat:
+		return camera_grip
+	var hand: Transform3D = cat.get_item_grip_transform(camera_grip)
+	if follows_aim:
+		hand.basis = camera_grip.basis
+	return hand
 
 
 ## Oculta el modelo sin desequipar el item; el inventario lo llama al añadirlo.

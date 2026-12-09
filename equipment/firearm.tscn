@@ -33,7 +33,7 @@ random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("8_recargar")
 
-[node name="Firearm" type="Node3D" unique_id=737752918 node_paths=PackedStringArray("muzzle", "sounds", "model")]
+[node name="Firearm" type="Node3D" unique_id=737752918 node_paths=PackedStringArray("muzzle", "sounds", "model", "grip")]
 script = ExtResource("1_firearm")
 muzzle = NodePath("Model/Muzzle")
 sounds = NodePath("Sonidos")
@@ -41,11 +41,16 @@ tag = 1
 display_name = "Revólver"
 icon = ExtResource("2_bj4ya")
 model = NodePath("Model")
+grip = NodePath("Model/Grip")
+follows_aim = true
 
 [node name="Model" type="Node3D" parent="." unique_id=1749675128]
 
 [node name="Mesh" parent="Model" unique_id=309206174 instance=ExtResource("3_model")]
 transform = Transform3D(0, 0, 0.1265259, 0, 0.1265259, 0, -0.1265259, 0, 0, 0, 0.01241352, -0.1692593)
+
+[node name="Grip" type="Marker3D" parent="Model"]
+position = Vector3(0, -0.042, -0.055)
 
 [node name="Muzzle" type="Marker3D" parent="Model" unique_id=548791111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06942391, -0.3)

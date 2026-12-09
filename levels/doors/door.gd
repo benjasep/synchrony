@@ -13,7 +13,7 @@ const SPIN_HOLD: float = 0.6
 const LEAF_THICKNESS: float = 0.06
 const LEAF_GAP: float = 0.02
 const LOCK_EDGE_INSET: float = 0.15
-const DOORWAY_MARGIN: float = 0.5
+const DOORWAY_MARGIN: float = 0.1
 const INTERACT_MARGIN: float = 0.1
 
 ## Ancho y alto del vano, en metros.
@@ -77,6 +77,8 @@ func _ready() -> void:
 		interact.door = self
 	if leaf:
 		leaf.add_to_group(LevelNavigation.EXCLUDED_GROUP)
+	if doorway:
+		doorway.body_entered.connect(_on_doorway_entered)
 	if model:
 		model.child_entered_tree.connect(_on_model_changed.unbind(1))
 		model.child_exiting_tree.connect(_on_model_changed.unbind(1))
@@ -238,9 +240,10 @@ func _get_remote_audience(except_peer: int) -> Array[int]:
 	return audience
 
 
-## Gira la bisagra hacia el ángulo del estado actual.
+## Gira la bisagra y deja libre el vano hasta que la hoja termine de cerrar.
 func _move_leaf(animate: bool) -> void:
 	if not hinge:
+		_set_leaf_blocking(not _open)
 		return
 	var target: float = 0.0
 	if _open:
@@ -248,13 +251,35 @@ func _move_leaf(animate: bool) -> void:
 	if _swing:
 		_swing.kill()
 		_swing = null
-	if not animate or open_time <= 0.0 or not is_inside_tree():
+	if not animate or open_time <= 0.0 or is_equal_approx(hinge.rotation.y, target):
 		hinge.rotation.y = target
+		_set_leaf_blocking(not _open)
 		return
+	_set_leaf_blocking(false)
 	_swing = create_tween()
 	_swing.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_swing.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_swing.tween_property(hinge, ^"rotation:y", target, open_time)
+	_swing.finished.connect(_on_swing_finished)
+
+
+func _set_leaf_blocking(blocking: bool) -> void:
+	if leaf_shape:
+		leaf_shape.set_deferred(&"disabled", not blocking)
+
+
+func _on_swing_finished() -> void:
+	_swing = null
+	if not _open and _is_server() and is_doorway_occupied():
+		server_try_set_open(true)
+		return
+	_set_leaf_blocking(not _open)
+
+
+## Si alguien entra mientras se cierra, el servidor vuelve a abrirla.
+func _on_doorway_entered(_body: Node3D) -> void:
+	if not _open and _swing and _swing.is_running() and _is_server():
+		server_try_set_open(true)
 
 
 ## Ajusta la hoja, el hueco, la cerradura y las áreas al tamaño del vano.
@@ -285,18 +310,20 @@ func _apply_size() -> void:
 		lock_point.position.x = size.x * 0.5 - LOCK_EDGE_INSET
 		if sounds:
 			sounds.position = lock_point.position
-	_set_box(doorway_shape, Vector3(size.x, size.y, depth + DOORWAY_MARGIN * 2.0))
-	_set_box(interact_shape, Vector3(size.x, size.y, depth + INTERACT_MARGIN * 2.0))
+	_set_box(doorway_shape, Vector3(size.x, size.y, depth + DOORWAY_MARGIN * 2.0),
+			Vector3(0.0, size.y * 0.5, 0.0))
+	_set_box(interact_shape, Vector3(leaf_size.x, leaf_size.y,
+			leaf_size.z + INTERACT_MARGIN * 2.0), Vector3.ZERO)
 
 
 ## Le pone a [param holder] una caja nueva de [param box_size], centrada en el vano.
-func _set_box(holder: CollisionShape3D, box_size: Vector3) -> void:
+func _set_box(holder: CollisionShape3D, box_size: Vector3, center: Vector3) -> void:
 	if not holder:
 		return
 	var box: BoxShape3D = BoxShape3D.new()
 	box.size = box_size
 	holder.shape = box
-	holder.position = Vector3(0.0, box_size.y * 0.5, 0.0)
+	holder.position = center
 
 
 ## Muestra la caja provisoria solo mientras no cuelgue un modelo de verdad.

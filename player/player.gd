@@ -8,6 +8,8 @@ signal revived
 signal died
 signal equipment_changed(item: Equipment)
 
+const AIM_COLLISION_MASK: int = 1 | Hitbox.HITBOX_LAYER
+
 ## Punto de respawn después de morir (se detecta el baño del nivel automáticamente).
 @export var respawn_position: Vector3 = Vector3.ZERO
 
@@ -87,6 +89,13 @@ func _find_bathroom_respawn_point() -> void:
 ## Recibe: [param delta] — segundos desde el frame anterior.
 func _process(delta: float) -> void:
 	_update_body_yaw(delta)
+	_update_remote_held_item()
+
+
+## Actualiza el agarre tras mover el cuerpo y al terminar de posar su esqueleto.
+func _update_remote_held_item() -> void:
+	if not is_local_player() and inventory and inventory.active_item:
+		inventory.active_item.update_held_model()
 
 
 ## Persigue con el cuerpo visible el giro del jugador: se guarda el desfase en el propio
@@ -144,6 +153,14 @@ func get_aim_direction() -> Vector3:
 	if view:
 		return -view.get_aim_basis().z
 	return -global_basis.z
+
+
+## Consulta la misma geometría para el disparo, el haz y el indicador de puntería.
+func trace_aim(origin: Vector3, end: Vector3) -> Dictionary:
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+			origin, end, AIM_COLLISION_MASK, [get_rid()])
+	query.collide_with_areas = true
+	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
 ## Configura el jugador una sola vez y emite [code]setup_completed[/code].
@@ -238,11 +255,17 @@ func _spawn_body() -> void:
 		return
 	body.add_child(model)
 	player_body = model as PlayerBody
-	Statics.force_visual_layer(model, Statics.BODY_VISUAL_LAYER)
 	if player_body:
 		player_body.set_aim(body, camera)
+		if player_body.skeleton and not is_local_player():
+			player_body.skeleton.skeleton_updated.connect(_update_remote_held_item)
+		if player_body.accessories:
+			player_body.accessories.configure(player_body.skeleton, profile.headwear_scene,
+					inventory, health)
+	Statics.force_visual_layer(model, Statics.BODY_VISUAL_LAYER)
 	if body_placeholder:
 		body_placeholder.hide()
+	_update_remote_held_item()
 
 
 ## Instancia la [PlayerAbility] del rol y la vincula a este jugador.
@@ -368,6 +391,8 @@ func _handle_released(as_remains: bool) -> void:
 func _show_live_body(shown: bool) -> void:
 	if body:
 		body.visible = shown and not is_multiplayer_authority()
+	if inventory and inventory.active_item:
+		inventory.active_item.update_held_model()
 
 
 ## Activa o desactiva el movimiento, la interacción, el uso de items y el ratón.

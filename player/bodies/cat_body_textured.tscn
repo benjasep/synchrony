@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cnih30bdw25q7" path="res://player/bodies/player_body.gd" id="4_body"]
 [ext_resource type="Script" uid="uid://cxyo6q43dh040" path="res://player/bodies/head_aim_modifier.gd" id="5_aim"]
 [ext_resource type="AnimationNodeBlendTree" path="res://player/bodies/cat_locomotion.tres" id="6_locomotion"]
+[ext_resource type="Script" path="res://player/bodies/cat_accessories.gd" id="7_accessories"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_forcejeo"]
 animation = &"forcejeo"
@@ -30,12 +31,13 @@ states/forcejeo/node = SubResource("AnimationNodeAnimation_forcejeo")
 states/forcejeo/position = Vector2(600, 100)
 transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTransition_start"), "locomotion", "forcejeo", SubResource("AnimationNodeStateMachineTransition_locomotion_forcejeo"), "forcejeo", "locomotion", SubResource("AnimationNodeStateMachineTransition_forcejeo_locomotion")]
 
-[node name="CatBody" type="Node3D" node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree", "head_aim")]
+[node name="CatBody" type="Node3D" node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree", "head_aim", "accessories")]
 script = ExtResource("4_body")
 skeleton = NodePath("Model/CatBody/Model/Armature/Skeleton3D")
 skinned_mesh = NodePath("Model/CatBody/Model/Armature/Skeleton3D/Torso")
 animation_tree = NodePath("AnimationTree")
 head_aim = NodePath("Model/CatBody/Model/Armature/Skeleton3D/HeadAim")
+accessories = NodePath("Accessories")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
@@ -56,5 +58,8 @@ script = ExtResource("2_animator")
 tree = NodePath("../AnimationTree")
 tracked = NodePath("..")
 blend_parameter = &"parameters/locomotion/marcha/blend_position"
+
+[node name="Accessories" type="Node" parent="."]
+script = ExtResource("7_accessories")
 
 [editable path="Model"]

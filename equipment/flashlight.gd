@@ -10,6 +10,7 @@ signal toggled(is_on: bool)
 ##signal charge_changed(ratio: float)
 
 const GROUP: StringName = &"flashlight"
+const LENS_CLEARANCE: float = 0.05
 
 @export var light: SpotLight3D
 @export var switch_audio: AudioStreamPlayer3D
@@ -34,6 +35,8 @@ var _flicker_left: float = 0.0
 var _rapid_flicker_wait: float = 0.0
 var _flickers_in_burst: int = 0
 var _steady_light_left: float = 0.0
+var _lens_transform: Transform3D = Transform3D.IDENTITY
+var _aim_depth: float = 0.0
 
 
 ## Se apunta al grupo de linternas, llena la batería, aplica alcance y energía del haz y deja la
@@ -43,6 +46,7 @@ func _ready() -> void:
 	battery = max_battery
 	_apply_light_settings()
 	if light:
+		_lens_transform = light.transform
 		light.visible = false
 
 
@@ -66,11 +70,15 @@ func set_state(state: Dictionary) -> void:
 ## Recalcula alcance y energía del haz con la competencia del nuevo portador.
 func _on_equipped() -> void:
 	_reset_flicker()
+	_aim_depth = get_beam_range()
+	_align_beam()
 
 
 ## Cancela el apagón y el titileo en curso.
 func _on_unequipped() -> void:
 	_reset_flicker()
+	if light:
+		light.transform = _lens_transform
 
 
 ## Si está empuñada, alterna la luz en todos los peers y emite [code]used[/code].
@@ -98,6 +106,46 @@ func set_light_state(value: bool, play_switch: bool = true) -> void:
 	if switched and play_switch and switch_audio:
 		switch_audio.play()
 	toggled.emit(is_on)
+
+
+## Apunta el centro del haz al primer impacto de la mira, igual que un disparo sin dispersión.
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if not is_on or not wielder or not light:
+		return
+	var eye: Vector3 = wielder.get_aim_origin()
+	_aim_depth = get_beam_range()
+	var end: Vector3 = eye + wielder.get_aim_direction() * _aim_depth
+	var hit: Dictionary = wielder.trace_aim(eye, end)
+	if not hit.is_empty():
+		var impact: Vector3 = hit["position"]
+		_aim_depth = eye.distance_to(impact)
+	_align_beam()
+
+
+## La posición del haz acompaña al modelo cuando la pata del gato se vuelve a posar.
+func update_held_model() -> void:
+	super()
+	if is_on:
+		_align_beam()
+
+
+func _align_beam() -> void:
+	if not light or not wielder:
+		return
+	var eye: Vector3 = wielder.get_aim_origin()
+	var forward: Vector3 = wielder.get_aim_direction().normalized()
+	var depth: float = maxf(_aim_depth, LENS_CLEARANCE)
+	var target: Vector3 = eye + forward * depth
+	var lens: Transform3D = light.get_parent_node_3d().global_transform * _lens_transform
+	var lens_depth: float = (lens.origin - eye).dot(forward)
+	# Cuando el blanco queda pegado a la cámara, deja el emisor antes de la superficie.
+	if lens_depth > depth - LENS_CLEARANCE:
+		lens.origin = eye.lerp(lens.origin, (depth - LENS_CLEARANCE) / lens_depth)
+	var beam_direction: Vector3 = lens.origin.direction_to(target)
+	var rotation: Quaternion = Quaternion(-lens.basis.z.normalized(), beam_direction)
+	lens.basis = Basis(rotation) * lens.basis
+	light.global_transform = lens
 
 
 ## Con la luz encendida, gasta batería según la competencia y emite

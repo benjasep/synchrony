@@ -109,7 +109,6 @@ mesh = SubResource("BoxMesh_lintel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 size = Vector2(2, 2.4)
 locked = false
-start_open = true
 
 [node name="ObjectiveZone" type="Node3D" parent="."]
 script = ExtResource("1_zone")

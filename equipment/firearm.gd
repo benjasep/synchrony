@@ -8,7 +8,6 @@ signal reloaded
 signal ammo_changed(in_magazine: int, reserve: int)
 
 const SWAY_SOURCE: StringName = &"firearm_sway"
-const SHOT_COLLISION_MASK: int = 1 | Hitbox.HITBOX_LAYER
 const MAX_ORIGIN_OFFSET: float = 3.0
 const NO_ZONE: int = -1
 
@@ -43,7 +42,8 @@ var reserve_ammo: int = 40
 var _cooldown_left: float = 0.0
 var _reload_duration: float = 0.0
 var _reload_elapsed: float = 0.0
-var _model_rest: Transform3D
+var _reload_weight: float = 0.0
+var _reload_motion: Transform3D = Transform3D.IDENTITY
 var _debug_aim: FirearmDebugAim = null
 
 
@@ -57,8 +57,6 @@ class ShotResult:
 ## Llena el cargador y escucha el modo debug de combate.
 func _ready() -> void:
 	in_magazine = magazine_size
-	if model:
-		_model_rest = model.transform
 	Debug.combat_debug_toggled.connect(_on_combat_debug_toggled)
 
 
@@ -144,8 +142,8 @@ func cancel_reload() -> void:
 	if _reload_duration <= 0.0:
 		return
 	_reload_duration = 0.0
-	if model:
-		model.transform = _model_rest
+	_reload_weight = 0.0
+	update_held_model()
 	if wielder.player_body:
 		wielder.player_body.set_reload_pose(0.0, 0.0)
 
@@ -156,7 +154,6 @@ func _finish_reload() -> void:
 	if sounds:
 		sounds.play(&"recargar")
 	if not wielder.is_local_player():
-		_align_with_paw(0.0, Basis.IDENTITY)
 		return
 	var needed: int = magazine_size - in_magazine
 	var loaded: int = mini(needed, reserve_ammo)
@@ -176,35 +173,32 @@ func _process(delta: float) -> void:
 			_finish_reload()
 		else:
 			_pose_reload(_reload_elapsed / _reload_duration)
-	elif is_equipped() and not wielder.is_local_player():
-		_align_with_paw(0.0, Basis.IDENTITY)
 
 
 func _pose_reload(progress: float) -> void:
-	var weight: float = smoothstep(0.0, 0.22, progress) * (1.0 - smoothstep(0.80, 1.0, progress))
+	_reload_weight = smoothstep(0.0, 0.22, progress) * (1.0 - smoothstep(0.80, 1.0, progress))
 	var cat: PlayerBody = wielder.player_body
 	if cat:
-		cat.set_reload_pose(progress, weight)
-	if not model:
-		return
-	# Inclina el arma y marca el toque de la pata antes de volver a apuntar.
+		cat.set_reload_pose(progress, _reload_weight)
+	# Gesto de recarga para la cámara del dueño.
 	var tap: float = smoothstep(0.58, 0.68, progress) * (1.0 - smoothstep(0.68, 0.80, progress))
 	var tilt: Basis = Basis.from_euler(Vector3(0.22 + 0.12 * tap, 0.23, 0.62 - 0.12 * tap))
 	var offset: Vector3 = Vector3(-0.09, -0.04 + 0.02 * tap, -0.04)
-	var pose: Transform3D = _model_rest * Transform3D(tilt, offset)
-	model.transform = _model_rest.interpolate_with(pose, weight)
-	if not wielder.is_local_player():
-		_align_with_paw(weight, tilt)
+	_reload_motion = Transform3D(tilt, offset)
+	update_held_model()
 
 
-## En tercera persona la empuñadura acompaña la pata al entrar y salir del gesto.
-func _align_with_paw(weight: float, tilt: Basis) -> void:
+## Durante la recarga, el arma gira con la mano que anima el cuerpo remoto.
+func _get_grip_transform() -> Transform3D:
+	var aim: Transform3D = super()
+	if _reload_weight <= 0.0:
+		return aim
+	if wielder.is_local_player():
+		return aim.interpolate_with(aim * _reload_motion, _reload_weight)
 	var cat: PlayerBody = wielder.player_body
-	if not model or not cat:
-		return
-	var aim: Transform3D = global_transform * _model_rest
-	var grip: Vector3 = cat.get_reload_grip_position(aim.origin)
-	model.global_transform = Transform3D(aim.basis.slerp(cat.global_basis * tilt, weight), grip)
+	if cat:
+		aim.basis = aim.basis.slerp(cat.get_item_grip_transform(aim).basis, _reload_weight)
+	return aim
 
 
 ## Añade a la vista del portador el temblor de su [FirearmProficiency].
@@ -258,11 +252,7 @@ func _resolve_and_broadcast(shooter: Player, origin: Vector3, aim: Vector3,
 func _resolve_shot(shooter: Player, origin: Vector3, aim: Vector3) -> ShotResult:
 	var shot: ShotResult = ShotResult.new()
 	shot.end = origin + aim * range_meters
-	var exclude: Array[RID] = [shooter.get_rid()]
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		origin, shot.end, SHOT_COLLISION_MASK, exclude)
-	query.collide_with_areas = true
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	var hit: Dictionary = shooter.trace_aim(origin, shot.end)
 	if hit.is_empty():
 		return shot
 	shot.end = hit["position"]

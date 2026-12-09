@@ -19,22 +19,27 @@ stream_1/stream = ExtResource("5_switch_2")
 stream_2/stream = ExtResource("6_switch_3")
 stream_3/stream = ExtResource("7_switch_4")
 
-[node name="Flashlight" type="Node3D" unique_id=1556848621 node_paths=PackedStringArray("light", "switch_audio", "model")]
+[node name="Flashlight" type="Node3D" unique_id=1556848621 node_paths=PackedStringArray("light", "switch_audio", "model", "grip")]
 script = ExtResource("1_flashlight")
-light = NodePath("Light")
+light = NodePath("Model/Light")
 switch_audio = NodePath("Interruptor")
 tag = 2
 display_name = "Linterna"
 icon = ExtResource("2_r1j82")
 model = NodePath("Model")
+grip = NodePath("Model/Grip")
+follows_aim = true
 
 [node name="Model" type="Node3D" parent="." unique_id=1375773297]
 
 [node name="Mesh" parent="Model" unique_id=177835721 instance=ExtResource("3_model")]
 transform = Transform3D(0, 0, -0.0404064, 0, 0.0404064, 0, 0.0404064, 0, 0, 0, 0, -0.09007702)
 
-[node name="Light" type="SpotLight3D" parent="." unique_id=1725170893]
-position = Vector3(0, 0, -0.18)
+[node name="Grip" type="Marker3D" parent="Model"]
+position = Vector3(0.02, -0.035, -0.06)
+
+[node name="Light" type="SpotLight3D" parent="Model" unique_id=1725170893]
+position = Vector3(0, 0, -0.181)
 visible = false
 light_energy = 4.0
 spot_range = 12.0

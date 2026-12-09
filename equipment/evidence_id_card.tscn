@@ -10,15 +10,20 @@ albedo_color = Color(0.55, 0.75, 1, 1)
 material = SubResource("StandardMaterial3D_card")
 size = Vector3(0.12, 0.01, 0.08)
 
-[node name="EvidenceIdCard" type="Node3D" unique_id=1178131142 node_paths=PackedStringArray("model")]
+[node name="EvidenceIdCard" type="Node3D" unique_id=1178131142 node_paths=PackedStringArray("model", "grip")]
 script = ExtResource("1_evidence")
 tag = 6
 display_name = "Carnet"
 icon = ExtResource("2_lbx2v")
 model = NodePath("Model")
+grip = NodePath("Model/Grip")
 
 [node name="Model" type="Node3D" parent="." unique_id=237428514]
 
 [node name="Mesh" type="MeshInstance3D" parent="Model" unique_id=1754873529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
 mesh = SubResource("BoxMesh_card")
+
+[node name="Grip" type="Marker3D" parent="Model"]
+position = Vector3(-0.047, 0.012, 0.018)
+rotation = Vector3(-0.65, 0, 0)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://equipment/card_deck.tscn" id="2_deck_scene"]
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_nfuub"]
 [ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="4_body"]
+[ext_resource type="PackedScene" path="res://assets/venda_vidente.glb" id="headwear"]
 [ext_resource type="Resource" path="res://player/data/echo_vision.tres" id="5_echo"]
 [ext_resource type="Script" uid="uid://cs37o40wpba4" path="res://player/data/proficiency/card_deck_proficiency.gd" id="6_deck"]
 [ext_resource type="Resource" path="res://player/data/seer_normal_vision.tres" id="7_normal"]
@@ -23,6 +24,7 @@ display_name = "Vidente"
 move_speed = 1.2
 sprint_speed = 2.4
 body_scene = ExtResource("4_body")
+headwear_scene = ExtResource("headwear")
 eye_height = 0.9
 body_height = 1.1
 max_health = 90.0

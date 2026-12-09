@@ -88,6 +88,7 @@ class UnionFind:
 ## [MeshInstance3D] hermano creado al entrar al árbol.
 @export var skinned_mesh: MeshInstance3D
 @export var animation_tree: AnimationTree
+@export var accessories: CatAccessories
 ## Hueso de la cabeza: ella y sus descendientes se separan del cuerpo.
 @export var head_bone: StringName = &"cabeza"
 
@@ -103,8 +104,11 @@ class UnionFind:
 @export var locomotion_state: StringName = &"locomotion"
 ## Estado mientras algo lo tiene atrapado.
 @export var struggle_state: StringName = &"forcejeo"
-## Hueso que sostiene el revólver durante la recarga.
-@export var reload_hand_bone: StringName = &"manoD"
+
+@export_group("Mano")
+## El centro de la palma, en el espacio local del hueso.
+@export var item_hand_bone: StringName = &"manoD"
+@export var item_hand_offset: Vector3 = Vector3(0.0, 0.16, 0.1)
 
 @export_group("Restos")
 ## Nodos que solo se ven en la pieza de la cabeza de los restos (el muñón del cuello).
@@ -131,7 +135,7 @@ var body_mesh: MeshInstance3D = null
 
 var _split: MeshSplit = null
 var _struggling: bool = false
-var _reload_hand: int = -1
+var _item_hand: int = -1
 
 
 ## Parte la malla y oculta los nodos que solo existen en los restos. Corre al añadirse bajo
@@ -139,7 +143,7 @@ var _reload_hand: int = -1
 ## llega también a la malla nueva de la cabeza.
 func _ready() -> void:
 	if skeleton:
-		_reload_hand = skeleton.find_bone(reload_hand_bone)
+		_item_hand = skeleton.find_bone(item_hand_bone)
 	for node: Node3D in head_remains_only + body_remains_only:
 		if node:
 			node.hide()
@@ -188,11 +192,14 @@ func set_reload_pose(progress: float, weight: float) -> void:
 		animation_tree.set(&"parameters/locomotion/gesto/blend_amount", weight)
 
 
-## Posición de la pata que sujeta el arma en el mundo.
-func get_reload_grip_position(fallback: Vector3) -> Vector3:
-	if _reload_hand < 0:
+## Pose de agarre en el mundo. El giro de media vuelta hace coincidir el frente de la
+## mano con el eje -Z de los objetos y la base sin escala conserva su tamaño.
+func get_item_grip_transform(fallback: Transform3D) -> Transform3D:
+	if _item_hand < 0:
 		return fallback
-	return skeleton.to_global(skeleton.get_bone_global_pose(_reload_hand).origin)
+	var hand: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(_item_hand)
+	var grip_basis: Basis = hand.basis.orthonormalized() * Basis(Vector3.RIGHT, PI)
+	return Transform3D(grip_basis, hand * item_hand_offset)
 
 
 ## Copia el cuerpo en dos piezas, cabeza y cuerpo, con la pose actual del esqueleto congelada.
@@ -431,6 +438,9 @@ func _copy_piece(is_head: bool) -> Node3D:
 
 	_set_copy_visible(copy, head_mesh, is_head)
 	_set_copy_visible(copy, body_mesh, not is_head)
+	if accessories:
+		_set_copy_visible(copy, accessories.headwear, is_head)
+		_set_copy_visible(copy, accessories.bodywear, false)
 	for node: Node3D in head_remains_only:
 		_set_copy_visible(copy, node, is_head)
 	for node: Node3D in body_remains_only:

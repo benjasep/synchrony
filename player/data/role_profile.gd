@@ -16,6 +16,7 @@ extends Resource
 
 @export_group("Cuerpo")
 @export var body_scene: PackedScene
+@export var headwear_scene: PackedScene
 @export var eye_height: float = 1.6
 @export var body_height: float = 1.8
 @export var body_radius: float = 0.4
