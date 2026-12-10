@@ -62,15 +62,16 @@ size = Vector3(10.1, 2, 16.2)
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 1
 background_color = Color(0.103743605, 0.103743516, 0.103743516, 1)
-ambient_light_color = Color(0.101960786, 0.11372549, 0.11372549, 1)
+ambient_light_color = Color(0.15119612, 0.4498543, 0.4099507, 1)
 ambient_light_energy = 0.3
 tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.2
+fog_light_color = Color(0.17598462, 0.19432339, 0.22641367, 1)
 adjustment_enabled = true
-adjustment_brightness = 0.58
-adjustment_contrast = 0.905
-adjustment_saturation = 0.37
+adjustment_brightness = 0.6
+adjustment_contrast = 0.865
+adjustment_saturation = 0.25
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=494792580]
 metadata/_edit_lock_ = true
@@ -1138,9 +1139,9 @@ transform = Transform3D(0.9014597, 0, -0.43286318, 0, 1, 0, 0.43286318, 0, 0.901
 transform = Transform3D(0.7283192, 0, -0.68523806, 0, 1, 0, 0.68523806, 0, 0.7283192, 7.803787, 0, 35.519463)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=698567449]
-transform = Transform3D(-0.014204762, 0.10800104, -0.9940493, 0.00044384724, 0.99415016, 0.10800564, 0.99989897, 0.0010929885, -0.0141696045, -2.9097195, 12.53969, 5.6363664)
-light_color = Color(0.56032246, 0.7188261, 0.9747202, 1)
-light_energy = 0.28
+transform = Transform3D(0.6229928, -0.28584078, 0.7281311, -0.7784837, -0.31752583, 0.5414244, 0.07643927, -0.90414184, -0.42033875, 77.0001, 17.303993, 10.133926)
+light_color = Color(0.27257153, 0.55822426, 0.96388274, 1)
+light_energy = 0.3
 shadow_enabled = true
 shadow_blur = 1.5
 
