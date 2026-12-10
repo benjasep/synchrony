@@ -1,23 +1,24 @@
-[gd_resource type="Resource" script_class="Lesson" format=3]
+[gd_resource type="Resource" script_class="Lesson" format=3 uid="uid://dbtkx0xg8jnom"]
 
-[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_count"]
-[ext_resource type="Script" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
-[ext_resource type="Script" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="5_transition"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="6_condition"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/none_of_condition.gd" id="7_none_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/belief_certainty_condition.gd" id="8_certainty"]
+[ext_resource type="Script" uid="uid://dlssrtxak8mq2" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://plkexmowvqp1" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_count"]
+[ext_resource type="Script" uid="uid://dc6rkud3si7bt" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://dqft83dv60mm6" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
+[ext_resource type="Script" uid="uid://dsbg8bcojsllh" path="res://enemies/ai/enemy_transition.gd" id="5_transition"]
+[ext_resource type="Script" uid="uid://ckj8nhctep4ub" path="res://enemies/ai/enemy_condition.gd" id="6_condition"]
+[ext_resource type="Script" uid="uid://ugtgsxj2rvvt" path="res://enemies/ai/conditions/none_of_condition.gd" id="7_none_of"]
+[ext_resource type="Script" uid="uid://cfvyn06hva61p" path="res://enemies/ai/conditions/belief_certainty_condition.gd" id="8_certainty"]
 
-[sub_resource type="Resource" id="Resource_wounds"]
-script = ExtResource("2_count")
-events = Array[StringName]([&"herida_iluminada"])
-min_count = 3
+[sub_resource type="Resource" id="Resource_see_flashlights"]
+script = ExtResource("4_property")
+node = NodePath("Linternas")
+properties = Dictionary[StringName, Variant]({
+&"enabled": true
+})
 
 [sub_resource type="Resource" id="Resource_no_flashlight"]
 script = ExtResource("8_certainty")
 topics = Array[StringName]([&"linterna"])
-below = 0.05
 
 [sub_resource type="Resource" id="Resource_flashlight_seen"]
 script = ExtResource("7_none_of")
@@ -30,12 +31,10 @@ to = &"Investigar"
 condition = SubResource("Resource_flashlight_seen")
 priority = 10
 
-[sub_resource type="Resource" id="Resource_see_flashlights"]
-script = ExtResource("4_property")
-node = NodePath("Linternas")
-properties = Dictionary[StringName, Variant]({
-&"enabled": true
-})
+[sub_resource type="Resource" id="Resource_wounds"]
+script = ExtResource("2_count")
+events = Array[StringName]([&"herida_iluminada"])
+min_count = 3
 
 [resource]
 script = ExtResource("1_lesson")

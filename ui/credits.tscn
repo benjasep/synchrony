@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dj66nte78u87x"]
+[gd_scene format=3 uid="uid://dj66nte78u87x"]
 
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_m3vk0"]
 [ext_resource type="Script" uid="uid://cuqvj8grm28qy" path="res://ui/credits.gd" id="2_hvxmk"]
 
-[node name="CreditsScreen" instance=ExtResource("1_m3vk0")]
+[node name="CreditsScreen" unique_id=637553669 instance=ExtResource("1_m3vk0")]
 script = ExtResource("2_hvxmk")
 
 [node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
@@ -17,15 +17,30 @@ offset_right = 460.0
 offset_bottom = -24.0
 theme_type_variation = &"Zero"
 
-[node name="CreditsText" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
+[node name="CreditsText" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0" unique_id=1484440520]
 layout_mode = 2
 focus_mode = 2
 theme_override_constants/line_separation = 5
 theme_override_font_sizes/normal_font_size = 23
 theme_override_font_sizes/bold_font_size = 23
 bbcode_enabled = true
-text = "[center][font_size=30][b]Lobby[/b][/font_size]
+text = "[center][font_size=30][b]Equipo[/b][/font_size]
+Andre Guinart C.
+Benjamín Sepúlveda A.
+Esteban Contreras S.
+Lucas Poblete
+
+[font_size=30][b]Lobby[/b][/font_size]
 Elías Zelada
+
+[font_size=30][b]Assets[/b][/font_size]
+[b]Gothic-Like Structures[/b] — losfbrr (iglesia)
+[b]Casas[/b] — Loaffbrr (iglesia)
+[b]Lamp Post Bench TrashCan[/b] — loafbrr (bancos, postes y tachos)
+[b]PSX - Haunted Hospital Pack[/b] — creepy-stork (hospital y camas)
+[b]dodge_model[/b] — nyknck (auto)
+[b]*UPDATED* 3D Muscle Car GLB+Blend+Textures+UVs[/b] — lightsout0 (auto)
+[b]PSX Waste[/b] — daniel-jurys (basura)
 
 [font_size=30][b]Sound Effects[/b][/font_size]
 

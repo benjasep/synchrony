@@ -1,14 +1,10 @@
-[gd_resource type="Resource" script_class="Lesson" format=3]
+[gd_resource type="Resource" script_class="Lesson" format=3 uid="uid://nxreodgdxxrs"]
 
-[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_count"]
-[ext_resource type="Script" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
-[ext_resource type="Script" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
-
-[sub_resource type="Resource" id="Resource_escapes"]
-script = ExtResource("2_count")
-events = Array[StringName]([&"escapada_por_hueco"])
-min_count = 2
+[ext_resource type="Script" uid="uid://dlssrtxak8mq2" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://plkexmowvqp1" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_count"]
+[ext_resource type="Script" uid="uid://dc6rkud3si7bt" path="res://enemies/ai/lesson_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://dsbg8bcojsllh" path="res://enemies/ai/enemy_transition.gd" id="4_ovfrb"]
+[ext_resource type="Script" uid="uid://dqft83dv60mm6" path="res://enemies/ai/effects/property_lesson_effect.gd" id="4_property"]
 
 [sub_resource type="Resource" id="Resource_squeeze"]
 script = ExtResource("4_property")
@@ -16,6 +12,11 @@ node = NodePath("Locomotion")
 properties = Dictionary[StringName, Variant]({
 &"can_squeeze": true
 })
+
+[sub_resource type="Resource" id="Resource_escapes"]
+script = ExtResource("2_count")
+events = Array[StringName]([&"escapada_por_hueco"])
+min_count = 2
 
 [resource]
 script = ExtResource("1_lesson")

@@ -1,17 +1,13 @@
-[gd_resource type="Resource" script_class="Lesson" format=3]
+[gd_resource type="Resource" script_class="Lesson" format=3 uid="uid://7a5lpb4s2wss"]
 
-[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="1_lesson"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_event_count"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="3_transition"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="4_condition"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/all_of_condition.gd" id="5_all_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/time_in_state_condition.gd" id="6_time_in_state"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/armed_near_target_condition.gd" id="7_armed_near"]
-
-[sub_resource type="Resource" id="Resource_trigger"]
-script = ExtResource("2_event_count")
-events = Array[StringName]([&"ahuyentada", &"retirada_voluntaria"])
-min_count = 2
+[ext_resource type="Script" uid="uid://dlssrtxak8mq2" path="res://enemies/ai/lesson.gd" id="1_lesson"]
+[ext_resource type="Script" uid="uid://dc6rkud3si7bt" path="res://enemies/ai/lesson_effect.gd" id="1_pad6a"]
+[ext_resource type="Script" uid="uid://plkexmowvqp1" path="res://enemies/ai/conditions/event_count_condition.gd" id="2_event_count"]
+[ext_resource type="Script" uid="uid://dsbg8bcojsllh" path="res://enemies/ai/enemy_transition.gd" id="3_transition"]
+[ext_resource type="Script" uid="uid://ckj8nhctep4ub" path="res://enemies/ai/enemy_condition.gd" id="4_condition"]
+[ext_resource type="Script" uid="uid://trrsdjw24i3a" path="res://enemies/ai/conditions/all_of_condition.gd" id="5_all_of"]
+[ext_resource type="Script" uid="uid://cblvihvw2l2yl" path="res://enemies/ai/conditions/time_in_state_condition.gd" id="6_time_in_state"]
+[ext_resource type="Script" uid="uid://hqauvjm5c1er" path="res://enemies/ai/conditions/armed_near_target_condition.gd" id="7_armed_near"]
 
 [sub_resource type="Resource" id="Resource_stalk_time"]
 script = ExtResource("6_time_in_state")
@@ -20,7 +16,6 @@ max_seconds = 1.0
 
 [sub_resource type="Resource" id="Resource_armed_near"]
 script = ExtResource("7_armed_near")
-radius = 12.0
 
 [sub_resource type="Resource" id="Resource_ambush_ready"]
 script = ExtResource("5_all_of")
@@ -32,6 +27,11 @@ from = &"Acecho"
 to = &"Emboscada"
 condition = SubResource("Resource_ambush_ready")
 priority = 15
+
+[sub_resource type="Resource" id="Resource_trigger"]
+script = ExtResource("2_event_count")
+events = Array[StringName]([&"ahuyentada", &"retirada_voluntaria"])
+min_count = 2
 
 [resource]
 script = ExtResource("1_lesson")
