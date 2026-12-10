@@ -14,12 +14,16 @@ albedo_color = Color(0.35, 1, 0.55, 1)
 [sub_resource type="Environment" id="Environment_level_1"]
 background_mode = 1
 background_color = Color(0.07911486, 0.15600425, 0.17964378, 1)
-background_energy_multiplier = 0.8
+background_energy_multiplier = 0.6
 ambient_light_source = 2
-ambient_light_color = Color(0.15103373, 0.18930641, 0.27601993, 1)
+ambient_light_color = Color(0.18415496, 0.224444, 0.3228533, 1)
 ambient_light_energy = 0.1
 ssil_enabled = true
 glow_enabled = true
+adjustment_enabled = true
+adjustment_brightness = 0.86
+adjustment_contrast = 0.895
+adjustment_saturation = 1.06
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
 
@@ -50,8 +54,9 @@ agent_max_climb = 0.1
 [node name="Level1" unique_id=210873147 instance=ExtResource("1_map")]
 
 [node name="Sun" parent="." index="1" unique_id=183609652]
-transform = Transform3D(-0.09241419, -0.42902693, -0.8985519, 0.4769933, -0.8112056, 0.3382644, -0.8740349, -0.3973428, 0.2796099, -16.0691, 2.5210013, 5.5024147)
-light_color = Color(0.190606, 0.24018809, 0.24469462, 1)
+transform = Transform3D(-0.10794418, -0.7748088, -0.622912, 0.5448243, -0.57020825, 0.61484087, -0.8315736, -0.27300912, 0.48368528, -16.0691, 2.5210013, 5.5024147)
+light_color = Color(0.2227371, 0.31792328, 0.31939995, 1)
+light_energy = 0.25
 
 [node name="Pesadilla" parent="Enemies" parent_id_path=PackedInt32Array(795720703) index="1" unique_id=1739204511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.1729336)
