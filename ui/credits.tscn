@@ -10,12 +10,52 @@ script = ExtResource("2_hvxmk")
 text = "Credits"
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
+anchor_top = 0.06
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_right = 460.0
+offset_bottom = -24.0
 theme_type_variation = &"Zero"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
+[node name="CreditsText" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
 layout_mode = 2
+focus_mode = 2
+theme_override_constants/line_separation = 5
+theme_override_font_sizes/normal_font_size = 23
+theme_override_font_sizes/bold_font_size = 23
 bbcode_enabled = true
-text = "[center]
-[b]Lobby[/b]
+text = "[center][font_size=30][b]Lobby[/b][/font_size]
 Elías Zelada
+
+[font_size=30][b]Sound Effects[/b][/font_size]
+
+[b][url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url][/b]
+[url=https://freesound.org/people/crazy_sam/sounds/182307/]miau.wav[/url] — crazy_sam (edited excerpts)
+[url=https://freesound.org/people/Darsycho/sounds/790887/]random monster sounds 4[/url] — Darsycho (edited excerpts)
+[url=https://freesound.org/people/Riley_Garinger/sounds/731875/]Eerie Terror Drone Movement 04 (Short)[/url] — Riley_Garinger
+
+[b][url=https://creativecommons.org/publicdomain/zero/1.0/]CC0 1.0[/url][/b]
+[url=https://freesound.org/people/Bachsambora/sounds/749366/]Getting in the crystal city[/url] — Bachsambora
+[url=https://freesound.org/people/Beefmaster69/sounds/531725/]giant footsteps.mp3[/url] — Beefmaster69
+[url=https://freesound.org/people/Blackie666/sounds/111695/]Terror FX 1[/url] — Blackie666
+[url=https://freesound.org/people/camcon35/sounds/405168/]cerrajero[/url] — camcon35
+[url=https://freesound.org/people/Cindycats/sounds/744509/]terror_creature1[/url] — Cindycats
+[url=https://freesound.org/people/colorsCrimsonTears/sounds/609025/]Power down 2 - Rpg[/url] — colorsCrimsonTears
+[url=https://freesound.org/people/craigsmith/sounds/675720/]S24-30 Human heartbeat; fast.wav[/url] — craigsmith
+[url=https://freesound.org/people/cris/sounds/167686/]FootSteps in a Concrete Corridor 2[/url] — cris
+[url=https://freesound.org/people/deleted_user_6718832/sounds/365256/]gun shot.wav[/url] — deleted_user_6718832
+[url=https://freesound.org/people/falcospizaetus/sounds/489942/]MetallicSteps01[/url] — falcospizaetus
+[url=https://freesound.org/people/IENBA/sounds/831642/]Generic Game Pick Up[/url] — IENBA
+[url=https://kenney.nl/assets/impact-sounds]Impact Sounds[/url] and [url=https://kenney.nl/assets/rpg-audio]RPG Audio[/url] — Kenney
+[url=https://freesound.org/people/MLaudio/sounds/615100/]magic_game_win_success_2.wav[/url] — MLaudio
+[url=https://freesound.org/people/Mr_KeybOred/sounds/414498/]Demon/Monster Awoken[/url] — Mr_KeybOred
+[url=https://freesound.org/people/PostProdDog/sounds/537836/]footsteps head off to the left on gravel[/url] — PostProdDog
+[url=https://freesound.org/people/ProductionNow/sounds/234237/]Eating Juicy Meat.wav[/url] — ProductionNow
+[url=https://freesound.org/people/SrPipox/sounds/688435/]interruptor[/url] — SrPipox
+[url=https://freesound.org/people/squashy555/sounds/240091/]haunted shrills.wav[/url] — squashy555
+[url=https://freesound.org/people/TheLittleCrow/sounds/845194/]Sci-Fi Textures, Whooshes, Warbles[/url] — TheLittleCrow
+[url=https://freesound.org/people/thomasanthony321/sounds/682772/]Running footsteps on wood.WAV[/url] — thomasanthony321
+[url=https://freesound.org/people/vabadus/packs/9325/]Desert Eagle .50AE[/url] — vabadus
 [/center]"
+
+[connection signal="meta_clicked" from="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer/CreditsText" to="." method="_on_credit_link_clicked"]
