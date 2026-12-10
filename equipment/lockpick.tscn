@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/sound_bank.gd" id="2_sounds"]
 [ext_resource type="PackedScene" path="res://HUD/lockpick_widget.tscn" id="3_widget"]
 [ext_resource type="PackedScene" path="res://assets/ganzua.glb" id="4_model"]
+[ext_resource type="Texture2D" uid="uid://duhefpb6r020v" path="res://assets/texturesItems/iconGanzua.png" id="5_icon"]
 [ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_1.wav" id="sfx_llave_1"]
 [ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_7.wav" id="sfx_llave_7"]
 [ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_3.wav" id="sfx_llave_3"]
@@ -66,6 +67,7 @@ script = ExtResource("1_lockpick")
 sounds = NodePath("Sonidos")
 tag = 3
 display_name = "Ganzúa"
+icon = ExtResource("5_icon")
 model = NodePath("Model")
 grip = NodePath("Model/Grip")
 hud_scene = ExtResource("3_widget")
