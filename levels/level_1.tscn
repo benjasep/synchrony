@@ -13,17 +13,45 @@ albedo_color = Color(0.35, 1, 0.55, 1)
 
 [sub_resource type="Environment" id="Environment_level_1"]
 background_mode = 1
-background_color = Color(0.018, 0.025, 0.045, 1)
+background_color = Color(0.07911486, 0.15600425, 0.17964378, 1)
+background_energy_multiplier = 0.8
 ambient_light_source = 2
-ambient_light_color = Color(0.45, 0.52, 0.68, 1)
-ambient_light_energy = 0.06
+ambient_light_color = Color(0.15103373, 0.18930641, 0.27601993, 1)
+ambient_light_energy = 0.1
+ssil_enabled = true
+glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_btoec"]
+resource_local_to_scene = true
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+cell_size = 0.2
+cell_height = 0.1
+agent_height = 1.1
+agent_radius = 0.4
+agent_max_climb = 0.1
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_gwceb"]
+resource_local_to_scene = true
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+cell_size = 0.2
+cell_height = 0.1
+agent_height = 1.8
+agent_radius = 1.0
+agent_max_climb = 0.1
 
 [node name="Level1" unique_id=210873147 instance=ExtResource("1_map")]
 
 [node name="Sun" parent="." index="1" unique_id=183609652]
-visible = false
+transform = Transform3D(-0.09241419, -0.42902693, -0.8985519, 0.4769933, -0.8112056, 0.3382644, -0.8740349, -0.3973428, 0.2796099, -16.0691, 2.5210013, 5.5024147)
+light_color = Color(0.190606, 0.24018809, 0.24469462, 1)
 
 [node name="Pesadilla" parent="Enemies" parent_id_path=PackedInt32Array(795720703) index="1" unique_id=1739204511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.1729336)
@@ -74,6 +102,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21765327, 0.80899334, 0.283
 shape = SubResource("BoxShape3D_a1n5f")
 
 [node name="revivir" type="Marker3D" parent="." index="10" unique_id=1367951638]
-position = Vector3(-20.63, 0, -45.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 0, -45.9)
+
+[node name="Navigation" parent="." index="11"]
+navigation_mesh = SubResource("NavigationMesh_btoec")
+
+[node name="EnemyNavigation" parent="." index="12"]
+navigation_mesh = SubResource("NavigationMesh_gwceb")
 
 [editable path="Extraction"]
