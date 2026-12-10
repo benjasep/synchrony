@@ -13,18 +13,17 @@ albedo_color = Color(0.35, 1, 0.55, 1)
 
 [sub_resource type="Environment" id="Environment_level_1"]
 background_mode = 1
-background_color = Color(0.025, 0.035, 0.06, 1)
+background_color = Color(0.018, 0.025, 0.045, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.45, 0.52, 0.68, 1)
-ambient_light_energy = 0.2
+ambient_light_energy = 0.06
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a1n5f"]
 
 [node name="Level1" unique_id=210873147 instance=ExtResource("1_map")]
 
 [node name="Sun" parent="." index="1" unique_id=183609652]
-light_color = Color(0.65, 0.74, 0.95, 1)
-light_energy = 0.25
+visible = false
 
 [node name="Pesadilla" parent="Enemies" parent_id_path=PackedInt32Array(795720703) index="1" unique_id=1739204511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.1729336)

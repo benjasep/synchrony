@@ -25,7 +25,10 @@ func _ready() -> void:
 ## pasa a la sala de espera. Si no puede crear el servidor, muestra el error unos segundos.
 func _host() -> void:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
-	var err: Error = peer.create_server(Statics.PORT, Statics.MAX_CLIENTS)
+	var max_clients: int = Statics.MAX_CLIENTS
+	if Game.instance.use_roles:
+		max_clients = mini(max_clients, RoleDatabase.get_selectable_roles().size() - 1)
+	var err: Error = peer.create_server(Statics.PORT, max_clients)
 	if err != OK:
 		error_label.show()
 		error_timer.stop()

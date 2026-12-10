@@ -17,6 +17,7 @@ extends Control
 
 
 var LOBBY_PLAYER_SCENE: PackedScene = preload("res://lobby/lobby_player.tscn")
+var _role_buttons: Dictionary[Statics.Role, Button] = {}
 
 
 ## Muestra el nombre propio, conecta los botones y las señales de [code]Game[/code] (en el
@@ -26,25 +27,18 @@ func _ready() -> void:
 	player_name.text = Game.instance.get_current_player().name
 	ready_button.pressed.connect(_toggle_ready)
 	Game.instance.players_updated.connect(_handle_players_updated)
-	Game.instance.player_updated.connect(func(_id: int) -> void: _update_ready_button())
+	Game.instance.player_updated.connect(_handle_player_updated)
 	Game.instance.vote_updated.connect(func(_id: int) -> void: _handle_vote_updated())
 	if multiplayer.is_server():
 		start_timer.timeout.connect(func() -> void: _start_game.rpc(Game.instance.selected_level))
-	_handle_players_updated()
 	role_button.visible = Game.instance.use_roles
 	back_button.pressed.connect(_handle_back_pressed)
 	role_button.pressed.connect(_handle_role_pressed)
 	role_container.hide()
 	game_start_container.hide()
-	
-	_update_ready_button()
-	
 	if Game.instance.use_roles:
 		_fill_role_container()
-		var role: Statics.Role = Game.instance.get_current_player().role
-		role_button.text = RoleDatabase.get_role_name(role)
-		if role == Statics.Role.NONE:
-			role_button.text = "Role?"
+	_handle_players_updated()
 
 
 ## Actualiza la cuenta atrás con los segundos restantes, redondeados hacia arriba.
@@ -77,6 +71,7 @@ func _handle_players_updated() -> void:
 			var lobby_player_inst: LobbyPlayer = LOBBY_PLAYER_SCENE.instantiate()
 			lobby_player_inst.set_player(player)
 			player_list.add_child(lobby_player_inst)
+	_refresh_role_buttons()
 	_update_ready_button()
 	if multiplayer.is_server():
 		Game.instance.reset_votes()
@@ -102,18 +97,39 @@ func _fill_role_container() -> void:
 	# registrar un .tres, sin tocar esta UI.
 	for role: Statics.Role in RoleDatabase.get_selectable_roles():
 		var button: Button = Button.new()
-		button.text = RoleDatabase.get_role_name(role)
 		button.pressed.connect(func() -> void: _update_role(role))
 		role_list.add_child(button)
+		_role_buttons[role] = button
 
 
-## Cambia el rol del jugador local en todos los peers, lo muestra en el botón y cierra el
-## selector.
-## Recibe: [param role] — rol elegido.
+## Solicita el rol. El selector se cierra cuando llega la asignación confirmada.
 func _update_role(role: Statics.Role) -> void:
+	if Game.instance.get_current_player().role == role:
+		role_container.hide()
+		return
 	Game.instance.set_current_player_role(role)
-	role_button.text = RoleDatabase.get_role_name(role)
-	role_container.hide()
+
+
+func _handle_player_updated(_id: int) -> void:
+	_refresh_role_buttons()
+	_update_ready_button()
+
+
+## Muestra el rol confirmado y bloquea las opciones que ya tiene otro jugador.
+func _refresh_role_buttons() -> void:
+	var current: Statics.PlayerData = Game.instance.get_current_player()
+	if not Game.instance.use_roles or not current:
+		return
+	var current_name: String = "Role?" if current.role == Statics.Role.NONE else RoleDatabase.get_role_name(current.role)
+	if role_button.text != current_name:
+		role_button.text = current_name
+		role_container.hide()
+	for role: Statics.Role in _role_buttons:
+		var holder: Statics.PlayerData = Game.instance.get_role_owner(role)
+		var occupied: bool = holder != null and holder != current
+		var button: Button = _role_buttons[role]
+		button.disabled = occupied
+		button.text = RoleDatabase.get_role_name(role) + (" (ocupado)" if occupied else "")
 
 
 ## Responde a [code]Game.vote_updated[/code]: refresca el estado propio y, en el servidor,
@@ -161,45 +177,20 @@ func _start_game(level: StringName) -> void:
 	get_tree().change_scene_to_packed(scene)
 
 
-## Comprueba las condiciones de inicio de [code]Game[/code]: mínimo de jugadores y, si se usan
-## roles, que todos tengan uno, que estén todos cubiertos ([code]all_roles[/code]) y que no se
-## repitan ([code]unique_roles[/code]).
-## Devuelve: [code]true[/code] si la partida puede empezar.
+## Comprueba el mínimo de jugadores y que cada uno tenga un rol válido y distinto.
 func _can_start_game() -> bool:
-	var quantity: bool = Game.instance.players.size() >= Game.instance.min_players
-	var completion: bool = not Game.instance.use_roles or not Game.instance.all_roles or _are_all_roles_selected()
-	var uniqueness: bool = not Game.instance.use_roles or not Game.instance.unique_roles or _are_all_roles_unique()
-	var fullness: bool = not Game.instance.use_roles or _all_players_selected_role()
-	return quantity and completion and uniqueness and fullness
+	if Game.instance.players.size() < Game.instance.min_players:
+		return false
+	if not Game.instance.use_roles:
+		return true
+	var available: Array[Statics.Role] = RoleDatabase.get_selectable_roles()
+	for player: Statics.PlayerData in Game.instance.players:
+		if not available.has(player.role):
+			return false
+		available.erase(player.role)
+	return not Game.instance.all_roles or available.is_empty()
 
 
 ## Deshabilita el botón de listo mientras no se cumplan las condiciones de inicio.
 func _update_ready_button() -> void:
 	ready_button.disabled = not _can_start_game()
-
-
-## Devuelve [code]true[/code] si cada rol seleccionable lo tiene al menos un jugador.
-func _are_all_roles_selected() -> bool:
-	var roles: Array[Statics.Role] = RoleDatabase.get_selectable_roles()
-	for player: Statics.PlayerData in Game.instance.players:
-		roles.erase(player.role)
-	return roles.is_empty()
-
-
-## Devuelve [code]true[/code] si ningún rol se repite; también da [code]false[/code] si algún
-## jugador tiene un rol no seleccionable, como [code]NONE[/code].
-func _are_all_roles_unique() -> bool:
-	var roles: Array[Statics.Role] = RoleDatabase.get_selectable_roles()
-	for player: Statics.PlayerData in Game.instance.players:
-		if roles.has(player.role):
-			roles.erase(player.role)
-		else:
-			return false
-	return true
-
-## Devuelve [code]true[/code] si ningún jugador tiene el rol [code]NONE[/code].
-func _all_players_selected_role() -> bool:
-	for player: Statics.PlayerData in Game.instance.players:
-		if player.role == Statics.Role.NONE:
-			return false
-	return true

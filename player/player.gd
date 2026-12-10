@@ -92,7 +92,7 @@ func _process(delta: float) -> void:
 
 ## Actualiza el agarre tras mover el cuerpo y al terminar de posar su esqueleto.
 func _update_remote_held_item() -> void:
-	if not is_local_player() and inventory and inventory.active_item:
+	if is_inside_tree() and not is_local_player() and inventory and inventory.active_item:
 		inventory.active_item.update_held_model()
 
 

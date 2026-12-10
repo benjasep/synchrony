@@ -50,22 +50,11 @@ func _handle_connection_failed() -> void:
 		Debug.log("Connection Failed")
 
 
-## Al conectarse otro peer, le envía los datos del jugador local con [code]send_data[/code] si
-## el nuevo es el servidor o si este peer ya tiene índice: así el servidor recibe al recién
-## llegado y el recién llegado recibe a todos. No hace nada si el jugador local aún no está en
-## la lista (caso de lobby_test).
+## Registra la conexión de otro peer cuando la depuración está activa.
 ## Recibe: [param id] — id de peer del que se conectó.
 func _handle_peer_connected(id: int) -> void:
 	if debug:
 		Debug.log("Peer connected %d" % id)
-	
-	if not Game.instance.get_current_player():
-		# exception for lobby test
-		return
-	
-	# If it's server or I already have an index assigned
-	if id == 1 or Game.instance.get_current_player().index != -1:
-		send_data.rpc_id(id, Game.instance.get_current_player().to_dict())
 
 
 ## Al desconectarse un cliente, vuelve a la sala de espera (si está activado y no se está ya
@@ -136,18 +125,24 @@ func go_to_join() -> void:
 	reset()
 
 
-## Recibe los datos de un jugador y lo añade (o actualiza) en [code]Game[/code]. Si llega al
-## servidor, viene de un recién llegado: le asigna el siguiente índice y lo reenvía a todos los
-## clientes, así el índice es autoritativo del servidor. Si los datos son del jugador local,
-## actualiza el índice y el título de ventana de [code]Debug[/code]. No es
-## [code]call_local[/code]: el servidor no se la reenvía a sí mismo.
-## Recibe: [param data] — [code]PlayerData.to_dict()[/code] del jugador.
+## Inscribe al remitente y le envía los roles vigentes antes de anunciarlo a la sala.
 @rpc("any_peer", "reliable")
-func send_data(data: Dictionary) -> void:
-	if multiplayer.is_server():
-		# A new player sent its data to the server, assing an index
-		data.index = Game.instance.players.size()
-		send_data.rpc(data)
+func register_player(player_name: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var id: int = multiplayer.get_remote_sender_id()
+	if Game.instance.get_player(id):
+		return
+	for current: Statics.PlayerData in Game.instance.players:
+		_receive_player.rpc_id(id, current.to_dict())
+	var player: Statics.PlayerData = Statics.PlayerData.new(id, player_name, Game.instance.players.size())
+	_receive_player.rpc(player.to_dict())
+	Game.instance.add_player(player)
+
+
+## Recibe del servidor los datos de un jugador y confirma el índice propio al entrar.
+@rpc("authority", "reliable")
+func _receive_player(data: Dictionary) -> void:
 	if debug:
 		Debug.log("Player data from %s received" % data.name)
 	Game.instance.add_player(Statics.PlayerData.from_dict(data))

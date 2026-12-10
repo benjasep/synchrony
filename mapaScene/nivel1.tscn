@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://3y6s62of233c" path="res://objetos/hospital_scene.tscn" id="1_hymea"]
 [ext_resource type="PackedScene" uid="uid://c0y61nd1aforj" path="res://mapaScene/casa.tscn" id="1_swmnm"]
-[ext_resource type="Texture2D" uid="uid://dp68ker5hvwi5" path="res://assets/suelo.jpg" id="4_o0nf2"]
 [ext_resource type="PackedScene" uid="uid://dxa306jcbwo8t" path="res://objetos/iglesia.tscn" id="4_v13m4"]
 [ext_resource type="PackedScene" uid="uid://ci5jsl6im2els" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/scenes/parts/roof/roof_a_1x_3.tscn" id="5_v13m4"]
 [ext_resource type="PackedScene" uid="uid://cb0tcec13lsft" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/scenes/parts/wall/post_a_c.tscn" id="6_r46fr"]
@@ -14,12 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bbk7jdh0f75tj" path="res://assets/props/bolsa_realAHORASI.tscn" id="12_2a8g7"]
 [ext_resource type="PackedScene" uid="uid://85gatcyy23px" path="res://assets/Aula_con_entrada.glb" id="13_2a8g7"]
 [ext_resource type="PackedScene" uid="uid://chvpnvrm7may6" path="res://assets/toilet/SM_portable_Toilet_001.glb" id="14_wgenj"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxgx3"]
-albedo_texture = ExtResource("4_o0nf2")
-metallic = 0.4
-metallic_specular = 0.37
-uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
 
@@ -447,7 +440,7 @@ metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Nivel/suelo" unique_id=399746352]
 transform = Transform3D(79, 0, 0, 0, 79, 0, 0, 0, 79, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_vxgx3")
+material_override = ExtResource("10_r46fr")
 mesh = SubResource("PlaneMesh_yf5fn")
 skeleton = NodePath("../../..")
 metadata/_edit_lock_ = true
@@ -1134,6 +1127,7 @@ transform = Transform3D(0.7283192, 0, -0.68523806, 0, 1, 0, 0.68523806, 0, 0.728
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=698567449]
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 26.25, 0)
 light_color = Color(0.5411765, 0.7058824, 0.972549, 1)
+light_energy = 0.28
 shadow_enabled = true
 shadow_blur = 1.5
 

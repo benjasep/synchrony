@@ -21,10 +21,10 @@ agent_max_climb = 0.1
 
 [sub_resource type="Environment" id="Environment_greybox"]
 background_mode = 1
-background_color = Color(0.05, 0.06, 0.09, 1)
+background_color = Color(0.033, 0.041, 0.065, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.45, 0.5, 0.6, 1)
-ambient_light_energy = 0.4
+ambient_light_energy = 0.125
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
 size = Vector3(60, 1, 60)
@@ -49,7 +49,7 @@ environment = SubResource("Environment_greybox")
 
 [node name="Sun" type="DirectionalLight3D" parent="." index="4" unique_id=1580471987]
 transform = Transform3D(0.8192, -0.4394, 0.3687, 0, 0.6428, 0.766, -0.5736, -0.6275, 0.5266, 0, 10, 0)
-light_energy = 0.8
+light_energy = 0.32
 shadow_enabled = true
 
 [node name="Map" type="Node3D" parent="." index="5" unique_id=548465742 groups=["navigation_source"]]

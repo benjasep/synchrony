@@ -13,7 +13,6 @@ static var instance: Game
 
 @export var multiplayer_test: bool = false
 @export var use_roles: bool = true
-@export var unique_roles: bool = true # won't start with repeated roles
 @export var all_roles: bool = true # won't start if all roles aren't selected
 @export var min_players: int = 2 # won't start if there are at least these players
 @export var fill_screen: bool = true
@@ -175,20 +174,39 @@ func update_indices(player_indices: Dictionary) -> void:
 	players_updated.emit()
 
 
-## Asigna el rol a un jugador y emite [code]player_updated[/code]. RPC que cualquier peer envía
-## a todos, incluido él mismo, a través de [code]set_current_player_role()[/code].
-## Recibe: [param id] — id de peer del jugador; [param role] — rol elegido.
+## Devuelve al jugador que tiene [param role], o [code]null[/code] si está libre.
+func get_role_owner(role: Statics.Role) -> Statics.PlayerData:
+	for player: Statics.PlayerData in players:
+		if player.role == role:
+			return player
+	return null
+
+
+## El servidor acepta la primera solicitud por un rol libre y toma el jugador del remitente.
 @rpc("any_peer", "reliable", "call_local")
-func set_player_role(id: int, role: Statics.Role) -> void:
+func _request_player_role(role: Statics.Role) -> void:
+	if not multiplayer.is_server() or not use_roles:
+		return
+	var id: int = multiplayer.get_remote_sender_id()
+	if not get_player(id) or not RoleDatabase.get_selectable_roles().has(role) or get_role_owner(role):
+		return
+	_set_player_role.rpc(id, role)
+
+
+## Aplica la asignación confirmada por el servidor en todos los peers.
+@rpc("authority", "reliable", "call_local")
+func _set_player_role(id: int, role: Statics.Role) -> void:
 	var player: Statics.PlayerData = get_player(id)
+	if not player:
+		return
 	player.role = role
 	player_updated.emit(id)
 
 
-## Cambia el rol del jugador local en todos los peers.
+## Solicita al servidor cambiar el rol del jugador local.
 ## Recibe: [param role] — rol elegido.
 func set_current_player_role(role: Statics.Role) -> void:
-	set_player_role.rpc(multiplayer.get_unique_id(), role)
+	_request_player_role.rpc_id(Statics.SERVER_ID, role)
 
 
 ## Marca a un jugador como listo o no (el voto hace de «listo») y emite
