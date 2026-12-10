@@ -578,22 +578,37 @@ func _verify_physical_enemy() -> void:
 ## Verifica el modelo, sus clips, su escala, hitboxes y visibilidad exclusiva del vidente.
 func _verify_ethereal_enemy() -> void:
 	print("--- Monstruo vidente ---")
-	var enemy: Enemy = (load("res://enemies/monster_vidente/monster_vidente.tscn") as PackedScene).instantiate() as Enemy
+	var enemy: Enemy = (load("res://enemies/ethereal_entity.tscn") as PackedScene).instantiate() as Enemy
+	var brain: EnemyBrain = enemy.get_node("Brain")
+	brain.active = false
+	# Las copias para la distorsión pertenecen a una capa distinta del modelo que se verifica aquí.
+	enemy.get_node("Distortion").free()
 	get_tree().root.add_child.call_deferred(enemy)
 	await get_tree().process_frame
 	_check("usa Enemy y su modelo propio", enemy.model_scene != null and not enemy.model_placeholder.visible)
 	_check("solo en la capa eterea", enemy.is_ethereal and _all_meshes_in_layer(enemy.model, Statics.ETHEREAL_VISUAL_LAYER))
 	_check("misma salud que la pesadilla", is_equal_approx(enemy.health.current_health, 300.0))
-	var animation_players: Array[Node] = enemy.find_children("*", "AnimationPlayer", true, false)
-	var clips: AnimationPlayer = animation_players[0] as AnimationPlayer if animation_players.size() == 1 else null
-	_check("trae sus clips sin arbol y nada los reproduce",
-		enemy.find_children("*", "AnimationTree", true, false).is_empty() and clips != null \
-		and clips.has_animation(&"idle") and clips.has_animation(&"ataque") and not clips.is_playing())
+	var tree: AnimationTree = enemy.model.get_node_or_null("MonsterVidenteModel/AnimationTree")
+	_check("arbol de animacion activo y rig de drenaje cableado", tree != null and tree.active \
+		and enemy.melee_rig != null and enemy.melee_rig.tree == tree and enemy.melee_rig.is_valid())
+	if tree:
+		for clip: StringName in [&"idle", &"walk", &"ataque", &"Apertura_cara", &"hundirse_tierra", &"emerger_tierra"]:
+			_check("el arbol usa el clip %s" % clip, tree.has_animation(clip))
 	_check("hitboxes propias cableadas", not enemy.hitboxes.is_empty())
 	for hitbox: Hitbox in enemy.hitboxes:
 		_check("hitbox recibe dano etereo y usa la salud del enemigo", hitbox.health == enemy.health \
 			and hitbox.accepted_damage_types == Statics.DamageType.ETHEREAL)
 	var model: Node3D = enemy.model.get_node("MonsterVidenteModel/Model") as Node3D
+	var skeleton: Skeleton3D = model.get_node("Armature/Skeleton3D")
+	var locomotion: EtherealLocomotion = enemy.get_node("Locomotion")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var face: Vector3 = (skeleton.get_bone_global_pose(skeleton.find_bone("cara.L")).origin \
+		+ skeleton.get_bone_global_pose(skeleton.find_bone("cara.R")).origin) * 0.5
+	var neck: Vector3 = skeleton.get_bone_global_pose(skeleton.find_bone("cuello")).origin
+	var facing: Vector3 = skeleton.global_basis * (face - neck)
+	facing.y = 0.0
+	_check("la pose animada mira en la direccion de avance", facing.normalized().dot(locomotion.get_facing()) > 0.95)
 	var mesh: MeshInstance3D = model.get_node("Armature/Skeleton3D/columna") as MeshInstance3D
 	var bounds: AABB = mesh.global_transform * mesh.get_aabb()
 	_check("un metro mas alto que la version de dos metros", is_equal_approx(bounds.size.y, 3.03499981))

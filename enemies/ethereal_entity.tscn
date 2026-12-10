@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="25_flashlights"]
 [ext_resource type="Script" path="res://enemies/components/ethereal_distortion.gd" id="26_distortion"]
 [ext_resource type="Script" path="res://enemies/components/ethereal_sounds.gd" id="27_sounds"]
+[ext_resource type="Script" path="res://enemies/monster_vidente/ethereal_ground_animator.gd" id="28_ground_animation"]
 [ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/etereo.aparicion.wav" id="sfx_emerge"]
 [ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/hundirse.wav" id="sfx_sink"]
 [ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_1_corto.wav" id="sfx_hurt_1"]
@@ -183,6 +184,17 @@ script = ExtResource("10_closest")
 [sub_resource type="Resource" id="Resource_flashlights"]
 script = ExtResource("25_flashlights")
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ethereal"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Locomotion:ground_animation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="EtherealEntity" instance=ExtResource("1_base")]
 collision_mask = 0
 is_ethereal = true
@@ -193,6 +205,9 @@ cast_shadow = 0
 
 [node name="Combat" parent="." index="3" node_paths=PackedStringArray("basic_attack")]
 basic_attack = NodePath("../Drain")
+
+[node name="Synchronizer" parent="." index="6"]
+replication_config = SubResource("SceneReplicationConfig_ethereal")
 
 [node name="Drain" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("2_drain")
@@ -217,6 +232,12 @@ run_speed = 1.8
 turn_speed = 3.0
 arrive_distance = 0.5
 forward = Vector3(0, 0, 1)
+
+[node name="GroundAnimator" type="Node" parent="." node_paths=PackedStringArray("enemy", "locomotion")]
+script = ExtResource("28_ground_animation")
+enemy = NodePath("..")
+locomotion = NodePath("../Locomotion")
+tree_path = NodePath("MonsterVidenteModel/AnimationTree")
 
 [node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("5_senses")

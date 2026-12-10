@@ -3,8 +3,8 @@ extends EnemyLocomotion
 
 ## Locomoción del etéreo: flota en línea recta atravesando muros a ras del suelo que pisa, y se
 ## hunde bajo el suelo para emerger en otro sitio. Bajo el haz de una linterna avanza según su
-## sintonía y no puede hundirse. Solo en el servidor; los clientes lo ven por la posición
-## replicada.
+## sintonía y no puede hundirse. El servidor simula el movimiento y replica la posición y el
+## avance de la animación del suelo.
 
 signal sink_started(point: Vector3)
 signal emerge_started(point: Vector3)
@@ -47,6 +47,9 @@ const GROUND_COLLISION_MASK: int = 1
 @export var body_height: float = 3.1
 ## Segundos que tarda en emerger si no tiene sintonía que lo diga.
 @export var default_emerge_time: float = 2.0
+
+## Fase y avance normalizado para que cada peer reproduzca la pose junto a la posición.
+@export_storage var ground_animation: Vector2 = Vector2.ZERO
 
 var _phase: SinkPhase = SinkPhase.NONE
 var _phase_time: float = 0.0
@@ -256,6 +259,7 @@ func _advance_sink(delta: float) -> void:
 	enemy.velocity = Vector3.ZERO
 	_phase_time += delta
 	var progress: float = get_phase_progress()
+	ground_animation.y = progress
 	var position: Vector3 = enemy.global_position
 	match _phase:
 		SinkPhase.SINKING:
@@ -306,6 +310,7 @@ func _set_phase(phase: SinkPhase, duration: float) -> void:
 	_phase = phase
 	_phase_time = 0.0
 	_phase_duration = duration
+	ground_animation = Vector2(phase, 0.0)
 
 
 ## Enciende o apaga las hitboxes del enemigo.
