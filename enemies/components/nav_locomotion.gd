@@ -75,13 +75,13 @@ var _parameters: NavigationPathQueryParameters3D = NavigationPathQueryParameters
 var _result: NavigationPathQueryResult3D = NavigationPathQueryResult3D.new()
 
 
-## Prepara las consultas de camino y abandona el cruce si el enemigo se retira o reaparece.
+## Prepara las consultas de camino y abandona el cruce si el enemigo desaparece o reaparece.
 func _ready() -> void:
 	super()
 	_parameters.metadata_flags = NavigationPathQueryParameters3D.PATH_METADATA_INCLUDE_TYPES \
 		| NavigationPathQueryParameters3D.PATH_METADATA_INCLUDE_RIDS
 	if enemy:
-		enemy.retreated.connect(_abandon_crossing)
+		enemy.vanished.connect(_abandon_crossing)
 		enemy.returned.connect(_abandon_crossing)
 
 
@@ -196,6 +196,17 @@ func get_nearest_reachable_point(target: Vector3) -> Vector3:
 		return target
 	var region: LevelNavigation = LevelNavigation.find(navigation_agent)
 	return NavigationServer3D.map_get_closest_point(region.get_navigation_map(), target)
+
+
+## Devuelve hasta [param count] puntos al azar de su malla, repartidos por su superficie.
+func sample_points(count: int) -> PackedVector3Array:
+	var points: PackedVector3Array = PackedVector3Array()
+	if not is_navigation_ready():
+		return points
+	var map: RID = LevelNavigation.find(navigation_agent).get_navigation_map()
+	for i: int in count:
+		points.append(NavigationServer3D.map_get_random_point(map, LevelNavigation.WALK_LAYER, true))
+	return points
 
 
 ## Devuelve el punto más cercano a [param target] al que llega desde donde está.
@@ -342,7 +353,10 @@ func _advance(delta: float) -> void:
 		var speed: float = _speed
 		if _path_index == _path.size() - 1:
 			speed = minf(speed, sqrt(2.0 * braking * to_point.length()))
-		_walk_towards(to_point, speed, delta)
+		if _looking:
+			_back_towards(to_point, speed, delta)
+		else:
+			_walk_towards(to_point, speed, delta)
 	else:
 		_move(Vector3.ZERO, delta)
 	if _is_stuck(delta):
@@ -529,6 +543,12 @@ func _walk_towards(direction: Vector3, speed: float, delta: float) -> void:
 	var facing: Vector3 = get_facing()
 	var flat: Vector3 = Vector3(direction.x, 0.0, direction.z).normalized()
 	_move(facing * speed * clampf(facing.dot(flat), 0.0, 1.0), delta)
+
+
+## Avanza hacia [param direction] sin girar hacia allí: gira hacia el punto al que mira.
+func _back_towards(direction: Vector3, speed: float, delta: float) -> void:
+	_turn_towards(_look_point - enemy.global_position, delta)
+	_move(Vector3(direction.x, 0.0, direction.z).normalized() * speed, delta)
 
 
 ## Acelera hacia [param wanted], aplica la gravedad y mueve al enemigo.

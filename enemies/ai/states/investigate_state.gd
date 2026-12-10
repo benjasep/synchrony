@@ -17,6 +17,8 @@ enum Phase {
 @export var focus_topics: Array[StringName] = [EnemyMemory.BELIEF_TRAIL, EnemyMemory.BELIEF_NOISE]
 ## Segundos de antigüedad de la evidencia por debajo de los que corre en vez de andar.
 @export var run_below_age: float = 3.0
+## Metros, en planta, a la meta de su foco por encima de los que corre aunque la evidencia sea vieja.
+@export var run_beyond_distance: float = 10.0
 ## Segundos que sostiene su foco sin acercarse a él.
 @export var follow_patience: float = 4.0
 ## Certeza que quita a su foco cada punto de búsqueda en el que no percibe a nadie.
@@ -111,8 +113,10 @@ func tick(delta: float) -> void:
 		finish()
 		return
 	if focus.topic != _focus_topic or focus.updated_usec != _focus_usec:
-		_orient(focus)
-		return
+		if not _is_seen_out_of_reach(focus):
+			_orient(focus)
+			return
+		_focus_usec = focus.updated_usec
 	match _phase:
 		Phase.FOLLOWING:
 			_tick_following(focus, delta)
@@ -201,6 +205,12 @@ func _pick_focus() -> EnemyBelief:
 	return best
 
 
+## Devuelve [code]true[/code] si [param focus] solo repite que ve, donde no llega, a la presa que ya no sigue.
+func _is_seen_out_of_reach(focus: EnemyBelief) -> bool:
+	return _phase != Phase.FOLLOWING and focus.topic == _focus_topic \
+		and focus.source == EnemyBelief.Source.SIGHT and not locomotion.can_reach(focus.position)
+
+
 ## Toma [param focus] como foco y sale hacia su sitio.
 func _orient(focus: EnemyBelief) -> void:
 	_focus_topic = focus.topic
@@ -231,7 +241,8 @@ func _tick_following(focus: EnemyBelief, delta: float) -> void:
 	_move_left -= delta
 	if _move_left <= 0.0 or not locomotion.is_moving:
 		_move_left = move_interval
-		var speed: float = locomotion.run_speed if focus.age < run_below_age \
+		var speed: float = locomotion.run_speed \
+			if focus.age < run_below_age or distance > run_beyond_distance \
 			else locomotion.walk_speed
 		if not locomotion.move_to(_goal, speed):
 			_begin_searching(focus)

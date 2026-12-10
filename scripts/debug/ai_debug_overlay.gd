@@ -47,6 +47,8 @@ const OBSERVED_COLOR: Color = Color(1.0, 0.95, 0.55)
 const AMBUSH_COLOR: Color = Color(1.0, 0.45, 0.65)
 const AMBUSH_SITE_COLOR: Color = Color(0.95, 0.2, 0.5)
 const AMBUSH_ABANDONED_COLOR: Color = Color(0.95, 0.2, 0.5, 0.4)
+const FLIGHT_COLOR: Color = Color(1.0, 0.75, 0.2)
+const FLIGHT_STUCK_COLOR: Color = Color(1.0, 0.75, 0.2, 0.4)
 
 var _enemy_ids: Array[int] = []
 var _rescan_left: float = 0.0
@@ -209,8 +211,8 @@ func _draw_enemy(enemy: Enemy) -> void:
 	var brain: EnemyBrain = enemy.get_node_or_null(^"Brain") as EnemyBrain
 	if not brain:
 		return
-	if not enemy.is_retreated:
-		if brain.senses:
+	if not enemy.is_hidden:
+		if brain.senses and not enemy.is_retreated:
 			_draw_senses(brain.senses)
 		if brain.locomotion:
 			_draw_path(brain.locomotion)
@@ -223,6 +225,7 @@ func _draw_enemy(enemy: Enemy) -> void:
 		_draw_search(investigate)
 	_draw_ethereal(brain)
 	_draw_ambush(brain)
+	_draw_flight(brain)
 	_add_label(_describe(enemy, brain), enemy.global_position + Vector3.UP * LABEL_HEIGHT,
 		LABEL_COLOR, LABEL_FONT_SIZE)
 
@@ -251,9 +254,10 @@ func _describe(enemy: Enemy, brain: EnemyBrain) -> String:
 		else:
 			lines.append("sin presa")
 		for belief: EnemyBelief in memory.get_beliefs():
-			lines.append("%s%s %s %.2f %s %.1f s%s" % ["» " if belief.topic == focus else "",
+			lines.append("%s%s %s %.2f %s %.1f s%s%s" % ["» " if belief.topic == focus else "",
 				belief.topic, make_bar(belief.certainty), belief.certainty,
 				_source_name(belief.source), belief.age,
+				" ±%.1f m" % belief.uncertainty if belief.uncertainty > 0.05 else "",
 				" ⏸ en camino" if memory.is_held(belief.topic) else ""])
 		if is_escape_notice_visible(enemy):
 			lines.append("¡ESCAPADA POR HUECO! (%d)"
@@ -270,7 +274,9 @@ func _describe(enemy: Enemy, brain: EnemyBrain) -> String:
 				phase = "cruce: cruza · "
 		lines.append("%scolarse: %s" % [phase, "sí" if walker.can_squeeze else "no"])
 	lines.append_array(_describe_learning(brain))
-	if enemy.is_retreated:
+	if enemy.is_fleeing():
+		lines.append(_describe_flight(brain))
+	elif enemy.is_retreated:
 		lines.append("RETIRADA")
 	return "\n".join(lines)
 
@@ -343,13 +349,22 @@ func _draw_memory(memory: EnemyMemory) -> void:
 		var noise_color: Color = _faded(NOISE_BELIEF_COLOR, noise.certainty)
 		_add_circle(noise.position + Vector3.UP * GROUND_LIFT, 0.6, noise_color)
 		_add_line(noise.position, noise.position + Vector3.UP * POST_HEIGHT, noise_color)
+		_draw_uncertainty(noise, noise_color)
 		_draw_route(memory, noise, noise_color)
 	var trail: EnemyBelief = memory.get_trail()
 	if not trail:
 		return
 	var color: Color = _faded(get_source_color(trail.source), trail.certainty)
 	_add_marker(trail.position, color)
+	_draw_uncertainty(trail, color)
 	_draw_route(memory, trail, color)
+
+
+## Dibuja, si la creencia salió de un sonido impreciso, el círculo de lo que puede errar.
+func _draw_uncertainty(belief: EnemyBelief, color: Color) -> void:
+	if belief.uncertainty > 0.05:
+		_add_circle(belief.position + Vector3.UP * GROUND_LIFT, belief.uncertainty,
+			Color(color, color.a * 0.5))
 
 
 ## Dibuja la creencia de la linterna que vio, como las demás y con su nombre.
@@ -717,6 +732,32 @@ func _draw_ambush(brain: EnemyBrain) -> void:
 		_add_marker(withdraw, AMBUSH_COLOR)
 		_add_line(brain.enemy.global_position + Vector3.UP * GROUND_LIFT,
 			withdraw + Vector3.UP * GROUND_LIFT, AMBUSH_COLOR)
+
+
+## Dibuja la huida: adónde corre, con una línea desde el enemigo, dónde se atascó y la última
+## consulta.
+func _draw_flight(brain: EnemyBrain) -> void:
+	var retreat: RetreatState = brain.current_state as RetreatState
+	if not retreat or not brain.active or not brain.enemy.is_fleeing():
+		return
+	_draw_spot_search(retreat.get_last_query(), PackedVector3Array(), false, Vector3.ZERO)
+	for stuck: Vector3 in retreat.get_stuck_points():
+		_add_cross(stuck, 0.35, FLIGHT_STUCK_COLOR)
+	if retreat.has_destination():
+		var destination: Vector3 = retreat.get_destination()
+		_add_marker(destination, FLIGHT_COLOR)
+		_add_line(brain.enemy.global_position + Vector3.UP * GROUND_LIFT,
+			destination + Vector3.UP * GROUND_LIFT, FLIGHT_COLOR)
+
+
+## Devuelve la línea de la etiqueta de la huida: si la ven y cuánto lleva sin que la vean.
+func _describe_flight(brain: EnemyBrain) -> String:
+	var retreat: RetreatState = brain.current_state as RetreatState
+	if not retreat:
+		return "HUYENDO"
+	return "HUYENDO · %s · sin verla %.1f / %.1f s · a %.1f m" % [
+		"la ven" if retreat.is_seen() else "no la ven", retreat.get_unseen_seconds(),
+		retreat.vanish_unseen_time, retreat.get_nearest_player_distance()]
 
 
 ## Devuelve las líneas de la etiqueta de la Emboscada: fase, respaldo y cuánto la ven.

@@ -18,6 +18,22 @@ var radius: float = 0.0
 var source: Node3D = null
 var direction: Vector3 = Vector3.ZERO
 var time_msec: int = 0
+## Metros que puede distar [code]position[/code] de donde pasó de verdad, para quien lo percibió.
+var uncertainty: float = 0.0
+
+
+## Devuelve una copia percibida en [param point] con [param error] metros de incertidumbre.
+func heard_at(point: Vector3, error: float) -> Stimulus:
+	var copy: Stimulus = Stimulus.new()
+	copy.kind = kind
+	copy.cause = cause
+	copy.position = point
+	copy.radius = radius
+	copy.source = source
+	copy.direction = direction
+	copy.time_msec = time_msec
+	copy.uncertainty = error
+	return copy
 
 
 ## Devuelve [code]true[/code] si [param point] queda dentro del alcance del estímulo.

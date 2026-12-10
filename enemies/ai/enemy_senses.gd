@@ -15,6 +15,10 @@ const SIGHT_COLLISION_MASK: int = 1
 @export_group("Oído")
 ## Clases de estímulo que oye.
 @export var perceived_kinds: Array[Statics.StimulusKind] = [Statics.StimulusKind.NOISE]
+## Fracción de la distancia al origen que puede errar al juzgar a qué distancia sonó algo.
+@export_range(0.0, 1.0, 0.01) var hearing_range_error: float = 0.0
+## Grados que puede errar al juzgar de qué dirección vino un sonido.
+@export_range(0.0, 45.0, 0.5) var hearing_bearing_error: float = 0.0
 
 @export_group("Vista")
 ## Metros de alcance de la vista.
@@ -156,10 +160,33 @@ func is_within_touch(player: Player) -> bool:
 	return enemy.global_position.distance_to(player.global_position) <= touch_radius
 
 
-## Emite [code]stimulus_perceived[/code] si el estímulo le llega.
+## Devuelve [param stimulus] tal como lo sitúa desde donde está: con error de distancia y de
+## dirección que crece con lo lejos que sonó, o el mismo estímulo si su oído es exacto.
+func localize(stimulus: Stimulus) -> Stimulus:
+	var offset: Vector3 = stimulus.position - enemy.global_position
+	offset.y = 0.0
+	var distance: float = offset.length()
+	if distance < 0.01 or (hearing_range_error <= 0.0 and hearing_bearing_error <= 0.0):
+		return stimulus
+	var bearing: float = deg_to_rad(hearing_bearing_error)
+	var heard: Vector3 = offset.rotated(Vector3.UP, randf_range(-bearing, bearing)) \
+		* (1.0 + randf_range(-hearing_range_error, hearing_range_error))
+	var point: Vector3 = enemy.global_position + heard
+	point.y = stimulus.position.y
+	return stimulus.heard_at(point, get_hearing_uncertainty(distance))
+
+
+## Devuelve los metros que puede errar al situar un sonido a [param distance] metros.
+func get_hearing_uncertainty(distance: float) -> float:
+	var along: float = distance * hearing_range_error
+	var across: float = distance * tan(deg_to_rad(hearing_bearing_error))
+	return sqrt(along * along + across * across)
+
+
+## Emite [code]stimulus_perceived[/code], tal como lo sitúa, si el estímulo le llega.
 func _on_stimulus_emitted(stimulus: Stimulus) -> void:
 	if can_hear(stimulus):
-		stimulus_perceived.emit(stimulus)
+		stimulus_perceived.emit(localize(stimulus))
 
 
 ## Se conecta a [param bus] y se desconecta del anterior.

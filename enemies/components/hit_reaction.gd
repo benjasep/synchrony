@@ -56,9 +56,10 @@ func has_rig() -> bool:
 
 
 ## Devuelve [code]true[/code] si ahora mismo el enemigo puede reaccionar: con
-## [HitReactionRig], presente, vivo y sin agarre en curso. No mira [code]min_interval[/code].
+## [HitReactionRig], a la vista (también huyendo), vivo y sin agarre en curso. No mira
+## [code]min_interval[/code].
 func can_react() -> bool:
-	if not has_rig() or not enemy or enemy.is_retreated:
+	if not has_rig() or not enemy or enemy.is_hidden:
 		return false
 	if enemy.health and enemy.health.is_dead:
 		return false

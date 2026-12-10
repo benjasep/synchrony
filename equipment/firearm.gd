@@ -28,7 +28,7 @@ const NO_ZONE: int = -1
 ## Disparos por segundo.
 @export var fire_rate: float = 4.0
 ## Metros hasta donde se oye cada disparo.
-@export var noise_radius: float = 40.0
+@export var noise_radius: float = 80.0
 
 @export_group("Munición")
 ## Balas por cargador.

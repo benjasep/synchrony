@@ -44,6 +44,12 @@ func tick(_delta: float) -> void:
 	pass
 
 
+## Devuelve [code]true[/code] mientras no percibir a su presa no cuenta como perderla, porque
+## aparta la vista a propósito.
+func is_keeping_target() -> bool:
+	return false
+
+
 ## Marca el estado como terminado.
 func finish() -> void:
 	is_finished = true

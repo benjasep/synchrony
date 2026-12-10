@@ -13,4 +13,6 @@ func is_met(brain: EnemyBrain) -> bool:
 		return false
 	if brain.senses.can_perceive(brain.memory.get_target()):
 		return false
+	if brain.current_state and brain.current_state.is_keeping_target():
+		return false
 	return brain.memory.get_seconds_since_seen() >= seconds

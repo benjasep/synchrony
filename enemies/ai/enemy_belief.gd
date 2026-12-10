@@ -13,6 +13,8 @@ enum Source {
 var topic: StringName = &""
 var source: Source = Source.SIGHT
 var position: Vector3 = Vector3.ZERO
+## Metros que puede distar [code]position[/code] de donde está de verdad (0: lo vio).
+var uncertainty: float = 0.0
 var velocity: Vector3 = Vector3.ZERO
 var certainty: float = 1.0
 var lifetime: float = 10.0

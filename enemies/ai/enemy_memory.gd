@@ -69,6 +69,8 @@ const BELIEF_AMBUSH: StringName = &"emboscada"
 @export var noise_match_time_margin: float = 0.5
 ## Segundos tras verla o tocarla durante los que un ruido suyo no mueve el rastro.
 @export var sight_over_hearing: float = 0.5
+## Metros de incertidumbre de un sonido por encima de los que no deduce de él hacia dónde va.
+@export var motion_max_uncertainty: float = 3.0
 
 @export_group("Llamadas")
 ## Clases de estímulo que atribuye como ruido.
@@ -490,41 +492,61 @@ func _observe_prey() -> void:
 ## Atribuye un ruido al rastro o a la creencia de ruido, o abre una nueva.
 func _hear(stimulus: Stimulus) -> void:
 	var trail: EnemyBelief = get_trail()
-	if trail and _is_plausible(trail, stimulus.position):
+	if trail and _is_plausible(trail, stimulus):
 		var sensed: bool = trail.source == EnemyBelief.Source.SIGHT \
 			or trail.source == EnemyBelief.Source.TOUCH
 		if (sensed and trail.age < sight_over_hearing) or _is_perceiving(trail.subject):
 			reinforce(BELIEF_TRAIL, hearing_certainty)
 			return
-		var interval: float = maxf(trail.age, MIN_HEARING_INTERVAL)
-		var step: Vector3 = _flatten(stimulus.position - trail.position)
-		trail.velocity = (step / interval).limit_length(prey_max_speed)
-		_trail_velocity_known = true
-		_note_crossing(trail, trail.position, stimulus.position, interval)
-		_apply_evidence(trail, stimulus.position, EnemyBelief.Source.HEARING, hearing_certainty)
+		_hear_as(trail, stimulus)
 		return
 	var noise: EnemyBelief = get_belief(BELIEF_NOISE)
-	if noise and _is_plausible(noise, stimulus.position):
-		var interval: float = maxf(noise.age, MIN_HEARING_INTERVAL)
-		var step: Vector3 = _flatten(stimulus.position - noise.position)
-		noise.velocity = (step / interval).limit_length(prey_max_speed)
-		_note_crossing(noise, noise.position, stimulus.position, interval)
-		_apply_evidence(noise, stimulus.position, EnemyBelief.Source.HEARING, hearing_certainty)
+	if noise and _is_plausible(noise, stimulus):
+		_hear_as(noise, stimulus)
 		return
-	remember(BELIEF_NOISE, stimulus.position, EnemyBelief.Source.HEARING, hearing_certainty,
-		noise_lifetime)
+	var fresh: EnemyBelief = remember(BELIEF_NOISE, stimulus.position, EnemyBelief.Source.HEARING,
+		hearing_certainty, noise_lifetime)
+	fresh.uncertainty = stimulus.uncertainty
 
 
-## Devuelve [code]true[/code] si lo que describe [param belief] pudo llegar a [param point].
-func _is_plausible(belief: EnemyBelief, point: Vector3) -> bool:
-	var reach: float = prey_max_speed * (belief.age + noise_match_time_margin) + noise_match_margin
-	return _flatten(point - belief.position).length() <= reach
+## Lleva [param belief] hacia el sonido; solo deduce hacia dónde va si el sonido es preciso.
+func _hear_as(belief: EnemyBelief, stimulus: Stimulus) -> void:
+	var prior: float = _get_spread(belief)
+	var total: float = prior * prior + stimulus.uncertainty * stimulus.uncertainty
+	var point: Vector3 = stimulus.position
+	var uncertainty: float = 0.0
+	if stimulus.uncertainty > 0.0 and total > 0.0001:
+		point = belief.position.lerp(stimulus.position, prior * prior / total)
+		uncertainty = prior * stimulus.uncertainty / sqrt(total)
+	var interval: float = maxf(belief.age, MIN_HEARING_INTERVAL)
+	if stimulus.uncertainty <= motion_max_uncertainty:
+		belief.velocity = (_flatten(point - belief.position) / interval).limit_length(prey_max_speed)
+		_note_crossing(belief, belief.position, point, interval)
+	else:
+		belief.velocity = Vector3.ZERO
+	if belief.topic == BELIEF_TRAIL:
+		_trail_velocity_known = stimulus.uncertainty <= motion_max_uncertainty
+	_apply_evidence(belief, point, EnemyBelief.Source.HEARING, hearing_certainty, uncertainty)
 
 
-## Da a [param belief] evidencia nueva: posición, fuente y certeza.
+## Devuelve los metros en los que puede estar ya lo que describe [param belief].
+func _get_spread(belief: EnemyBelief) -> float:
+	var moved: float = prey_max_speed * belief.age
+	return sqrt(belief.uncertainty * belief.uncertainty + moved * moved)
+
+
+## Devuelve [code]true[/code] si lo que describe [param belief] pudo causar [param stimulus].
+func _is_plausible(belief: EnemyBelief, stimulus: Stimulus) -> bool:
+	var reach: float = prey_max_speed * (belief.age + noise_match_time_margin) + noise_match_margin \
+		+ belief.uncertainty + stimulus.uncertainty
+	return _flatten(stimulus.position - belief.position).length() <= reach
+
+
+## Da a [param belief] evidencia nueva: posición, fuente, certeza y cuántos metros puede errar.
 func _apply_evidence(belief: EnemyBelief, position: Vector3, source: EnemyBelief.Source,
-		certainty: float) -> void:
+		certainty: float, uncertainty: float = 0.0) -> void:
 	belief.position = position
+	belief.uncertainty = uncertainty
 	belief.source = source
 	belief.reinforce(certainty)
 	belief.lifetime = _get_lifetime(belief.topic, belief.lifetime)

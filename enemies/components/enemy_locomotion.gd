@@ -53,12 +53,15 @@ var _braking: bool = false
 var _released: bool = false
 var _released_frame: int = 0
 var _squeeze: bool = true
+var _look_point: Vector3 = Vector3.ZERO
+var _looking: bool = false
 
 
-## Se detiene en seco cuando el enemigo se retira o reaparece.
+## Se detiene en seco cuando el enemigo se retira, desaparece o reaparece.
 func _ready() -> void:
 	if enemy:
 		enemy.retreated.connect(halt)
+		enemy.vanished.connect(halt)
 		enemy.returned.connect(halt)
 
 
@@ -66,6 +69,7 @@ func _ready() -> void:
 func move_to(target: Vector3, speed: float, squeeze: bool = true) -> bool:
 	if not _is_server() or not enemy or speed <= 0.0:
 		return false
+	_looking = false
 	_released = false
 	_braking = false
 	_speed = speed
@@ -92,9 +96,30 @@ func run_to(target: Vector3, squeeze: bool = true) -> bool:
 	return move_to(target, run_speed, squeeze)
 
 
+## Va a [param target] a [param speed] m/s, sin colarse, sin dejar de mirar a [param look_point]:
+## retrocede. Solo la locomoción con camino lo respeta; las demás avanzan mirando adonde van.
+func back_away_to(target: Vector3, look_point: Vector3, speed: float) -> bool:
+	if not move_to(target, speed, false):
+		return false
+	_look_point = look_point
+	_looking = true
+	return true
+
+
+## Cambia el punto al que mira mientras retrocede.
+func set_look_point(point: Vector3) -> void:
+	_look_point = point
+
+
+## Devuelve [code]true[/code] mientras retrocede mirando a un punto.
+func is_backing_away() -> bool:
+	return is_moving and _looking
+
+
 ## Olvida el destino y frena hasta pararse.
 func stop() -> void:
 	is_moving = false
+	_looking = false
 	_released = false
 	_on_stopped()
 	_start_braking()
@@ -103,6 +128,7 @@ func stop() -> void:
 ## Olvida el destino y se detiene en el acto.
 func halt() -> void:
 	is_moving = false
+	_looking = false
 	_released = false
 	_braking = false
 	_on_stopped()
@@ -162,6 +188,12 @@ func get_closest_reachable_point(target: Vector3, _squeeze_allowed: bool = true)
 	return target
 
 
+## Devuelve hasta [param count] puntos al azar por los que podría moverse; la base no conoce
+## ninguno.
+func sample_points(_count: int) -> PackedVector3Array:
+	return PackedVector3Array()
+
+
 ## Devuelve la barrera que le impide llegar a un punto, o [code]null[/code] si no hay.
 func find_barrier(_target_point: Vector3) -> Barrier:
 	return null
@@ -203,10 +235,10 @@ func get_flat_distance_to(point: Vector3) -> float:
 	return offset.length()
 
 
-## Devuelve [code]true[/code] si no debe moverse: retirado o con un ataque en curso que no le
-## deja moverse.
+## Devuelve [code]true[/code] si no debe moverse: oculto o con un ataque en curso que no le deja
+## moverse.
 func is_suspended() -> bool:
-	if not enemy or enemy.is_retreated:
+	if not enemy or enemy.is_hidden:
 		return true
 	return combat != null and combat.blocks_movement()
 

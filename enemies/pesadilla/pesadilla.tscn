@@ -60,6 +60,8 @@
 [ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.rugido_2.wav" id="sfx_rugido_2"]
 [ext_resource type="AudioStream" path="res://assets/audios/pesadilla/mordida_pesadilla.wav" id="sfx_mordida_1"]
 [ext_resource type="AudioStream" path="res://assets/audios/pesadilla/separar_cabeza_impacto.wav" id="sfx_separacion_1"]
+[ext_resource type="Script" path="res://enemies/ai/conditions/stalk_pressed_condition.gd" id="67_stalk_pressed"]
+[ext_resource type="Script" path="res://enemies/return_point_selector.gd" id="68_return_selector"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tick"]
 resource_local_to_scene = true
@@ -176,6 +178,22 @@ conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_atta
 script = ExtResource("26_all_of")
 conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_weak_spot_hit"), SubResource("Resource_cond_not_attacking")])
 
+[sub_resource type="Resource" id="Resource_cond_player_reachable"]
+script = ExtResource("20_player_perceived")
+reachable_only = true
+
+[sub_resource type="Resource" id="Resource_cond_target_reachable_now"]
+script = ExtResource("30_target_reachable")
+allow_squeeze = true
+
+[sub_resource type="Resource" id="Resource_cond_target_unreachable"]
+script = ExtResource("27_none_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_target_reachable_now")])
+
+[sub_resource type="Resource" id="Resource_cond_target_out_of_reach"]
+script = ExtResource("26_all_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_target_perceived"), SubResource("Resource_cond_target_unreachable")])
+
 [sub_resource type="Resource" id="Resource_t_retreated"]
 script = ExtResource("9_transition")
 to = &"Retirada"
@@ -212,7 +230,7 @@ priority = 10
 script = ExtResource("9_transition")
 from = &"Investigar"
 to = &"Acecho"
-condition = SubResource("Resource_cond_player_perceived")
+condition = SubResource("Resource_cond_player_reachable")
 priority = 20
 
 [sub_resource type="Resource" id="Resource_t_investigate_patrol"]
@@ -240,6 +258,27 @@ from = &"Acecho"
 to = &"Investigar"
 condition = SubResource("Resource_cond_target_lost")
 priority = 20
+
+[sub_resource type="Resource" id="Resource_t_stalk_out_of_reach"]
+script = ExtResource("9_transition")
+from = &"Acecho"
+to = &"Investigar"
+condition = SubResource("Resource_cond_target_out_of_reach")
+priority = 20
+
+[sub_resource type="Resource" id="Resource_cond_stalk_pressed"]
+script = ExtResource("67_stalk_pressed")
+
+[sub_resource type="Resource" id="Resource_cond_pressed_strike"]
+script = ExtResource("26_all_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_stalk_pressed"), SubResource("Resource_cond_target_reachable")])
+
+[sub_resource type="Resource" id="Resource_t_stalk_pressed"]
+script = ExtResource("9_transition")
+from = &"Acecho"
+to = &"Carga"
+condition = SubResource("Resource_cond_pressed_strike")
+priority = 12
 
 [sub_resource type="Resource" id="Resource_t_stalk_charge"]
 script = ExtResource("9_transition")
@@ -294,8 +333,13 @@ to = &"Patrulla"
 condition = SubResource("Resource_cond_finished")
 priority = 10
 
+[sub_resource type="Resource" id="Resource_return_selector"]
+script = ExtResource("68_return_selector")
+
 [node name="Pesadilla" node_paths=PackedStringArray("squeeze_collision") instance=ExtResource("1_base")]
 model_scene = ExtResource("2_model")
+flees = true
+return_selector = SubResource("Resource_return_selector")
 squeeze_collision = NodePath("SqueezeCollision")
 
 [node name="Collision" parent="." index="0"]
@@ -373,6 +417,9 @@ can_squeeze = false
 [node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
 script = ExtResource("6_senses")
 enemy = NodePath("..")
+hearing_range_error = 0.2
+hearing_bearing_error = 8.0
+sight_range = 20.0
 eye_height = 1.1
 forward = Vector3(-1, 0, 0)
 
@@ -387,7 +434,7 @@ lit_sense = NodePath("../Iluminada")
 [node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat", "learning")]
 script = ExtResource("8_brain")
 initial_state = &"Patrulla"
-transitions = Array[ExtResource("9_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_low_health"), SubResource("Resource_t_return"), SubResource("Resource_t_patrol_stalk"), SubResource("Resource_t_patrol_investigate"), SubResource("Resource_t_investigate_stalk"), SubResource("Resource_t_investigate_patrol"), SubResource("Resource_t_investigate_give_up"), SubResource("Resource_t_stalk_patrol"), SubResource("Resource_t_stalk_investigate"), SubResource("Resource_t_stalk_charge"), SubResource("Resource_t_charge_stalk"), SubResource("Resource_t_charge_cut"), SubResource("Resource_emb_t_strike"), SubResource("Resource_emb_t_give_up")])
+transitions = Array[ExtResource("9_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_low_health"), SubResource("Resource_t_return"), SubResource("Resource_t_patrol_stalk"), SubResource("Resource_t_patrol_investigate"), SubResource("Resource_t_investigate_stalk"), SubResource("Resource_t_investigate_patrol"), SubResource("Resource_t_investigate_give_up"), SubResource("Resource_t_stalk_patrol"), SubResource("Resource_t_stalk_investigate"), SubResource("Resource_t_stalk_out_of_reach"), SubResource("Resource_t_stalk_charge"), SubResource("Resource_t_stalk_pressed"), SubResource("Resource_t_charge_stalk"), SubResource("Resource_t_charge_cut"), SubResource("Resource_emb_t_strike"), SubResource("Resource_emb_t_give_up")])
 target_selector = SubResource("Resource_selector")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
@@ -409,8 +456,9 @@ script = ExtResource("14_stalk")
 [node name="Carga" type="Node" parent="Brain"]
 script = ExtResource("15_charge")
 
-[node name="Retirada" type="Node" parent="Brain"]
+[node name="Retirada" type="Node" parent="Brain" node_paths=PackedStringArray("watched")]
 script = ExtResource("16_retreat")
+watched = NodePath("../../Visto")
 
 [node name="Learning" type="Node" parent="." node_paths=PackedStringArray("enemy", "brain")]
 script = ExtResource("32_learning")

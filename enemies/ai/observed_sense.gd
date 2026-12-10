@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 func refresh() -> void:
 	var found: Observer = null
 	var point: Vector3 = Vector3.ZERO
-	if enemy and enemy.is_inside_tree() and not enemy.is_retreated:
+	if enemy and enemy.is_inside_tree() and not enemy.is_hidden:
 		var points: PackedVector3Array = get_body_points()
 		for observer: Observer in _order_by_previous(collect_observers()):
 			var index: int = find_visible_point(observer, points)

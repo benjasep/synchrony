@@ -23,7 +23,8 @@ uv1_scale = Vector3(50, 50, 50)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_57qmd"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo"]
+size = Vector3(158, 1, 158)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_car_box"]
 size = Vector3(1.994606, 1.12516, 4.000966)
@@ -90,9 +91,13 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa5" parent="Nivel/RootNivel" unique_id=657752552 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.329216, -0.004531324, -0.50505805)
+right_opening = 1
+back_opening = 1
+door_locked = true
 
 [node name="root_casa6" parent="Nivel/RootNivel" unique_id=1715566942 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 34.387226, -0.004531324, -18.461147)
+back_opening = 1
 
 [node name="root_casa7" parent="Nivel/RootNivel" unique_id=803989139 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 27.320595, -0.004531324, -18.461147)
@@ -127,6 +132,8 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa6" parent="Nivel/RootNivel2" unique_id=554556764 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 34.387226, -0.004531324, -18.461147)
+left_opening = 2
+door_locked = true
 
 [node name="root_casa7" parent="Nivel/RootNivel2" unique_id=1137876867 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 27.320595, -0.004531324, -18.461147)
@@ -173,6 +180,8 @@ transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524,
 
 [node name="root_casa10" parent="Nivel/RootNivel3" unique_id=866181585 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 7.0175495, -0.004531324, -18.461147)
+right_opening = 1
+door_locked = true
 
 [node name="RootNivel4" type="Node3D" parent="Nivel" unique_id=4458779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31764984, 0, 29.652428)
@@ -189,6 +198,7 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa4" parent="Nivel/RootNivel4" unique_id=6347389 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, -0.068645954, -0.004531324, -0.50505805)
+left_opening = 2
 
 [node name="root_casa5" parent="Nivel/RootNivel4" unique_id=868265108 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.329216, -0.004531324, -0.50505805)
@@ -207,6 +217,7 @@ transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524,
 
 [node name="root_casa10" parent="Nivel/RootNivel4" unique_id=1184741598 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 7.0175495, -0.004531324, -18.461147)
+door_locked = true
 
 [node name="cuadraCasa" type="Node3D" parent="Nivel" unique_id=1597621400]
 metadata/_edit_lock_ = true
@@ -229,6 +240,8 @@ metadata/_edit_lock_ = true
 
 [node name="root_casa" parent="Nivel/cuadraCasa/redondo2" unique_id=1716504559 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 20.540361, -0.004531324, -30.127945)
+left_opening = 1
+door_locked = true
 
 [node name="root_casa2" parent="Nivel/cuadraCasa/redondo2" unique_id=793981789 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
@@ -290,6 +303,7 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa2" parent="Nivel/cuadraCasa2/redondo" unique_id=1305596958 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
+right_opening = 2
 
 [node name="root_casa3" parent="Nivel/cuadraCasa2/redondo" unique_id=283490615 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.488262, -0.004531324, -30.127945)
@@ -300,6 +314,7 @@ metadata/_edit_lock_ = true
 
 [node name="root_casa" parent="Nivel/cuadraCasa2/redondo2" unique_id=1357993356 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 20.540361, -0.004531324, -30.127945)
+door_locked = true
 
 [node name="root_casa2" parent="Nivel/cuadraCasa2/redondo2" unique_id=779628324 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
@@ -374,6 +389,8 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa2" parent="Nivel/cuadraCasa3/redondo2" unique_id=485116203 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
+right_opening = 1
+door_locked = true
 
 [node name="root_casa3" parent="Nivel/cuadraCasa3/redondo2" unique_id=396625826 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.488262, -0.004531324, -30.127945)
@@ -436,8 +453,8 @@ skeleton = NodePath("../../..")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Nivel/suelo" unique_id=917933284]
-transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
-shape = SubResource("WorldBoundaryShape3D_57qmd")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_suelo")
 metadata/_edit_lock_ = true
 
 [node name="letreros" type="Node3D" parent="Nivel" unique_id=1479516025]
@@ -457,12 +474,15 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa4" parent="Nivel/RootNivel5" unique_id=1524936192 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, -0.068645954, -0.004531324, -0.50505805)
+left_opening = 2
+door_locked = true
 
 [node name="root_casa5" parent="Nivel/RootNivel5" unique_id=370667527 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.329216, -0.004531324, -0.50505805)
 
 [node name="root_casa6" parent="Nivel/RootNivel5" unique_id=2055774860 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 34.387226, -0.004531324, -18.461147)
+door_locked = true
 
 [node name="root_casa7" parent="Nivel/RootNivel5" unique_id=21973081 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 27.320595, -0.004531324, -18.461147)
@@ -488,6 +508,7 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa2" parent="Nivel/cuadraCasa4/redondo" unique_id=1803723569 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
+right_opening = 1
 
 [node name="root_casa3" parent="Nivel/cuadraCasa4/redondo" unique_id=1218855370 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.488262, -0.004531324, -30.127945)
@@ -501,6 +522,7 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa2" parent="Nivel/cuadraCasa4/redondo2" unique_id=1870225746 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 34.32188, -0.004531324, -30.127945)
+door_locked = true
 
 [node name="root_casa3" parent="Nivel/cuadraCasa4/redondo2" unique_id=1236881762 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.488262, -0.004531324, -30.127945)
@@ -562,12 +584,16 @@ transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0
 
 [node name="root_casa4" parent="Nivel/RootNivel6" unique_id=419332635 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, -0.068645954, -0.004531324, -0.50505805)
+door_locked = true
 
 [node name="root_casa5" parent="Nivel/RootNivel6" unique_id=1610494609 instance=ExtResource("1_swmnm")]
 transform = Transform3D(0.9999935, 0.0029761633, -0.0020187895, -0.0029760688, 0.9999955, 4.9660794e-05, 0.0020189288, -4.3625227e-05, 0.999998, 27.329216, -0.004531324, -0.50505805)
+back_opening = 1
 
 [node name="root_casa6" parent="Nivel/RootNivel6" unique_id=62896996 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 34.387226, -0.004531324, -18.461147)
+left_opening = 2
+back_opening = 1
 
 [node name="root_casa7" parent="Nivel/RootNivel6" unique_id=1251717622 instance=ExtResource("1_swmnm")]
 transform = Transform3D(-0.99998254, -0.0034906114, 0.0047792224, -0.0034906524, 0.9999941, 3.6376783e-12, -0.0047791917, -1.668259e-05, -0.99998873, 27.320595, -0.004531324, -18.461147)

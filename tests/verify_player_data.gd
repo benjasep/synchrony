@@ -331,9 +331,11 @@ func _verify_body_animation(path: String, test_speed: float, playback_path: Stri
 	_check("el arbol ve idle, caminar y correr", animator.tree.has_animation(&"idle") \
 		and animator.tree.has_animation(&"caminar") and animator.tree.has_animation(&"correr"))
 
+	var heading: Vector3 = animator.forward.normalized() if animator.forward != Vector3.ZERO \
+		else Vector3.RIGHT
 	for i: int in 45:
 		await get_tree().physics_frame
-		holder.position.x += test_speed / Engine.physics_ticks_per_second
+		holder.position += heading * test_speed / Engine.physics_ticks_per_second
 	_check("mide la velocidad por posicion", absf(animator.speed - test_speed) < 0.2)
 	_check("y se la pasa al arbol",
 		absf(float(animator.tree.get(animator.blend_parameter)) - test_speed) < 0.2)

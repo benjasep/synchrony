@@ -311,7 +311,7 @@ func _set_phase(phase: SinkPhase, duration: float) -> void:
 ## Enciende o apaga las hitboxes del enemigo.
 func _set_hitboxes(active: bool) -> void:
 	for hitbox: Hitbox in enemy.hitboxes:
-		hitbox.set_active(active and not enemy.is_retreated)
+		hitbox.set_active(active and not enemy.is_hidden)
 
 
 ## Olvida la hundida en curso; las hitboxes quedan a cargo de [Enemy].

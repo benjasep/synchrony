@@ -22,8 +22,12 @@ animation = &"caminar"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_correr"]
 animation = &"correr"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_caminar_atras"]
+animation = &"caminar"
+play_mode = 1
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomotion"]
-min_space = 0.0
+min_space = -2.0
 max_space = 6.0
 value_label = "m/s"
 blend_point_0/node = SubResource("AnimationNodeAnimation_idle")
@@ -35,6 +39,9 @@ blend_point_1/name = &"1"
 blend_point_2/node = SubResource("AnimationNodeAnimation_correr")
 blend_point_2/pos = 4.0
 blend_point_2/name = &"2"
+blend_point_3/node = SubResource("AnimationNodeAnimation_caminar_atras")
+blend_point_3/pos = -1.5
+blend_point_3/name = &"3"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_agarre_alcance"]
 animation = &"agarre_alcance"
@@ -412,6 +419,7 @@ script = ExtResource("2_animator")
 tree = NodePath("../AnimationTree")
 tracked = NodePath("..")
 blend_parameter = &"parameters/main/locomotion/blend_position"
+forward = Vector3(-1, 0, 0)
 
 [node name="GrabRig" type="Node3D" parent="." node_paths=PackedStringArray("tree", "skeleton", "foot_placement", "body_anchor", "head_anchor")]
 script = ExtResource("7_grab_rig")

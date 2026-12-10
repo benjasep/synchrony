@@ -13,6 +13,8 @@
 [ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="9_75yh5"]
 [ext_resource type="PackedScene" uid="uid://cn0rm4atd5pu7" path="res://assets/props/cama.tscn" id="10_rxlxu"]
 [ext_resource type="PackedScene" uid="uid://buwxdl6xhakad" path="res://assets/props/SM_Motel_ShampooBottle.tscn" id="13_qjwel"]
+[ext_resource type="Script" path="res://levels/house.gd" id="14_huecos"]
+[ext_resource type="PackedScene" path="res://levels/doors/house_door.tscn" id="15_puerta"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_a1scy"]
 _surfaces = [{
@@ -292,7 +294,12 @@ shadow_mesh = SubResource("ArrayMesh_insr7")
 [sub_resource type="BoxShape3D" id="BoxShape3D_footstep"]
 size = Vector3(6.66, 2, 8.76)
 
-[node name="root_casa" type="Node3D" unique_id=2107952373]
+[node name="root_casa" type="Node3D" unique_id=2107952373 node_paths=PackedStringArray("left_wall", "right_wall", "back_wall", "door")]
+script = ExtResource("14_huecos")
+left_wall = NodePath("casa/WallCollision/SideLeft")
+right_wall = NodePath("casa/WallCollision/SideRight")
+back_wall = NodePath("casa/WallCollision/Back")
+door = NodePath("casa/HouseDoor")
 metadata/_edit_lock_ = true
 
 [node name="casa" type="Node3D" parent="." unique_id=969300205]
@@ -454,6 +461,7 @@ shape = SubResource("BoxShape3D_footstep")
 transform = Transform3D(1.9339669, 0, 0, 0, 1.0682127, 0, 0, 0, 0.8815516, 3.4340973, 1.1920929e-07, -0.03185171)
 
 [node name="Door_A" parent="casa/Door_Frame" index="0"]
+visible = false
 transform = Transform3D(0, 0, 0.45582, 0, 1, 0, -2.19382, 0, 0, -0.314568, 0, -0.0275002)
 
 [node name="Door_A" parent="casa/Door_Frame/Door_A" index="0"]
@@ -463,6 +471,9 @@ collision_mask = 0
 [node name="Door_A_Frame" parent="casa/Door_Frame" index="1"]
 collision_layer = 0
 collision_mask = 0
+
+[node name="HouseDoor" parent="casa" instance=ExtResource("15_puerta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0, -0.065)
 
 [node name="props" type="Node3D" parent="." unique_id=692888060]
 

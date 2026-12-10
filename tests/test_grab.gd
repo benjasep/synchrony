@@ -20,6 +20,8 @@ func _ready() -> void:
 	var brain: EnemyBrain = pesadilla.get_node_or_null("Brain") as EnemyBrain
 	if brain:
 		brain.active = false
+	# Sin cerebro nadie guía la huida: se retira en el acto.
+	pesadilla.flees = false
 	_combat = pesadilla.get_node_or_null("Combat") as EnemyCombat
 	_melee = pesadilla.get_node_or_null("Melee") as MeleeAttack
 	_grab = pesadilla.get_node_or_null("Grab") as GrabAttack
