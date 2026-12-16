@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objetos/cartel/cartel.gd" id="1_cartel"]
+
+[sub_resource type="StandardMaterial3D" id="Madera"]
+albedo_color = Color(0.27, 0.16, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MaderaOscura"]
+albedo_color = Color(0.16, 0.1, 0.06, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="MallaTabla"]
+material = SubResource("Madera")
+size = Vector3(1.6, 0.9, 0.05)
+
+[sub_resource type="BoxMesh" id="MallaPoste"]
+material = SubResource("MaderaOscura")
+size = Vector3(0.1, 1.9, 0.08)
+
+[sub_resource type="BoxShape3D" id="FormaTabla"]
+size = Vector3(1.6, 0.9, 0.05)
+
+[sub_resource type="BoxShape3D" id="FormaPoste"]
+size = Vector3(0.1, 1.9, 0.08)
+
+[node name="Cartel" type="StaticBody3D"]
+script = ExtResource("1_cartel")
+
+[node name="Tabla" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("MallaTabla")
+
+[node name="PosteIzquierdo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.95, -0.065)
+mesh = SubResource("MallaPoste")
+
+[node name="PosteDerecho" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.95, -0.065)
+mesh = SubResource("MallaPoste")
+
+[node name="Texto" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.03)
+pixel_size = 0.002
+shaded = true
+double_sided = false
+modulate = Color(0.95, 0.91, 0.8, 1)
+text = "Escribe aquí"
+font_size = 96
+outline_size = 0
+autowrap_mode = 2
+width = 725.0
+
+[node name="ColisionTabla" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("FormaTabla")
+
+[node name="ColisionPosteIzquierdo" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.95, -0.065)
+shape = SubResource("FormaPoste")
+
+[node name="ColisionPosteDerecho" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.95, -0.065)
+shape = SubResource("FormaPoste")

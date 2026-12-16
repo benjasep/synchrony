@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5tq7gdsluuj4"]
 
+[ext_resource type="PackedScene" path="res://objetos/cartel/cartel.tscn" id="1_mi7si"]
 [ext_resource type="PackedScene" uid="uid://bny71qh582mip" path="res://enemies/ethereal_entity.tscn" id="1_wxb7s"]
 [ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="2_u7gye"]
 [ext_resource type="Script" uid="uid://q1p0lrr3yh86" path="res://mission/objective_zone.gd" id="3_utexg"]
@@ -29,7 +30,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="piso" unique_id=164004677]
-transform = Transform3D(1.7894027, 0, 0, 0, 1, 0, 0, 0, 0.9595004, 0, 0, -12.97279)
+transform = Transform3D(1.7894027, 0, 0, 0, 1, 0, 0, 0, 0.9595004, -0.11409569, -0.05612564, -12.938351)
 mesh = SubResource("PlaneMesh_5o71k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=2080572436]
@@ -86,11 +87,67 @@ metadata/_edit_lock_ = true
 [node name="cartel1" type="Node3D" parent="Carteles" unique_id=991379698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, 19.657446)
 
+[node name="Cartel" parent="Carteles/cartel1" unique_id=1374436152 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.493544, 0, 1.4803619)
+text = "Camina con
+		W
+	 A S D"
+
 [node name="cartel2" type="Node3D" parent="Carteles" unique_id=461752298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
+[node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.5618422, 0, 3.3192163)
+text = "Como vidente solo tu puedes ver enemigos a través de las paredes, con \"Q\" puedes amplificar tu rango de visión"
+
 [node name="cartel3" type="Node3D" parent="Carteles" unique_id=1866998093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, -3.3732395)
+
+[node name="Cartel" parent="Carteles/cartel3" unique_id=1430769218 instance=ExtResource("1_mi7si")]
+transform = Transform3D(0.028383333, 0, -0.999597, 0, 1, 0, 0.999597, 0, 0.028383333, 11.565779, 0, 19.579218)
+text = "Mira en esta dirección y presiona la Q"
+
+[node name="cartel4" type="Node3D" parent="Carteles" unique_id=722199226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 17.388882)
+
+[node name="Cartel" parent="Carteles/cartel4" unique_id=11022780 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.7459323, 0, -10.640934)
+text = "Este enemigo puede ser visto por cualquier jugador"
+
+[node name="cartel5" type="Node3D" parent="Carteles" unique_id=23593306]
+transform = Transform3D(-0.9995094, 0, -0.03132055, 0, 1, 0, 0.03132055, 0, -0.9995094, 5.6131015, 0, 18.955944)
+
+[node name="Cartel" parent="Carteles/cartel5" unique_id=388868082 instance=ExtResource("1_mi7si")]
+transform = Transform3D(0.028383333, 0, -0.999597, 0, 1, 0, 0.999597, 0, 0.028383333, 11.581188, 0, 20.121906)
+text = "En esta dirección hay otro enemigo (presiona Q)"
+
+[node name="cartel6" type="Node3D" parent="Carteles" unique_id=616176559]
+transform = Transform3D(-0.99169344, 0, 0.12862387, 0, 1, 0, -0.12862387, 0, -0.99169344, -2.838274, 0, -17.068062)
+
+[node name="Cartel" parent="Carteles/cartel6" unique_id=2119127575 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.7459323, 0, -10.640934)
+text = "Este enemigo solo tu puedes verlo y puede atravesar paredes"
+
+[node name="cartel7" type="Node3D" parent="Carteles" unique_id=475873791]
+transform = Transform3D(-0.19150195, 0, 0.9814922, 0, 1, 0, -0.9814922, 0, -0.19150195, 6.6741514, 0, -15.415847)
+
+[node name="Cartel" parent="Carteles/cartel7" unique_id=677595746 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.7780068, 0, -13.073259)
+text = "Adelante hay objetos que pueden recogerse con \"E\""
+
+[node name="cartel8" type="Node3D" parent="Carteles" unique_id=1247863737]
+transform = Transform3D(0.15992919, 0, 0.98712856, 0, 1, 0, -0.98712856, 0, 0.15992919, 16.16456, 0, -11.670662)
+
+[node name="Cartel" parent="Carteles/cartel8" unique_id=1453269243 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-1.1455489, 0, -0.7883493, 0, 1.8457583, 0, 1.4678991, 0, -0.61522806, 2.7377453, 0, -10.020094)
+text = "Sprintea con Shift + W"
+
+[node name="cartel9" type="Node3D" parent="Carteles" unique_id=1854164296]
+transform = Transform3D(0.050690986, 0, 0.99871445, 0, 1, 0, -0.99871445, 0, 0.050690986, 11.019747, 0, -13.170003)
+
+[node name="Cartel" parent="Carteles/cartel9" unique_id=1311348261 instance=ExtResource("1_mi7si")]
+transform = Transform3D(0.15775259, 0, -0.99640465, 0, 1.8457583, 0, 1.8552961, 0, 0.08472255, 2.7880452, 0, -13.8345)
+text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para ganar."
 
 [node name="enemigos" type="Node3D" parent="." unique_id=1668079214]
 
