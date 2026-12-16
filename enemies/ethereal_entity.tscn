@@ -1,105 +1,80 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bny71qh582mip"]
 
 [ext_resource type="PackedScene" path="res://enemies/monster_vidente/monster_vidente.tscn" id="1_base"]
-[ext_resource type="Script" path="res://enemies/components/drain_attack.gd" id="2_drain"]
-[ext_resource type="Script" path="res://enemies/components/ethereal_attunement.gd" id="3_attunement"]
-[ext_resource type="Script" path="res://enemies/components/ethereal_locomotion.gd" id="4_locomotion"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_senses.gd" id="5_senses"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_memory.gd" id="6_memory"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_brain.gd" id="7_brain"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="8_transition"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="9_condition"]
-[ext_resource type="Script" path="res://enemies/ai/selectors/closest_target_selector.gd" id="10_closest"]
-[ext_resource type="Script" path="res://enemies/ai/states/patrol_state.gd" id="11_patrol"]
-[ext_resource type="Script" path="res://enemies/ai/states/answer_call_state.gd" id="12_answer"]
-[ext_resource type="Script" path="res://enemies/ai/states/search_state.gd" id="13_search"]
-[ext_resource type="Script" path="res://enemies/ai/states/pursue_state.gd" id="14_pursue"]
-[ext_resource type="Script" path="res://enemies/ai/states/retreat_state.gd" id="15_retreat"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/retreated_condition.gd" id="16_retreated"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/call_received_condition.gd" id="17_call"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/attacking_condition.gd" id="18_attacking"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/none_of_condition.gd" id="19_none_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/all_of_condition.gd" id="20_all_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/player_perceived_condition.gd" id="21_player_perceived"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/state_finished_condition.gd" id="22_finished"]
-[ext_resource type="Script" path="res://enemies/ai/observed_sense.gd" id="23_observed"]
-[ext_resource type="Script" path="res://enemies/ai/observer_source.gd" id="24_observer_source"]
-[ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="25_flashlights"]
-[ext_resource type="Script" path="res://enemies/components/ethereal_distortion.gd" id="26_distortion"]
-[ext_resource type="Script" path="res://enemies/components/ethereal_sounds.gd" id="27_sounds"]
-[ext_resource type="Script" path="res://enemies/monster_vidente/ethereal_ground_animator.gd" id="28_ground_animation"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/etereo.aparicion.wav" id="sfx_emerge"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/acciones/hundirse.wav" id="sfx_sink"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_1_corto.wav" id="sfx_hurt_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_2_corto.wav" id="sfx_hurt_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_3.wav" id="sfx_hurt_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/dolor/etereo.dolor_4_corto.wav" id="sfx_hurt_4"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_1_corto.wav" id="sfx_step_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_2_corto.wav" id="sfx_step_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_3_corto.wav" id="sfx_step_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_4.wav" id="sfx_step_4"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/pasos/etereo.paso_5_corto.wav" id="sfx_step_5"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/radio_medio_bucle.wav" id="sfx_radio_medium"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/radio_cerca_bucle.wav" id="sfx_radio_near_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/etereo/radio/etereo.radio_cerca_bucle.wav" id="sfx_radio_near_2"]
+[ext_resource type="Script" uid="uid://conl4j32f22sv" path="res://enemies/components/drain_attack.gd" id="2_drain"]
+[ext_resource type="Script" uid="uid://cya2vlws25kc3" path="res://enemies/components/ethereal_attunement.gd" id="3_attunement"]
+[ext_resource type="Script" uid="uid://cxs3jh0seja55" path="res://enemies/components/ethereal_locomotion.gd" id="4_locomotion"]
+[ext_resource type="Script" uid="uid://bgoegb31xhcm1" path="res://enemies/ai/enemy_senses.gd" id="5_senses"]
+[ext_resource type="Script" uid="uid://cktu5m6kenhmx" path="res://enemies/ai/enemy_memory.gd" id="6_memory"]
+[ext_resource type="Script" uid="uid://x0mb50a42i7o" path="res://enemies/ai/enemy_brain.gd" id="7_brain"]
+[ext_resource type="Script" uid="uid://dsbg8bcojsllh" path="res://enemies/ai/enemy_transition.gd" id="8_transition"]
+[ext_resource type="Script" uid="uid://ckj8nhctep4ub" path="res://enemies/ai/enemy_condition.gd" id="9_condition"]
+[ext_resource type="Script" uid="uid://scmo0pe08f4f" path="res://enemies/ai/selectors/closest_target_selector.gd" id="10_closest"]
+[ext_resource type="Script" uid="uid://ctq2ttkkgdlqy" path="res://enemies/ai/states/patrol_state.gd" id="11_patrol"]
+[ext_resource type="Script" uid="uid://cbn7a5v88kapx" path="res://enemies/ai/states/answer_call_state.gd" id="12_answer"]
+[ext_resource type="Script" uid="uid://biu1gb15ey8md" path="res://enemies/ai/states/search_state.gd" id="13_search"]
+[ext_resource type="Script" uid="uid://084uafheee87" path="res://enemies/ai/states/pursue_state.gd" id="14_pursue"]
+[ext_resource type="Script" uid="uid://mmobrsvfsqxc" path="res://enemies/ai/states/retreat_state.gd" id="15_retreat"]
+[ext_resource type="Script" uid="uid://dhqqdieva4h1j" path="res://enemies/ai/conditions/retreated_condition.gd" id="16_retreated"]
+[ext_resource type="Script" uid="uid://crhs5d8qcwj21" path="res://enemies/ai/conditions/call_received_condition.gd" id="17_call"]
+[ext_resource type="Script" uid="uid://cfjrp6ohq4tqp" path="res://enemies/ai/conditions/attacking_condition.gd" id="18_attacking"]
+[ext_resource type="Script" uid="uid://ugtgsxj2rvvt" path="res://enemies/ai/conditions/none_of_condition.gd" id="19_none_of"]
+[ext_resource type="Script" uid="uid://trrsdjw24i3a" path="res://enemies/ai/conditions/all_of_condition.gd" id="20_all_of"]
+[ext_resource type="Script" uid="uid://bqk775d523lm" path="res://enemies/ai/conditions/player_perceived_condition.gd" id="21_player_perceived"]
+[ext_resource type="Script" uid="uid://du0ind03otb8s" path="res://enemies/ai/conditions/state_finished_condition.gd" id="22_finished"]
+[ext_resource type="Script" uid="uid://csqafg0675cen" path="res://enemies/ai/observed_sense.gd" id="23_observed"]
+[ext_resource type="Script" uid="uid://byg2llutq8xcp" path="res://enemies/ai/observer_source.gd" id="24_observer_source"]
+[ext_resource type="Script" uid="uid://hddvh51157vw" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="25_flashlights"]
+[ext_resource type="Script" uid="uid://btdkybc22bw05" path="res://enemies/components/ethereal_distortion.gd" id="26_distortion"]
+[ext_resource type="Script" uid="uid://oohsctt3ejmi" path="res://enemies/components/ethereal_sounds.gd" id="27_sounds"]
+[ext_resource type="Script" uid="uid://6a1wctre8qv1" path="res://enemies/monster_vidente/ethereal_ground_animator.gd" id="28_ground_animation"]
+[ext_resource type="AudioStream" uid="uid://cp0w5so0bdy4b" path="res://assets/audios/etereo/acciones/etereo.aparicion.wav" id="sfx_emerge"]
+[ext_resource type="AudioStream" uid="uid://cqyxbi7tqqyxc" path="res://assets/audios/etereo/dolor/etereo.dolor_1_corto.wav" id="sfx_hurt_1"]
+[ext_resource type="AudioStream" uid="uid://d37joqwlkdd1t" path="res://assets/audios/etereo/dolor/etereo.dolor_2_corto.wav" id="sfx_hurt_2"]
+[ext_resource type="AudioStream" uid="uid://dwui8eob2s1cu" path="res://assets/audios/etereo/dolor/etereo.dolor_3.wav" id="sfx_hurt_3"]
+[ext_resource type="AudioStream" uid="uid://bu3kcq7cmpooo" path="res://assets/audios/etereo/dolor/etereo.dolor_4_corto.wav" id="sfx_hurt_4"]
+[ext_resource type="AudioStream" uid="uid://r42gxx3xcain" path="res://assets/audios/etereo/radio/radio_medio_bucle.wav" id="sfx_radio_medium"]
+[ext_resource type="AudioStream" uid="uid://b8vuvraab0737" path="res://assets/audios/etereo/radio/radio_cerca_bucle.wav" id="sfx_radio_near_1"]
+[ext_resource type="AudioStream" uid="uid://csn3ja3e1c7ss" path="res://assets/audios/etereo/radio/etereo.radio_cerca_bucle.wav" id="sfx_radio_near_2"]
+[ext_resource type="AudioStream" uid="uid://dhfoojsv5uumd" path="res://assets/audios/etereo/acciones/hundirse.wav" id="sfx_sink"]
+[ext_resource type="AudioStream" uid="uid://1qhiqn8w2gd" path="res://assets/audios/etereo/pasos/etereo.paso_1_corto.wav" id="sfx_step_1"]
+[ext_resource type="AudioStream" uid="uid://bjy8nsqjy8qn0" path="res://assets/audios/etereo/pasos/etereo.paso_2_corto.wav" id="sfx_step_2"]
+[ext_resource type="AudioStream" uid="uid://dflji0adannvu" path="res://assets/audios/etereo/pasos/etereo.paso_3_corto.wav" id="sfx_step_3"]
+[ext_resource type="AudioStream" uid="uid://cjxgyx86ngxog" path="res://assets/audios/etereo/pasos/etereo.paso_4.wav" id="sfx_step_4"]
+[ext_resource type="AudioStream" uid="uid://cxltpsa4d3kux" path="res://assets/audios/etereo/pasos/etereo.paso_5_corto.wav" id="sfx_step_5"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_paso"]
-resource_local_to_scene = true
-random_pitch_semitones = 1.0
-random_volume_offset_db = 1.0
-streams_count = 5
-stream_0/stream = ExtResource("sfx_step_1")
-stream_1/stream = ExtResource("sfx_step_2")
-stream_2/stream = ExtResource("sfx_step_3")
-stream_3/stream = ExtResource("sfx_step_4")
-stream_4/stream = ExtResource("sfx_step_5")
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ethereal"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Locomotion:ground_animation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dolor"]
-resource_local_to_scene = true
-random_pitch_semitones = 1.0
-random_volume_offset_db = 1.0
-streams_count = 4
-stream_0/stream = ExtResource("sfx_hurt_1")
-stream_1/stream = ExtResource("sfx_hurt_2")
-stream_2/stream = ExtResource("sfx_hurt_3")
-stream_3/stream = ExtResource("sfx_hurt_4")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hundirse"]
-resource_local_to_scene = true
-random_pitch_semitones = 1.0
-random_volume_offset_db = 1.0
-streams_count = 1
-stream_0/stream = ExtResource("sfx_sink")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_aparecer"]
-resource_local_to_scene = true
-random_pitch_semitones = 1.0
-random_volume_offset_db = 1.0
-streams_count = 1
-stream_0/stream = ExtResource("sfx_emerge")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_medio"]
-resource_local_to_scene = true
-random_pitch_semitones = 0.35
-random_volume_offset_db = 1.0
-streams_count = 1
-stream_0/stream = ExtResource("sfx_radio_medium")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_cerca"]
-resource_local_to_scene = true
-random_pitch_semitones = 0.35
-random_volume_offset_db = 1.0
-streams_count = 2
-stream_0/stream = ExtResource("sfx_radio_near_1")
-stream_1/stream = ExtResource("sfx_radio_near_2")
+[sub_resource type="Resource" id="Resource_flashlights"]
+script = ExtResource("25_flashlights")
 
 [sub_resource type="Resource" id="Resource_cond_retreated"]
 script = ExtResource("16_retreated")
-retreated = true
+
+[sub_resource type="Resource" id="Resource_t_retreated"]
+script = ExtResource("8_transition")
+to = &"Retirada"
+condition = SubResource("Resource_cond_retreated")
+priority = 100
 
 [sub_resource type="Resource" id="Resource_cond_present"]
 script = ExtResource("16_retreated")
 retreated = false
+
+[sub_resource type="Resource" id="Resource_t_return"]
+script = ExtResource("8_transition")
+from = &"Retirada"
+to = &"Deambular"
+condition = SubResource("Resource_cond_present")
 
 [sub_resource type="Resource" id="Resource_cond_call"]
 script = ExtResource("17_call")
@@ -115,33 +90,14 @@ conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_attac
 script = ExtResource("20_all_of")
 conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_call"), SubResource("Resource_cond_not_attacking"), SubResource("Resource_cond_present")])
 
-[sub_resource type="Resource" id="Resource_cond_player_perceived"]
-script = ExtResource("21_player_perceived")
-
-[sub_resource type="Resource" id="Resource_cond_finished"]
-script = ExtResource("22_finished")
-
-[sub_resource type="Resource" id="Resource_cond_released"]
-script = ExtResource("20_all_of")
-conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_finished"), SubResource("Resource_cond_not_attacking")])
-
-[sub_resource type="Resource" id="Resource_t_retreated"]
-script = ExtResource("8_transition")
-to = &"Retirada"
-condition = SubResource("Resource_cond_retreated")
-priority = 100
-
-[sub_resource type="Resource" id="Resource_t_return"]
-script = ExtResource("8_transition")
-from = &"Retirada"
-to = &"Deambular"
-condition = SubResource("Resource_cond_present")
-
 [sub_resource type="Resource" id="Resource_t_answer"]
 script = ExtResource("8_transition")
 to = &"Acudir"
 condition = SubResource("Resource_cond_answer")
 priority = 50
+
+[sub_resource type="Resource" id="Resource_cond_player_perceived"]
+script = ExtResource("21_player_perceived")
 
 [sub_resource type="Resource" id="Resource_t_wander_pursue"]
 script = ExtResource("8_transition")
@@ -157,6 +113,9 @@ to = &"Perseguir"
 condition = SubResource("Resource_cond_player_perceived")
 priority = 20
 
+[sub_resource type="Resource" id="Resource_cond_finished"]
+script = ExtResource("22_finished")
+
 [sub_resource type="Resource" id="Resource_t_answer_search"]
 script = ExtResource("8_transition")
 from = &"Acudir"
@@ -171,6 +130,10 @@ to = &"Deambular"
 condition = SubResource("Resource_cond_finished")
 priority = 10
 
+[sub_resource type="Resource" id="Resource_cond_released"]
+script = ExtResource("20_all_of")
+conditions = Array[ExtResource("9_condition")]([SubResource("Resource_cond_finished"), SubResource("Resource_cond_not_attacking")])
+
 [sub_resource type="Resource" id="Resource_t_pursue_search"]
 script = ExtResource("8_transition")
 from = &"Perseguir"
@@ -181,47 +144,81 @@ priority = 10
 [sub_resource type="Resource" id="Resource_selector"]
 script = ExtResource("10_closest")
 
-[sub_resource type="Resource" id="Resource_flashlights"]
-script = ExtResource("25_flashlights")
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_paso"]
+resource_local_to_scene = true
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("sfx_step_1")
+stream_1/stream = ExtResource("sfx_step_2")
+stream_2/stream = ExtResource("sfx_step_3")
+stream_3/stream = ExtResource("sfx_step_4")
+stream_4/stream = ExtResource("sfx_step_5")
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ethereal"]
-properties/0/path = NodePath(".:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
-properties/1/spawn = true
-properties/1/replication_mode = 1
-properties/2/path = NodePath("Locomotion:ground_animation")
-properties/2/spawn = true
-properties/2/replication_mode = 1
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dolor"]
+resource_local_to_scene = true
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("sfx_hurt_1")
+stream_1/stream = ExtResource("sfx_hurt_2")
+stream_2/stream = ExtResource("sfx_hurt_3")
+stream_3/stream = ExtResource("sfx_hurt_4")
 
-[node name="EtherealEntity" instance=ExtResource("1_base")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hundirse"]
+resource_local_to_scene = true
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_sink")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_aparecer"]
+resource_local_to_scene = true
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_emerge")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_medio"]
+resource_local_to_scene = true
+random_pitch = 1.0204226
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("sfx_radio_medium")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_radio_cerca"]
+resource_local_to_scene = true
+random_pitch = 1.0204226
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("sfx_radio_near_1")
+stream_1/stream = ExtResource("sfx_radio_near_2")
+
+[node name="EtherealEntity" unique_id=1717446602 instance=ExtResource("1_base")]
 collision_mask = 0
-is_ethereal = true
 
-[node name="Placeholder" parent="Model" index="0"]
-layers = 2
+[node name="Placeholder" parent="Model" parent_id_path=PackedInt32Array(556793118) index="0" unique_id=1374650169]
 cast_shadow = 0
 
-[node name="Combat" parent="." index="3" node_paths=PackedStringArray("basic_attack")]
+[node name="Combat" parent="." index="3" unique_id=1132156026 node_paths=PackedStringArray("basic_attack")]
 basic_attack = NodePath("../Drain")
 
-[node name="Synchronizer" parent="." index="6"]
+[node name="Synchronizer" parent="." index="6" unique_id=1767319673]
 replication_config = SubResource("SceneReplicationConfig_ethereal")
 
-[node name="Drain" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Drain" type="Node" parent="." index="7" unique_id=180502247 node_paths=PackedStringArray("enemy")]
 script = ExtResource("2_drain")
 enemy = NodePath("..")
 reach = 1.8
 moves_while_attacking = true
 
-[node name="Attunement" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "beam")]
+[node name="Attunement" type="Node" parent="." index="8" unique_id=432264834 node_paths=PackedStringArray("enemy", "senses", "beam")]
 script = ExtResource("3_attunement")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
 beam = NodePath("../Beam")
 
-[node name="Locomotion" type="Node" parent="." node_paths=PackedStringArray("attunement", "beam", "enemy", "combat")]
+[node name="Locomotion" type="Node" parent="." index="9" unique_id=310285341 node_paths=PackedStringArray("attunement", "beam", "enemy", "combat")]
 script = ExtResource("4_locomotion")
 attunement = NodePath("../Attunement")
 beam = NodePath("../Beam")
@@ -233,13 +230,13 @@ turn_speed = 3.0
 arrive_distance = 0.5
 forward = Vector3(0, 0, 1)
 
-[node name="GroundAnimator" type="Node" parent="." node_paths=PackedStringArray("enemy", "locomotion")]
+[node name="GroundAnimator" type="Node" parent="." index="10" unique_id=852173935 node_paths=PackedStringArray("enemy", "locomotion")]
 script = ExtResource("28_ground_animation")
 enemy = NodePath("..")
 locomotion = NodePath("../Locomotion")
 tree_path = NodePath("MonsterVidenteModel/AnimationTree")
 
-[node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Senses" type="Node" parent="." index="11" unique_id=124919349 node_paths=PackedStringArray("enemy")]
 script = ExtResource("5_senses")
 enemy = NodePath("..")
 perceived_kinds = Array[int]([1, 2])
@@ -248,19 +245,19 @@ eye_height = 2.6
 forward = Vector3(0, 0, 1)
 touch_radius = 2.5
 
-[node name="Beam" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Beam" type="Node" parent="." index="12" unique_id=1702949979 node_paths=PackedStringArray("enemy")]
 script = ExtResource("23_observed")
 enemy = NodePath("..")
 sources = Array[ExtResource("24_observer_source")]([SubResource("Resource_flashlights")])
 body_points = PackedVector3Array(0, 0.3, 0, 0, 1.1, 0, 0, 1.9, 0, 0, 2.7, 0)
 
-[node name="Distortion" type="Node" parent="." node_paths=PackedStringArray("enemy", "drain", "beam")]
+[node name="Distortion" type="Node" parent="." index="13" unique_id=1541288272 node_paths=PackedStringArray("enemy", "drain", "beam")]
 script = ExtResource("26_distortion")
 enemy = NodePath("..")
 drain = NodePath("../Drain")
 beam = NodePath("../Beam")
 
-[node name="Memory" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion")]
+[node name="Memory" type="Node" parent="." index="14" unique_id=900494703 node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion")]
 script = ExtResource("6_memory")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
@@ -269,7 +266,7 @@ locomotion = NodePath("../Locomotion")
 noise_kinds = Array[int]([])
 remembers_calls = true
 
-[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat")]
+[node name="Brain" type="Node" parent="." index="15" unique_id=1537488020 node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat")]
 script = ExtResource("7_brain")
 initial_state = &"Deambular"
 transitions = Array[ExtResource("8_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_return"), SubResource("Resource_t_answer"), SubResource("Resource_t_wander_pursue"), SubResource("Resource_t_search_pursue"), SubResource("Resource_t_answer_search"), SubResource("Resource_t_search_wander"), SubResource("Resource_t_pursue_search")])
@@ -280,73 +277,73 @@ memory = NodePath("../Memory")
 locomotion = NodePath("../Locomotion")
 combat = NodePath("../Combat")
 
-[node name="Deambular" type="Node" parent="Brain"]
+[node name="Deambular" type="Node" parent="Brain" index="0" unique_id=1187317212]
 script = ExtResource("11_patrol")
 pause_min = 0.0
 pause_max = 0.0
 touch_radius = 2.5
 
-[node name="Acudir" type="Node" parent="Brain" node_paths=PackedStringArray("attunement")]
+[node name="Acudir" type="Node" parent="Brain" index="1" unique_id=383678989 node_paths=PackedStringArray("attunement")]
 script = ExtResource("12_answer")
 attunement = NodePath("../../Attunement")
 touch_radius = 0.0
 
-[node name="Buscar" type="Node" parent="Brain" node_paths=PackedStringArray("attunement")]
+[node name="Buscar" type="Node" parent="Brain" index="2" unique_id=1081741787 node_paths=PackedStringArray("attunement")]
 script = ExtResource("13_search")
 attunement = NodePath("../../Attunement")
 touch_radius = 4.5
 
-[node name="Perseguir" type="Node" parent="Brain"]
+[node name="Perseguir" type="Node" parent="Brain" index="3" unique_id=1640983453]
 script = ExtResource("14_pursue")
 touch_radius = 8.0
 
-[node name="Retirada" type="Node" parent="Brain"]
+[node name="Retirada" type="Node" parent="Brain" index="4" unique_id=91343263]
 script = ExtResource("15_retreat")
 
-[node name="Sonidos" type="Node3D" parent="." node_paths=PackedStringArray("enemy", "locomotion")]
-position = Vector3(0, 1.2, 0)
+[node name="Sonidos" type="Node3D" parent="." index="16" unique_id=1733737632 node_paths=PackedStringArray("enemy", "locomotion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 script = ExtResource("27_sounds")
 enemy = NodePath("..")
 locomotion = NodePath("../Locomotion")
 
-[node name="paso" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="paso" type="AudioStreamPlayer3D" parent="Sonidos" index="0" unique_id=1849534825]
 stream = SubResource("AudioStreamRandomizer_paso")
 volume_db = -13.0
 unit_size = 2.0
 max_distance = 12.0
 
-[node name="dolor" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="dolor" type="AudioStreamPlayer3D" parent="Sonidos" index="1" unique_id=258894580]
 stream = SubResource("AudioStreamRandomizer_dolor")
 volume_db = -3.0
 unit_size = 2.5
 max_distance = 16.0
 
-[node name="hundirse" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="hundirse" type="AudioStreamPlayer3D" parent="Sonidos" index="2" unique_id=1636730084]
 top_level = true
 stream = SubResource("AudioStreamRandomizer_hundirse")
 volume_db = -2.0
 unit_size = 2.5
 max_distance = 16.0
 
-[node name="aparecer" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="aparecer" type="AudioStreamPlayer3D" parent="Sonidos" index="3" unique_id=649958968]
 top_level = true
 stream = SubResource("AudioStreamRandomizer_aparecer")
 volume_db = -4.0
 unit_size = 3.0
 max_distance = 18.0
 
-[node name="radio_medio" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="radio_medio" type="AudioStreamPlayer3D" parent="Sonidos" index="4" unique_id=1701684051]
 stream = SubResource("AudioStreamRandomizer_radio_medio")
+attenuation_model = 3
 volume_db = -17.0
-attenuation_model = 3
 
-[node name="radio_cerca" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="radio_cerca" type="AudioStreamPlayer3D" parent="Sonidos" index="5" unique_id=1448993625]
 stream = SubResource("AudioStreamRandomizer_radio_cerca")
-volume_db = -13.0
 attenuation_model = 3
+volume_db = -13.0
 
-[connection signal="hit_received" from="Health" to="Sonidos" method="_on_hit_received"]
-[connection signal="sink_started" from="Locomotion" to="Sonidos" method="_on_sink_started"]
-[connection signal="emerge_started" from="Locomotion" to="Sonidos" method="_on_emerge_started"]
 [connection signal="retreated" from="." to="Sonidos" method="_on_enemy_retreated"]
 [connection signal="returned" from="." to="Sonidos" method="_on_enemy_returned"]
+[connection signal="hit_received" from="Health" to="Sonidos" method="_on_hit_received"]
+[connection signal="emerge_started" from="Locomotion" to="Sonidos" method="_on_emerge_started"]
+[connection signal="sink_started" from="Locomotion" to="Sonidos" method="_on_sink_started"]

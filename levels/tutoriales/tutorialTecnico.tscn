@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://d0t20psgb2nro"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5o71k"]
+size = Vector2(110, 110)
+center_offset = Vector3(0, 0, -7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_umanl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h4248"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wxb7s"]
+
+[node name="TutorialTecnico" type="Node3D" unique_id=1160915328]
+
+[node name="TutorialVidente" type="Node3D" parent="." unique_id=505334042]
+
+[node name="piso" type="StaticBody3D" parent="TutorialVidente" unique_id=1277280486]
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/piso" unique_id=164004677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9595004, 0, 0, -12.97279)
+mesh = SubResource("PlaneMesh_5o71k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/piso" unique_id=2080572436]
+shape = SubResource("BoxShape3D_umanl")
+
+[node name="paredes" type="Node3D" parent="TutorialVidente" unique_id=762925464]
+
+[node name="pared" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1301070418]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared" unique_id=240090305]
+transform = Transform3D(1.3772423, 0, 0, 0, 8.928241, 0, 0, 0, 104.455345, 9.521521, 4.815172, -22.175438)
+gi_mode = 0
+mesh = SubResource("BoxMesh_h4248")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared" unique_id=293487000]
+shape = SubResource("BoxShape3D_wxb7s")
+
+[node name="pared2" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1624768535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.92059, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared2" unique_id=1117599990]
+transform = Transform3D(1, 0, 0, 0, 9.218022, 0, 0, 0, 101.38764, 15.072638, 4.815172, -22.219353)
+gi_mode = 0
+mesh = SubResource("BoxMesh_h4248")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared2" unique_id=1415296181]
+shape = SubResource("BoxShape3D_wxb7s")
+
+[node name="pared3" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1760871314]
+transform = Transform3D(-0.024144493, 0, -0.9997085, 0, 1, 0, 0.9997085, 0, -0.024144493, -24.92059, 0, 17.387861)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared3" unique_id=676405075]
+transform = Transform3D(0.6845715, 0, 1.0331148e-07, 0, 9.218022, 0, -3.7252903e-09, 0, 46.623226, 11.2678, 4.815172, -26.254766)
+gi_mode = 0
+mesh = SubResource("BoxMesh_h4248")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared3" unique_id=1095800960]
+shape = SubResource("BoxShape3D_wxb7s")
+
+[node name="pared4" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=2081269871]
+transform = Transform3D(-0.024144493, 0, -0.9997085, 0, 1, 0, 0.9997085, 0, -0.024144493, -26.452404, 0, -83.961494)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared4" unique_id=1741900239]
+transform = Transform3D(0.6845715, 0, 1.0331148e-07, 0, 9.218022, 0, -3.7252903e-09, 0, 46.623226, 11.2678, 4.815172, -26.254766)
+gi_mode = 0
+mesh = SubResource("BoxMesh_h4248")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared4" unique_id=663744115]
+shape = SubResource("BoxShape3D_wxb7s")
+
+[node name="spawnGato" type="Marker3D" parent="TutorialVidente" unique_id=1724431134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09298551, 29.090006)
+metadata/_edit_lock_ = true
+
+[node name="Carteles" type="Node3D" parent="TutorialVidente" unique_id=787999760]
+metadata/_edit_lock_ = true
+
+[node name="cartel1" type="Node3D" parent="TutorialVidente/Carteles" unique_id=991379698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, 19.657446)
+
+[node name="cartel2" type="Node3D" parent="TutorialVidente/Carteles" unique_id=461752298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
+
+[node name="cartel3" type="Node3D" parent="TutorialVidente/Carteles" unique_id=1866998093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, -3.3732395)

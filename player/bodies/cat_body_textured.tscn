@@ -1,16 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://di8fkn2wcbwm3"]
 
-; Cuerpo del gato con la malla texturizada (assets/gatoTexturizado/avanceFinalGato.glb), como
-; alternativa a cat_body.tscn. Mismo contrato (PlayerBody), mismas animaciones
-; (cat_animations.tres) y mismo hueso de cabeza: solo cambia la malla.
-
-[ext_resource type="PackedScene" path="res://assets/gatoTexturizado/avanceFinalGato.glb" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://c7kr10llkksf5" path="res://assets/gatoTexturizado/avanceFinalGato.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://6ai0s1xwniqe" path="res://scripts/locomotion_animator.gd" id="2_animator"]
-[ext_resource type="AnimationLibrary" path="res://player/bodies/cat_animations.tres" id="3_animations"]
+[ext_resource type="AnimationLibrary" uid="uid://dfxuh3r88lytt" path="res://player/bodies/cat_animations.tres" id="3_animations"]
 [ext_resource type="Script" uid="uid://cnih30bdw25q7" path="res://player/bodies/player_body.gd" id="4_body"]
 [ext_resource type="Script" uid="uid://cxyo6q43dh040" path="res://player/bodies/head_aim_modifier.gd" id="5_aim"]
-[ext_resource type="AnimationNodeBlendTree" path="res://player/bodies/cat_locomotion.tres" id="6_locomotion"]
-[ext_resource type="Script" path="res://player/bodies/cat_accessories.gd" id="7_accessories"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://c3rs56ls1iyqm" path="res://player/bodies/cat_locomotion.tres" id="6_locomotion"]
+[ext_resource type="Script" uid="uid://da2q02vo4fqhb" path="res://player/bodies/cat_accessories.gd" id="7_accessories"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_forcejeo"]
 animation = &"forcejeo"
@@ -25,41 +21,61 @@ xfade_time = 0.2
 xfade_time = 0.2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_root"]
-states/locomotion/node = ExtResource("6_locomotion")
-states/locomotion/position = Vector2(360, 100)
 states/forcejeo/node = SubResource("AnimationNodeAnimation_forcejeo")
 states/forcejeo/position = Vector2(600, 100)
+states/locomotion/node = ExtResource("6_locomotion")
+states/locomotion/position = Vector2(360, 100)
 transitions = ["Start", "locomotion", SubResource("AnimationNodeStateMachineTransition_start"), "locomotion", "forcejeo", SubResource("AnimationNodeStateMachineTransition_locomotion_forcejeo"), "forcejeo", "locomotion", SubResource("AnimationNodeStateMachineTransition_forcejeo_locomotion")]
 
-[node name="CatBody" type="Node3D" node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree", "head_aim", "accessories")]
+[node name="CatBody" type="Node3D" unique_id=831778019 node_paths=PackedStringArray("skeleton", "skinned_mesh", "animation_tree", "accessories", "head_aim")]
 script = ExtResource("4_body")
 skeleton = NodePath("Model/CatBody/Model/Armature/Skeleton3D")
 skinned_mesh = NodePath("Model/CatBody/Model/Armature/Skeleton3D/Torso")
 animation_tree = NodePath("AnimationTree")
-head_aim = NodePath("Model/CatBody/Model/Armature/Skeleton3D/HeadAim")
 accessories = NodePath("Accessories")
+head_aim = NodePath("Model/CatBody/Model/Armature/Skeleton3D/HeadAim")
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=1760870804 instance=ExtResource("1_model")]
 
-[node name="HeadAim" type="SkeletonModifier3D" parent="Model/CatBody/Model/Armature/Skeleton3D"]
+[node name="HeadAim" type="SkeletonModifier3D" parent="Model/CatBody/Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1760870804, 557995817) index="1" unique_id=1821087015]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
 script = ExtResource("5_aim")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries/ = ExtResource("3_animations")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=927674076]
 root_node = NodePath("../Model/CatBody")
+libraries/ = ExtResource("3_animations")
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1745945583]
+root_node = NodePath("../Model/CatBody")
 tree_root = SubResource("AnimationNodeStateMachine_root")
 anim_player = NodePath("../AnimationPlayer")
-root_node = NodePath("../Model/CatBody")
+parameters/locomotion/marcha/blend_position = 0.0
+parameters/locomotion/marcha/observer = null
+parameters/locomotion/tiempo/seek_request = -1.0
+parameters/locomotion/gesto/blend_amount = 0.0
 
-[node name="LocomotionAnimator" type="Node" parent="." node_paths=PackedStringArray("tree", "tracked")]
+[node name="LocomotionAnimator" type="Node" parent="." unique_id=1447286893 node_paths=PackedStringArray("tree", "tracked")]
 script = ExtResource("2_animator")
 tree = NodePath("../AnimationTree")
 tracked = NodePath("..")
 blend_parameter = &"parameters/locomotion/marcha/blend_position"
 
-[node name="Accessories" type="Node" parent="."]
+[node name="Accessories" type="Node" parent="." unique_id=1955880238]
 script = ExtResource("7_accessories")
 
 [editable path="Model"]

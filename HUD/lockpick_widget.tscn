@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0lx15miym4mt"]
 
-[ext_resource type="Script" path="res://HUD/lockpick_widget.gd" id="1_widget"]
+[ext_resource type="Script" uid="uid://chqs0d06p4lh7" path="res://HUD/lockpick_widget.gd" id="1_widget"]
 
-[node name="LockpickWidget" type="Control"]
+[node name="LockpickWidget" type="Control" unique_id=1853835905]
 visible = false
 layout_mode = 3
 anchors_preset = 15

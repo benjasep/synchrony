@@ -1,71 +1,81 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbn4lp650iw2p"]
 
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://iglbjacglsda" path="res://enemies/enemy.tscn" id="1_base"]
 [ext_resource type="PackedScene" uid="uid://dglkputjuqyv" path="res://enemies/pesadilla/pesadilla_animation.tscn" id="2_model"]
-[ext_resource type="Script" path="res://enemies/components/grab_attack.gd" id="3_grab"]
-[ext_resource type="Script" path="res://enemies/components/nav_locomotion.gd" id="5_locomotion"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_senses.gd" id="6_senses"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_memory.gd" id="7_memory"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_brain.gd" id="8_brain"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_transition.gd" id="9_transition"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_condition.gd" id="10_condition"]
-[ext_resource type="Script" path="res://enemies/ai/selectors/closest_target_selector.gd" id="11_closest"]
-[ext_resource type="Script" path="res://enemies/ai/states/patrol_state.gd" id="12_patrol"]
-[ext_resource type="Script" path="res://enemies/ai/states/investigate_state.gd" id="13_investigate"]
-[ext_resource type="Script" path="res://enemies/ai/states/stalk_state.gd" id="14_stalk"]
-[ext_resource type="Script" path="res://enemies/ai/states/charge_state.gd" id="15_charge"]
-[ext_resource type="Script" path="res://enemies/ai/states/retreat_state.gd" id="16_retreat"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/retreated_condition.gd" id="17_retreated"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/health_below_condition.gd" id="18_health_below"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/heard_stimulus_condition.gd" id="19_heard"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/player_perceived_condition.gd" id="20_player_perceived"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/state_finished_condition.gd" id="21_finished"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/no_target_condition.gd" id="22_no_target"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/target_lost_condition.gd" id="23_target_lost"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/time_in_state_condition.gd" id="24_time_in_state"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/target_perceived_condition.gd" id="25_target_perceived"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/all_of_condition.gd" id="26_all_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/none_of_condition.gd" id="27_none_of"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/hit_in_zone_condition.gd" id="28_hit_in_zone"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/attacking_condition.gd" id="29_attacking"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/target_reachable_condition.gd" id="30_target_reachable"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/belief_certainty_condition.gd" id="31_belief_certainty"]
-[ext_resource type="Script" path="res://enemies/ai/enemy_learning.gd" id="32_learning"]
-[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="40_lesson"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/colarse.tres" id="41_colarse"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/quien_tiene_el_arma.tres" id="42_quien_tiene_el_arma"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/las_rodillas.tres" id="43_las_rodillas"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/la_luz_delata.tres" id="44_la_luz_delata"]
-[ext_resource type="Script" path="res://enemies/ai/observed_sense.gd" id="45_observed"]
-[ext_resource type="Script" path="res://enemies/ai/observer_source.gd" id="46_observer_source"]
-[ext_resource type="Script" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="47_flashlights"]
-[ext_resource type="Script" path="res://enemies/ai/light_sense.gd" id="48_light_sense"]
-[ext_resource type="Script" path="res://enemies/ai/states/ambush_state.gd" id="60_ambush"]
-[ext_resource type="Script" path="res://enemies/ai/observers/player_eyes_observer_source.gd" id="63_player_eyes"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/target_within_condition.gd" id="64_target_within"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/el_arma_duele.tres" id="66_el_arma_duele"]
-[ext_resource type="Script" path="res://enemies/pesadilla/pesadilla_sounds.gd" id="67_sounds"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.1.wav" id="sfx_tick_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.2.wav" id="sfx_tick_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.3.wav" id="sfx_tick_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.4.wav" id="sfx_tick_4"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.5.wav" id="sfx_tick_5"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.6.wav" id="sfx_tick_6"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/tick_pesadilla.7.wav" id="sfx_tick_7"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.dolo_1.wav" id="sfx_dolor_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.dolor_2.wav" id="sfx_dolor_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.dolor_3.wav" id="sfx_dolor_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.dolor_4_reaccion.wav" id="sfx_dolor_4"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.rugido_1.wav" id="sfx_rugido_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/pesadilla.rugido_2.wav" id="sfx_rugido_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/mordida_pesadilla.wav" id="sfx_mordida_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/pesadilla/separar_cabeza_impacto.wav" id="sfx_separacion_1"]
-[ext_resource type="Script" path="res://enemies/ai/conditions/stalk_pressed_condition.gd" id="67_stalk_pressed"]
-[ext_resource type="Script" path="res://enemies/return_point_selector.gd" id="68_return_selector"]
+[ext_resource type="Script" uid="uid://dykr0ul4sop7l" path="res://enemies/components/grab_attack.gd" id="3_grab"]
+[ext_resource type="Script" uid="uid://cto8o84txdqne" path="res://enemies/components/nav_locomotion.gd" id="5_locomotion"]
+[ext_resource type="Script" uid="uid://bgoegb31xhcm1" path="res://enemies/ai/enemy_senses.gd" id="6_senses"]
+[ext_resource type="Script" uid="uid://cktu5m6kenhmx" path="res://enemies/ai/enemy_memory.gd" id="7_memory"]
+[ext_resource type="Script" uid="uid://x0mb50a42i7o" path="res://enemies/ai/enemy_brain.gd" id="8_brain"]
+[ext_resource type="Script" uid="uid://dsbg8bcojsllh" path="res://enemies/ai/enemy_transition.gd" id="9_transition"]
+[ext_resource type="Script" uid="uid://ckj8nhctep4ub" path="res://enemies/ai/enemy_condition.gd" id="10_condition"]
+[ext_resource type="Script" uid="uid://scmo0pe08f4f" path="res://enemies/ai/selectors/closest_target_selector.gd" id="11_closest"]
+[ext_resource type="Script" uid="uid://ctq2ttkkgdlqy" path="res://enemies/ai/states/patrol_state.gd" id="12_patrol"]
+[ext_resource type="Script" uid="uid://dni1pc4cew62b" path="res://enemies/ai/states/investigate_state.gd" id="13_investigate"]
+[ext_resource type="Script" uid="uid://bw3b7txvjganv" path="res://enemies/ai/states/stalk_state.gd" id="14_stalk"]
+[ext_resource type="Script" uid="uid://4cdod60d1cl3" path="res://enemies/ai/states/charge_state.gd" id="15_charge"]
+[ext_resource type="Script" uid="uid://mmobrsvfsqxc" path="res://enemies/ai/states/retreat_state.gd" id="16_retreat"]
+[ext_resource type="Script" uid="uid://dhqqdieva4h1j" path="res://enemies/ai/conditions/retreated_condition.gd" id="17_retreated"]
+[ext_resource type="Script" uid="uid://bvuhxqrjqty2x" path="res://enemies/ai/conditions/health_below_condition.gd" id="18_health_below"]
+[ext_resource type="Script" uid="uid://bobltb8hukogo" path="res://enemies/ai/conditions/heard_stimulus_condition.gd" id="19_heard"]
+[ext_resource type="Script" uid="uid://bqk775d523lm" path="res://enemies/ai/conditions/player_perceived_condition.gd" id="20_player_perceived"]
+[ext_resource type="Script" uid="uid://du0ind03otb8s" path="res://enemies/ai/conditions/state_finished_condition.gd" id="21_finished"]
+[ext_resource type="Script" uid="uid://1ks6dy4i7nx5" path="res://enemies/ai/conditions/no_target_condition.gd" id="22_no_target"]
+[ext_resource type="Script" uid="uid://c04pofca8juvg" path="res://enemies/ai/conditions/target_lost_condition.gd" id="23_target_lost"]
+[ext_resource type="Script" uid="uid://cblvihvw2l2yl" path="res://enemies/ai/conditions/time_in_state_condition.gd" id="24_time_in_state"]
+[ext_resource type="Script" uid="uid://bemn146l34tn2" path="res://enemies/ai/conditions/target_perceived_condition.gd" id="25_target_perceived"]
+[ext_resource type="Script" uid="uid://trrsdjw24i3a" path="res://enemies/ai/conditions/all_of_condition.gd" id="26_all_of"]
+[ext_resource type="Script" uid="uid://ugtgsxj2rvvt" path="res://enemies/ai/conditions/none_of_condition.gd" id="27_none_of"]
+[ext_resource type="Script" uid="uid://dejjq24hu7edg" path="res://enemies/ai/conditions/hit_in_zone_condition.gd" id="28_hit_in_zone"]
+[ext_resource type="Script" uid="uid://cfjrp6ohq4tqp" path="res://enemies/ai/conditions/attacking_condition.gd" id="29_attacking"]
+[ext_resource type="Script" uid="uid://bloe1feh0ssvh" path="res://enemies/ai/conditions/target_reachable_condition.gd" id="30_target_reachable"]
+[ext_resource type="Script" uid="uid://cfvyn06hva61p" path="res://enemies/ai/conditions/belief_certainty_condition.gd" id="31_belief_certainty"]
+[ext_resource type="Script" uid="uid://djwyjoe4b2ft6" path="res://enemies/ai/enemy_learning.gd" id="32_learning"]
+[ext_resource type="Script" uid="uid://dlssrtxak8mq2" path="res://enemies/ai/lesson.gd" id="40_lesson"]
+[ext_resource type="Resource" uid="uid://nxreodgdxxrs" path="res://enemies/pesadilla/lessons/colarse.tres" id="41_colarse"]
+[ext_resource type="Resource" uid="uid://b33tb7w5ifpqx" path="res://enemies/pesadilla/lessons/quien_tiene_el_arma.tres" id="42_quien_tiene_el_arma"]
+[ext_resource type="Resource" uid="uid://jrr1e1qnbohc" path="res://enemies/pesadilla/lessons/las_rodillas.tres" id="43_las_rodillas"]
+[ext_resource type="Resource" uid="uid://dbtkx0xg8jnom" path="res://enemies/pesadilla/lessons/la_luz_delata.tres" id="44_la_luz_delata"]
+[ext_resource type="Script" uid="uid://csqafg0675cen" path="res://enemies/ai/observed_sense.gd" id="45_observed"]
+[ext_resource type="Script" uid="uid://byg2llutq8xcp" path="res://enemies/ai/observer_source.gd" id="46_observer_source"]
+[ext_resource type="Script" uid="uid://hddvh51157vw" path="res://enemies/ai/observers/flashlight_observer_source.gd" id="47_flashlights"]
+[ext_resource type="Script" uid="uid://dhxdpbjqv1fvw" path="res://enemies/ai/light_sense.gd" id="48_light_sense"]
+[ext_resource type="Script" uid="uid://k1o3jm5andid" path="res://enemies/ai/states/ambush_state.gd" id="60_ambush"]
+[ext_resource type="Script" uid="uid://cumtdcmoyfaj7" path="res://enemies/ai/observers/player_eyes_observer_source.gd" id="63_player_eyes"]
+[ext_resource type="Script" uid="uid://c4mr0lvtkr4v6" path="res://enemies/ai/conditions/target_within_condition.gd" id="64_target_within"]
+[ext_resource type="Resource" uid="uid://7a5lpb4s2wss" path="res://enemies/pesadilla/lessons/el_arma_duele.tres" id="66_el_arma_duele"]
+[ext_resource type="Script" uid="uid://b1tlxmnyna6sg" path="res://enemies/pesadilla/pesadilla_sounds.gd" id="67_sounds"]
+[ext_resource type="Script" uid="uid://dfm70kyngv8rd" path="res://enemies/ai/conditions/stalk_pressed_condition.gd" id="67_stalk_pressed"]
+[ext_resource type="Script" uid="uid://bnxipq68mcu06" path="res://enemies/return_point_selector.gd" id="68_return_selector"]
+[ext_resource type="AudioStream" uid="uid://bgtyi212h0d54" path="res://assets/audios/pesadilla/pesadilla.dolo_1.wav" id="sfx_dolor_1"]
+[ext_resource type="AudioStream" uid="uid://rncwlpnwrhcc" path="res://assets/audios/pesadilla/pesadilla.dolor_2.wav" id="sfx_dolor_2"]
+[ext_resource type="AudioStream" uid="uid://y123x6ex6y2d" path="res://assets/audios/pesadilla/pesadilla.dolor_3.wav" id="sfx_dolor_3"]
+[ext_resource type="AudioStream" uid="uid://bmn5wp1q1lhlq" path="res://assets/audios/pesadilla/pesadilla.dolor_4_reaccion.wav" id="sfx_dolor_4"]
+[ext_resource type="AudioStream" uid="uid://b2yq87cgl2cdy" path="res://assets/audios/pesadilla/mordida_pesadilla.wav" id="sfx_mordida_1"]
+[ext_resource type="AudioStream" uid="uid://vrute8ganc6a" path="res://assets/audios/pesadilla/pesadilla.rugido_1.wav" id="sfx_rugido_1"]
+[ext_resource type="AudioStream" uid="uid://dgptq1fqbg68t" path="res://assets/audios/pesadilla/pesadilla.rugido_2.wav" id="sfx_rugido_2"]
+[ext_resource type="AudioStream" uid="uid://4lcy6aecfce2" path="res://assets/audios/pesadilla/separar_cabeza_impacto.wav" id="sfx_separacion_1"]
+[ext_resource type="AudioStream" uid="uid://dh0vvfufi5kkw" path="res://assets/audios/pesadilla/tick_pesadilla.1.wav" id="sfx_tick_1"]
+[ext_resource type="AudioStream" uid="uid://cryqrkyyqaxhu" path="res://assets/audios/pesadilla/tick_pesadilla.2.wav" id="sfx_tick_2"]
+[ext_resource type="AudioStream" uid="uid://btsqbcffik7k5" path="res://assets/audios/pesadilla/tick_pesadilla.3.wav" id="sfx_tick_3"]
+[ext_resource type="AudioStream" uid="uid://ciggcud1ckxa" path="res://assets/audios/pesadilla/tick_pesadilla.4.wav" id="sfx_tick_4"]
+[ext_resource type="AudioStream" uid="uid://cile4nwbcc1nr" path="res://assets/audios/pesadilla/tick_pesadilla.5.wav" id="sfx_tick_5"]
+[ext_resource type="AudioStream" uid="uid://dtmm0n5bq3io4" path="res://assets/audios/pesadilla/tick_pesadilla.6.wav" id="sfx_tick_6"]
+[ext_resource type="AudioStream" uid="uid://cwj5vvn44witt" path="res://assets/audios/pesadilla/tick_pesadilla.7.wav" id="sfx_tick_7"]
+
+[sub_resource type="Resource" id="Resource_return_selector"]
+script = ExtResource("68_return_selector")
+hidden_heights = null
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pesadilla"]
+size = Vector3(1.9, 1.8, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_squeeze"]
+size = Vector3(1.6, 0.6, 0.4)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tick"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 7
 stream_0/stream = ExtResource("sfx_tick_1")
@@ -78,7 +88,7 @@ stream_6/stream = ExtResource("sfx_tick_7")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dolor"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 4
 stream_0/stream = ExtResource("sfx_dolor_1")
@@ -88,7 +98,7 @@ stream_3/stream = ExtResource("sfx_dolor_4")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rugido"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_rugido_1")
@@ -96,91 +106,119 @@ stream_1/stream = ExtResource("sfx_rugido_2")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mordida"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("sfx_mordida_1")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_separacion"]
 resource_local_to_scene = true
-random_pitch_semitones = 0.5
+random_pitch = 1.0293022
 random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("sfx_separacion_1")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pesadilla"]
-size = Vector3(1.9, 1.8, 1.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_squeeze"]
-size = Vector3(1.6, 0.6, 0.4)
-
 [sub_resource type="Resource" id="Resource_cond_retreated"]
 script = ExtResource("17_retreated")
-retreated = true
+
+[sub_resource type="Resource" id="Resource_t_retreated"]
+script = ExtResource("9_transition")
+to = &"Retirada"
+condition = SubResource("Resource_cond_retreated")
+priority = 100
+
+[sub_resource type="Resource" id="Resource_cond_low_health"]
+script = ExtResource("18_health_below")
+
+[sub_resource type="Resource" id="Resource_t_low_health"]
+script = ExtResource("9_transition")
+to = &"Retirada"
+condition = SubResource("Resource_cond_low_health")
+priority = 90
 
 [sub_resource type="Resource" id="Resource_cond_present"]
 script = ExtResource("17_retreated")
 retreated = false
 
-[sub_resource type="Resource" id="Resource_cond_low_health"]
-script = ExtResource("18_health_below")
-ratio = 0.5
-
-[sub_resource type="Resource" id="Resource_cond_heard"]
-script = ExtResource("19_heard")
+[sub_resource type="Resource" id="Resource_t_return"]
+script = ExtResource("9_transition")
+from = &"Retirada"
+to = &"Patrulla"
+condition = SubResource("Resource_cond_present")
 
 [sub_resource type="Resource" id="Resource_cond_player_perceived"]
 script = ExtResource("20_player_perceived")
 
+[sub_resource type="Resource" id="Resource_t_patrol_stalk"]
+script = ExtResource("9_transition")
+from = &"Patrulla"
+to = &"Acecho"
+condition = SubResource("Resource_cond_player_perceived")
+priority = 20
+
+[sub_resource type="Resource" id="Resource_cond_heard"]
+script = ExtResource("19_heard")
+
+[sub_resource type="Resource" id="Resource_t_patrol_investigate"]
+script = ExtResource("9_transition")
+from = &"Patrulla"
+to = &"Investigar"
+condition = SubResource("Resource_cond_heard")
+priority = 10
+
+[sub_resource type="Resource" id="Resource_cond_player_reachable"]
+script = ExtResource("20_player_perceived")
+reachable_only = true
+
+[sub_resource type="Resource" id="Resource_t_investigate_stalk"]
+script = ExtResource("9_transition")
+from = &"Investigar"
+to = &"Acecho"
+condition = SubResource("Resource_cond_player_reachable")
+priority = 20
+
 [sub_resource type="Resource" id="Resource_cond_finished"]
 script = ExtResource("21_finished")
 
+[sub_resource type="Resource" id="Resource_t_investigate_patrol"]
+script = ExtResource("9_transition")
+from = &"Investigar"
+to = &"Patrulla"
+condition = SubResource("Resource_cond_finished")
+
+[sub_resource type="Resource" id="Resource_cond_certainty_spent"]
+script = ExtResource("31_belief_certainty")
+topics = Array[StringName]([&"rastro", &"ruido", &"linterna"])
+
+[sub_resource type="Resource" id="Resource_t_investigate_give_up"]
+script = ExtResource("9_transition")
+from = &"Investigar"
+to = &"Patrulla"
+condition = SubResource("Resource_cond_certainty_spent")
+
 [sub_resource type="Resource" id="Resource_cond_no_target"]
 script = ExtResource("22_no_target")
+
+[sub_resource type="Resource" id="Resource_t_stalk_patrol"]
+script = ExtResource("9_transition")
+from = &"Acecho"
+to = &"Patrulla"
+condition = SubResource("Resource_cond_no_target")
+priority = 30
 
 [sub_resource type="Resource" id="Resource_cond_target_lost"]
 script = ExtResource("23_target_lost")
 seconds = 1.5
 
-[sub_resource type="Resource" id="Resource_cond_stalk_time"]
-script = ExtResource("24_time_in_state")
-min_seconds = 3.0
-max_seconds = 6.0
+[sub_resource type="Resource" id="Resource_t_stalk_investigate"]
+script = ExtResource("9_transition")
+from = &"Acecho"
+to = &"Investigar"
+condition = SubResource("Resource_cond_target_lost")
+priority = 20
 
 [sub_resource type="Resource" id="Resource_cond_target_perceived"]
 script = ExtResource("25_target_perceived")
-
-[sub_resource type="Resource" id="Resource_cond_target_reachable"]
-script = ExtResource("30_target_reachable")
-allow_squeeze = false
-
-[sub_resource type="Resource" id="Resource_cond_stalk_ready"]
-script = ExtResource("26_all_of")
-conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_stalk_time"), SubResource("Resource_cond_target_perceived"), SubResource("Resource_cond_target_reachable")])
-
-[sub_resource type="Resource" id="Resource_cond_certainty_spent"]
-script = ExtResource("31_belief_certainty")
-topics = Array[StringName]([&"rastro", &"ruido", &"linterna"])
-below = 0.05
-
-[sub_resource type="Resource" id="Resource_cond_weak_spot_hit"]
-script = ExtResource("28_hit_in_zone")
-zones = Array[int]([2])
-
-[sub_resource type="Resource" id="Resource_cond_attacking"]
-script = ExtResource("29_attacking")
-
-[sub_resource type="Resource" id="Resource_cond_not_attacking"]
-script = ExtResource("27_none_of")
-conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_attacking")])
-
-[sub_resource type="Resource" id="Resource_cond_charge_cut"]
-script = ExtResource("26_all_of")
-conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_weak_spot_hit"), SubResource("Resource_cond_not_attacking")])
-
-[sub_resource type="Resource" id="Resource_cond_player_reachable"]
-script = ExtResource("20_player_perceived")
-reachable_only = true
 
 [sub_resource type="Resource" id="Resource_cond_target_reachable_now"]
 script = ExtResource("30_target_reachable")
@@ -194,77 +232,29 @@ conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_targ
 script = ExtResource("26_all_of")
 conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_target_perceived"), SubResource("Resource_cond_target_unreachable")])
 
-[sub_resource type="Resource" id="Resource_t_retreated"]
-script = ExtResource("9_transition")
-to = &"Retirada"
-condition = SubResource("Resource_cond_retreated")
-priority = 100
-
-[sub_resource type="Resource" id="Resource_t_low_health"]
-script = ExtResource("9_transition")
-to = &"Retirada"
-condition = SubResource("Resource_cond_low_health")
-priority = 90
-
-[sub_resource type="Resource" id="Resource_t_return"]
-script = ExtResource("9_transition")
-from = &"Retirada"
-to = &"Patrulla"
-condition = SubResource("Resource_cond_present")
-
-[sub_resource type="Resource" id="Resource_t_patrol_stalk"]
-script = ExtResource("9_transition")
-from = &"Patrulla"
-to = &"Acecho"
-condition = SubResource("Resource_cond_player_perceived")
-priority = 20
-
-[sub_resource type="Resource" id="Resource_t_patrol_investigate"]
-script = ExtResource("9_transition")
-from = &"Patrulla"
-to = &"Investigar"
-condition = SubResource("Resource_cond_heard")
-priority = 10
-
-[sub_resource type="Resource" id="Resource_t_investigate_stalk"]
-script = ExtResource("9_transition")
-from = &"Investigar"
-to = &"Acecho"
-condition = SubResource("Resource_cond_player_reachable")
-priority = 20
-
-[sub_resource type="Resource" id="Resource_t_investigate_patrol"]
-script = ExtResource("9_transition")
-from = &"Investigar"
-to = &"Patrulla"
-condition = SubResource("Resource_cond_finished")
-
-[sub_resource type="Resource" id="Resource_t_investigate_give_up"]
-script = ExtResource("9_transition")
-from = &"Investigar"
-to = &"Patrulla"
-condition = SubResource("Resource_cond_certainty_spent")
-
-[sub_resource type="Resource" id="Resource_t_stalk_patrol"]
-script = ExtResource("9_transition")
-from = &"Acecho"
-to = &"Patrulla"
-condition = SubResource("Resource_cond_no_target")
-priority = 30
-
-[sub_resource type="Resource" id="Resource_t_stalk_investigate"]
-script = ExtResource("9_transition")
-from = &"Acecho"
-to = &"Investigar"
-condition = SubResource("Resource_cond_target_lost")
-priority = 20
-
 [sub_resource type="Resource" id="Resource_t_stalk_out_of_reach"]
 script = ExtResource("9_transition")
 from = &"Acecho"
 to = &"Investigar"
 condition = SubResource("Resource_cond_target_out_of_reach")
 priority = 20
+
+[sub_resource type="Resource" id="Resource_cond_stalk_time"]
+script = ExtResource("24_time_in_state")
+
+[sub_resource type="Resource" id="Resource_cond_target_reachable"]
+script = ExtResource("30_target_reachable")
+
+[sub_resource type="Resource" id="Resource_cond_stalk_ready"]
+script = ExtResource("26_all_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_stalk_time"), SubResource("Resource_cond_target_perceived"), SubResource("Resource_cond_target_reachable")])
+
+[sub_resource type="Resource" id="Resource_t_stalk_charge"]
+script = ExtResource("9_transition")
+from = &"Acecho"
+to = &"Carga"
+condition = SubResource("Resource_cond_stalk_ready")
+priority = 10
 
 [sub_resource type="Resource" id="Resource_cond_stalk_pressed"]
 script = ExtResource("67_stalk_pressed")
@@ -280,19 +270,26 @@ to = &"Carga"
 condition = SubResource("Resource_cond_pressed_strike")
 priority = 12
 
-[sub_resource type="Resource" id="Resource_t_stalk_charge"]
-script = ExtResource("9_transition")
-from = &"Acecho"
-to = &"Carga"
-condition = SubResource("Resource_cond_stalk_ready")
-priority = 10
-
 [sub_resource type="Resource" id="Resource_t_charge_stalk"]
 script = ExtResource("9_transition")
 from = &"Carga"
 to = &"Acecho"
 condition = SubResource("Resource_cond_finished")
 priority = 20
+
+[sub_resource type="Resource" id="Resource_cond_weak_spot_hit"]
+script = ExtResource("28_hit_in_zone")
+
+[sub_resource type="Resource" id="Resource_cond_attacking"]
+script = ExtResource("29_attacking")
+
+[sub_resource type="Resource" id="Resource_cond_not_attacking"]
+script = ExtResource("27_none_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_attacking")])
+
+[sub_resource type="Resource" id="Resource_cond_charge_cut"]
+script = ExtResource("26_all_of")
+conditions = Array[ExtResource("10_condition")]([SubResource("Resource_cond_weak_spot_hit"), SubResource("Resource_cond_not_attacking")])
 
 [sub_resource type="Resource" id="Resource_t_charge_cut"]
 script = ExtResource("9_transition")
@@ -302,18 +299,8 @@ condition = SubResource("Resource_cond_charge_cut")
 priority = 10
 memory_event = &"carga_cortada"
 
-[sub_resource type="Resource" id="Resource_selector"]
-script = ExtResource("11_closest")
-
-[sub_resource type="Resource" id="Resource_lec_flashlights"]
-script = ExtResource("47_flashlights")
-
-[sub_resource type="Resource" id="Resource_emb_player_eyes"]
-script = ExtResource("63_player_eyes")
-
 [sub_resource type="Resource" id="Resource_emb_cond_prey_close"]
 script = ExtResource("64_target_within")
-distance = 4.0
 
 [sub_resource type="Resource" id="Resource_emb_cond_strike"]
 script = ExtResource("26_all_of")
@@ -333,88 +320,94 @@ to = &"Patrulla"
 condition = SubResource("Resource_cond_finished")
 priority = 10
 
-[sub_resource type="Resource" id="Resource_return_selector"]
-script = ExtResource("68_return_selector")
+[sub_resource type="Resource" id="Resource_selector"]
+script = ExtResource("11_closest")
 
-[node name="Pesadilla" node_paths=PackedStringArray("squeeze_collision") instance=ExtResource("1_base")]
+[sub_resource type="Resource" id="Resource_lec_flashlights"]
+script = ExtResource("47_flashlights")
+
+[sub_resource type="Resource" id="Resource_emb_player_eyes"]
+script = ExtResource("63_player_eyes")
+
+[node name="Pesadilla" unique_id=327328415 node_paths=PackedStringArray("squeeze_collision") instance=ExtResource("1_base")]
 model_scene = ExtResource("2_model")
 flees = true
 return_selector = SubResource("Resource_return_selector")
 squeeze_collision = NodePath("SqueezeCollision")
 
-[node name="Collision" parent="." index="0"]
+[node name="Collision" parent="." index="0" unique_id=1033862016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.9, 0.27)
 shape = SubResource("BoxShape3D_pesadilla")
 
-[node name="SqueezeCollision" type="CollisionShape3D" parent="."]
+[node name="Health" parent="." index="2" unique_id=1232278395]
+max_health = 300.0
+
+[node name="Combat" parent="." index="3" unique_id=1132156026 node_paths=PackedStringArray("finisher")]
+finisher = NodePath("../Grab")
+
+[node name="HitReaction" parent="." index="5" unique_id=897080792 node_paths=PackedStringArray("grab")]
+grab = NodePath("../Grab")
+
+[node name="SqueezeCollision" type="CollisionShape3D" parent="." index="7" unique_id=1526808308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.3, 0.27)
 shape = SubResource("BoxShape3D_squeeze")
 disabled = true
 
-[node name="Health" parent="." index="2"]
-max_health = 300.0
-
-[node name="Combat" parent="." index="3" node_paths=PackedStringArray("finisher")]
-finisher = NodePath("../Grab")
-
-[node name="HitReaction" parent="." index="5" node_paths=PackedStringArray("grab")]
-grab = NodePath("../Grab")
-
-[node name="Grab" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Grab" type="Node" parent="." index="8" unique_id=1767793518 node_paths=PackedStringArray("enemy")]
 script = ExtResource("3_grab")
 enemy = NodePath("..")
 
-[node name="Sonidos" type="Node3D" parent="." node_paths=PackedStringArray("enemy", "combat")]
-position = Vector3(-0.75, 1.1, 0.27)
+[node name="Sonidos" type="Node3D" parent="." index="9" unique_id=2009256514 node_paths=PackedStringArray("enemy", "combat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1.1, 0.27)
 script = ExtResource("67_sounds")
 enemy = NodePath("..")
 combat = NodePath("../Combat")
 
-[node name="tick" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="tick" type="AudioStreamPlayer3D" parent="Sonidos" index="0" unique_id=1312862212]
 stream = SubResource("AudioStreamRandomizer_tick")
 volume_db = 3.0
 unit_size = 2.5
 max_distance = 14.0
 
-[node name="dolor" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="dolor" type="AudioStreamPlayer3D" parent="Sonidos" index="1" unique_id=518049110]
 stream = SubResource("AudioStreamRandomizer_dolor")
 volume_db = -10.0
 unit_size = 2.5
 max_distance = 16.0
 
-[node name="rugido" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="rugido" type="AudioStreamPlayer3D" parent="Sonidos" index="2" unique_id=1414085659]
 stream = SubResource("AudioStreamRandomizer_rugido")
 volume_db = -8.0
 unit_size = 4.0
 max_distance = 24.0
 
-[node name="mordida" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="mordida" type="AudioStreamPlayer3D" parent="Sonidos" index="3" unique_id=1593817637]
 stream = SubResource("AudioStreamRandomizer_mordida")
 volume_db = -6.0
-max_db = 7.0
 unit_size = 2.0
+max_db = 7.0
 max_distance = 10.0
 
-[node name="separacion" type="AudioStreamPlayer3D" parent="Sonidos"]
+[node name="separacion" type="AudioStreamPlayer3D" parent="Sonidos" index="4" unique_id=985952882]
 top_level = true
 stream = SubResource("AudioStreamRandomizer_separacion")
 volume_db = 3.0
-max_db = 7.0
 unit_size = 2.5
+max_db = 7.0
 max_distance = 15.0
 
-[node name="IntervaloTick" type="Timer" parent="Sonidos"]
+[node name="IntervaloTick" type="Timer" parent="Sonidos" index="5" unique_id=21173127]
 one_shot = true
 
-[node name="Locomotion" type="Node" parent="." node_paths=PackedStringArray("enemy", "combat")]
+[node name="Locomotion" type="Node" parent="." index="10" unique_id=1524480941 node_paths=PackedStringArray("enemy", "combat")]
 script = ExtResource("5_locomotion")
+can_squeeze = false
+midline_offset = Vector3(0, 0, 0.27)
 enemy = NodePath("..")
 combat = NodePath("../Combat")
 forward = Vector3(-1, 0, 0)
-midline_offset = Vector3(0, 0, 0.27)
-can_squeeze = false
 
-[node name="Senses" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Senses" type="Node" parent="." index="11" unique_id=1988780758 node_paths=PackedStringArray("enemy")]
 script = ExtResource("6_senses")
 enemy = NodePath("..")
 hearing_range_error = 0.2
@@ -423,7 +416,7 @@ sight_range = 20.0
 eye_height = 1.1
 forward = Vector3(-1, 0, 0)
 
-[node name="Memory" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion", "lit_sense")]
+[node name="Memory" type="Node" parent="." index="12" unique_id=588470191 node_paths=PackedStringArray("enemy", "senses", "combat", "locomotion", "lit_sense")]
 script = ExtResource("7_memory")
 enemy = NodePath("..")
 senses = NodePath("../Senses")
@@ -431,7 +424,7 @@ combat = NodePath("../Combat")
 locomotion = NodePath("../Locomotion")
 lit_sense = NodePath("../Iluminada")
 
-[node name="Brain" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat", "learning")]
+[node name="Brain" type="Node" parent="." index="13" unique_id=1155510006 node_paths=PackedStringArray("enemy", "senses", "memory", "locomotion", "combat", "learning")]
 script = ExtResource("8_brain")
 initial_state = &"Patrulla"
 transitions = Array[ExtResource("9_transition")]([SubResource("Resource_t_retreated"), SubResource("Resource_t_low_health"), SubResource("Resource_t_return"), SubResource("Resource_t_patrol_stalk"), SubResource("Resource_t_patrol_investigate"), SubResource("Resource_t_investigate_stalk"), SubResource("Resource_t_investigate_patrol"), SubResource("Resource_t_investigate_give_up"), SubResource("Resource_t_stalk_patrol"), SubResource("Resource_t_stalk_investigate"), SubResource("Resource_t_stalk_out_of_reach"), SubResource("Resource_t_stalk_charge"), SubResource("Resource_t_stalk_pressed"), SubResource("Resource_t_charge_stalk"), SubResource("Resource_t_charge_cut"), SubResource("Resource_emb_t_strike"), SubResource("Resource_emb_t_give_up")])
@@ -443,36 +436,40 @@ locomotion = NodePath("../Locomotion")
 combat = NodePath("../Combat")
 learning = NodePath("../Learning")
 
-[node name="Patrulla" type="Node" parent="Brain"]
+[node name="Patrulla" type="Node" parent="Brain" index="0" unique_id=1229391617]
 script = ExtResource("12_patrol")
 
-[node name="Investigar" type="Node" parent="Brain"]
+[node name="Investigar" type="Node" parent="Brain" index="1" unique_id=2044545931]
 script = ExtResource("13_investigate")
 focus_topics = Array[StringName]([&"rastro", &"ruido", &"linterna"])
 
-[node name="Acecho" type="Node" parent="Brain"]
+[node name="Acecho" type="Node" parent="Brain" index="2" unique_id=1039631550]
 script = ExtResource("14_stalk")
 
-[node name="Carga" type="Node" parent="Brain"]
+[node name="Carga" type="Node" parent="Brain" index="3" unique_id=1932541171]
 script = ExtResource("15_charge")
 
-[node name="Retirada" type="Node" parent="Brain" node_paths=PackedStringArray("watched")]
+[node name="Retirada" type="Node" parent="Brain" index="4" unique_id=1943694160 node_paths=PackedStringArray("watched")]
 script = ExtResource("16_retreat")
 watched = NodePath("../../Visto")
 
-[node name="Learning" type="Node" parent="." node_paths=PackedStringArray("enemy", "brain")]
+[node name="Emboscada" type="Node" parent="Brain" index="5" unique_id=844489039 node_paths=PackedStringArray("watched")]
+script = ExtResource("60_ambush")
+watched = NodePath("../../Visto")
+
+[node name="Learning" type="Node" parent="." index="14" unique_id=2076330688 node_paths=PackedStringArray("enemy", "brain")]
 script = ExtResource("32_learning")
 lessons = Array[ExtResource("40_lesson")]([ExtResource("41_colarse"), ExtResource("42_quien_tiene_el_arma"), ExtResource("43_las_rodillas"), ExtResource("44_la_luz_delata"), ExtResource("66_el_arma_duele")])
 enemy = NodePath("..")
 brain = NodePath("../Brain")
 
-[node name="Iluminada" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Iluminada" type="Node" parent="." index="15" unique_id=1885754567 node_paths=PackedStringArray("enemy")]
 script = ExtResource("45_observed")
 enemy = NodePath("..")
 sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_lec_flashlights")])
 body_points = PackedVector3Array(-1, 1.1, 0.27, -0.4, 1, 0.27, 0.2, 0.9, 0.27, 0.7, 0.8, 0.27)
 
-[node name="Linternas" type="Node" parent="." node_paths=PackedStringArray("enemy", "senses", "memory", "lit_sense")]
+[node name="Linternas" type="Node" parent="." index="16" unique_id=1922614543 node_paths=PackedStringArray("enemy", "senses", "memory", "lit_sense")]
 script = ExtResource("48_light_sense")
 sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_lec_flashlights")])
 enemy = NodePath("..")
@@ -480,22 +477,18 @@ senses = NodePath("../Senses")
 memory = NodePath("../Memory")
 lit_sense = NodePath("../Iluminada")
 
-[node name="Visto" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+[node name="Visto" type="Node" parent="." index="17" unique_id=1547766836 node_paths=PackedStringArray("enemy")]
 script = ExtResource("45_observed")
 enemy = NodePath("..")
 sources = Array[ExtResource("46_observer_source")]([SubResource("Resource_emb_player_eyes")])
 body_points = PackedVector3Array(-0.8, 1, 0.27, -0.4, 1.25, 0.27, 0.1, 1.55, 0.27, 0.7, 1.2, 0.27, -0.1, 0.6, 0.27)
 
-[node name="Emboscada" type="Node" parent="Brain" node_paths=PackedStringArray("watched")]
-script = ExtResource("60_ambush")
-watched = NodePath("../../Visto")
-
 [connection signal="retreated" from="." to="Sonidos" method="_on_enemy_retreated"]
 [connection signal="returned" from="." to="Sonidos" method="_on_enemy_returned"]
 [connection signal="hit_received" from="Health" to="Sonidos" method="_on_hit_received"]
 [connection signal="strike_started" from="Melee" to="Sonidos" method="_on_attack_started"]
+[connection signal="grab_finished" from="Grab" to="Sonidos" method="_on_grab_finished"]
 [connection signal="grab_started" from="Grab" to="Sonidos" method="_on_attack_started"]
 [connection signal="sequence_event" from="Grab" to="Sonidos" method="_on_grab_event"]
 [connection signal="victim_separated" from="Grab" to="Sonidos" method="_on_victim_separated"]
-[connection signal="grab_finished" from="Grab" to="Sonidos" method="_on_grab_finished"]
 [connection signal="timeout" from="Sonidos/IntervaloTick" to="Sonidos" method="_on_tick_timeout"]

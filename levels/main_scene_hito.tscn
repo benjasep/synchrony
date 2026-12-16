@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://svx2ku33lt87"]
 
-[ext_resource type="PackedScene" path="res://levels/level_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://cd83f8hn58qts" path="res://levels/level_base.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://mission/extraction_zone.tscn" id="5_kq5aj"]
-[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="6_fokma"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="6_fokma"]
 [ext_resource type="Script" uid="uid://c2jlrwkn2suy5" path="res://mission/revive_station.gd" id="7_44xh7"]
-[ext_resource type="PackedScene" path="res://enemies/ethereal_entity.tscn" id="8_rawr6"]
+[ext_resource type="PackedScene" uid="uid://bny71qh582mip" path="res://enemies/ethereal_entity.tscn" id="8_rawr6"]
 [ext_resource type="PackedScene" uid="uid://bfwdd6qlbx4jt" path="res://mapaScene/nivel1.tscn" id="9_wbiyl"]
 [ext_resource type="Script" uid="uid://q1p0lrr3yh86" path="res://mission/objective_zone.gd" id="10_1j2af"]
 
@@ -43,13 +43,13 @@ ambient_light_energy = 0.4
 
 [node name="mainSceneHIto" unique_id=1304520627 instance=ExtResource("1_base")]
 
-[node name="PlayerSpawner" parent="." index="0" node_paths=PackedStringArray("spawn_points")]
+[node name="PlayerSpawner" parent="." index="0" unique_id=853050042 node_paths=PackedStringArray("spawn_points")]
 spawn_points = [NodePath("../SpawnPoints/A"), NodePath("../SpawnPoints/B"), NodePath("../SpawnPoints/C")]
 
-[node name="Navigation" parent="." index="2"]
+[node name="Navigation" parent="." index="2" unique_id=1625333823]
 navigation_mesh = SubResource("NavigationMesh_e4sl4")
 
-[node name="EnemyNavigation" parent="." index="4"]
+[node name="EnemyNavigation" parent="." index="4" unique_id=976272903]
 navigation_mesh = SubResource("NavigationMesh_c2mh8")
 
 [node name="Environment" type="WorldEnvironment" parent="." index="5" unique_id=959304488]
@@ -152,4 +152,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19815826, 0.9547317, 0.369
 shape = SubResource("BoxShape3D_a1n5f")
 
 [node name="Marker3D" type="Marker3D" parent="." index="16" unique_id=1765813188]
-position = Vector3(-20.63, 0, -45.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 0, -45.9)

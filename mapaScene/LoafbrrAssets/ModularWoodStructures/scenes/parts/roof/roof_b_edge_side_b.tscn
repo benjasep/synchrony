@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://gasfmyx3mytd"]
 
-[ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="1_8pvnh"]
-[ext_resource type="Material" uid="uid://cthe1ujqiqs6y" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_A.material" id="2_5rvyn"]
+[ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="1_8pvnh"]
+[ext_resource type="Material" uid="uid://cthe1ujqiqs6y" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_A.material" id="2_5rvyn"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_p8lrx"]
 _surfaces = [{
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_p8lrx")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_28r2s"]
 data = PackedVector3Array(0.25, 0.101784, 0.230025, 0.25, 0.0892298, -2.111e-06, 0.25, 0.0125544, 0.230025, 0.25, 0.101784, 0.230025, 0.25, 0.17846, -2.111e-06, 0.25, 0.0892298, -2.111e-06, 1.40534e-07, -0.0575067, 0.172518, 0.1875, 0, -2.06009e-06, -1.55373e-12, 0, -1.90735e-06, 1.40534e-07, -0.0575067, 0.172518, 0.1875, -0.0575067, 0.172518, 0.1875, 0, -2.06009e-06, 1.87379e-07, 0.101784, 0.230025, 0.25, 0.0125544, 0.230025, 1.87379e-07, 0.0125542, 0.230025, 1.87379e-07, 0.101784, 0.230025, 0.25, 0.101784, 0.230025, 0.25, 0.0125544, 0.230025, 0.25, 0.0125544, 0.230025, 1.40534e-07, 0.0317231, 0.172518, 1.87379e-07, 0.0125542, 0.230025, 0.25, 0.0125544, 0.230025, 0.1875, 0.0317231, 0.172518, 1.40534e-07, 0.0317231, 0.172518, -1.55373e-12, 0.17846, -1.90735e-06, 0.25, 0.101784, 0.230025, 1.87379e-07, 0.101784, 0.230025, -1.55373e-12, 0.17846, -1.90735e-06, 0.25, 0.17846, -2.111e-06, 0.25, 0.101784, 0.230025, 0.25, 0.0892298, -2.111e-06, 0.1875, 0.0317231, 0.172518, 0.25, 0.0125544, 0.230025, 0.25, 0.0892298, -2.111e-06, 0.1875, 0.0892298, -2.06009e-06, 0.1875, 0.0317231, 0.172518, 0.1875, 0.0317231, 0.172518, 1.40534e-07, -0.0575067, 0.172518, 1.40534e-07, 0.0317231, 0.172518, 0.1875, 0.0317231, 0.172518, 0.1875, -0.0575067, 0.172518, 1.40534e-07, -0.0575067, 0.172518, 0.1875, 0.0317231, 0.172518, 0.1875, 0, -2.06009e-06, 0.1875, -0.0575067, 0.172518, 0.1875, 0.0317231, 0.172518, 0.1875, 0.0892298, -2.06009e-06, 0.1875, 0, -2.06009e-06)
 
-[node name="Roof_B_Edge_Side_B" type="MeshInstance3D"]
+[node name="Roof_B_Edge_Side_B" type="MeshInstance3D" unique_id=756572412]
 mesh = SubResource("ArrayMesh_46b1b")
-skeleton = NodePath("")
 
-[node name="Roof_B_Edge_Side_B" type="StaticBody3D" parent="."]
+[node name="Roof_B_Edge_Side_B" type="StaticBody3D" parent="." unique_id=1451331747]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_B_Edge_Side_B"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_B_Edge_Side_B" unique_id=797787758]
 shape = SubResource("ConcavePolygonShape3D_28r2s")

@@ -13,8 +13,8 @@
 [ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="9_75yh5"]
 [ext_resource type="PackedScene" uid="uid://cn0rm4atd5pu7" path="res://assets/props/cama.tscn" id="10_rxlxu"]
 [ext_resource type="PackedScene" uid="uid://buwxdl6xhakad" path="res://assets/props/SM_Motel_ShampooBottle.tscn" id="13_qjwel"]
-[ext_resource type="Script" path="res://levels/house.gd" id="14_huecos"]
-[ext_resource type="PackedScene" path="res://levels/doors/house_door.tscn" id="15_puerta"]
+[ext_resource type="Script" uid="uid://cd0nrujbaub0q" path="res://levels/house.gd" id="14_huecos"]
+[ext_resource type="PackedScene" uid="uid://4ccoppu4uf47" path="res://levels/doors/house_door.tscn" id="15_puerta"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_a1scy"]
 _surfaces = [{
@@ -307,102 +307,82 @@ metadata/_edit_lock_ = true
 [node name="Roof_B_Half_3m2" type="MeshInstance3D" parent="casa" unique_id=37065719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3634348, 2.379146, 1.3021352)
 mesh = SubResource("ArrayMesh_3ei2t")
-skeleton = NodePath("")
 
 [node name="Roof_B_Half_3m3" type="MeshInstance3D" parent="casa" unique_id=97876504]
 transform = Transform3D(0.26520517, 0, 0, 0, 1, 0, 0, 0, 1, 0.4772942, 2.379146, 1.3021352)
 mesh = SubResource("ArrayMesh_3ei2t")
-skeleton = NodePath("")
 
 [node name="Roof_B_Half_3m4" type="MeshInstance3D" parent="casa" unique_id=1143528021]
 transform = Transform3D(1.0827429, 0, 0, 0, 1, 0, 0, 0, 1, 5.3546596, 2.379146, 1.3021352)
 mesh = SubResource("ArrayMesh_3ei2t")
-skeleton = NodePath("")
 
 [node name="Wall_3x3" type="MeshInstance3D" parent="casa" unique_id=204567329]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 6.9340773, 0, -1.4830037)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x4" type="MeshInstance3D" parent="casa" unique_id=1779928883]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 6.9340773, 0, -4.4925933)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x5" type="MeshInstance3D" parent="casa" unique_id=1921000735]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 6.9340773, 0, -7.4893246)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x6" type="MeshInstance3D" parent="casa" unique_id=862473809]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 5.4788623, 0, -8.899305)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x7" type="MeshInstance3D" parent="casa" unique_id=1744127258]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 2.472753, 0, -8.899305)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x8" type="MeshInstance3D" parent="casa" unique_id=1242323459]
 transform = Transform3D(0.37329987, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.55567527, 0, -8.899305)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x9" type="MeshInstance3D" parent="casa" unique_id=2144574791]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 0.06136608, 0, -7.4893246)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x10" type="MeshInstance3D" parent="casa" unique_id=843876811]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 0.06136608, 0, -4.503056)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x11" type="MeshInstance3D" parent="casa" unique_id=1838943140]
 transform = Transform3D(6.7759305e-05, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 6.7759305e-05, 0.06136608, 0, -1.5080805)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_3x12" type="MeshInstance3D" parent="casa" unique_id=634753988]
 transform = Transform3D(0.916667, 0, 0, 0, 1, 0, 0, 0, 1, 1.345, 0, -0.067534685)
 mesh = SubResource("ArrayMesh_ssbq2")
-skeleton = NodePath("")
 
 [node name="Wall_2x1" type="MeshInstance3D" parent="casa" unique_id=1083516824]
 transform = Transform3D(0.67, 0, 0, 0, 1, 0, 0, 0, 1, 4.515, 0, -0.073910475)
 mesh = SubResource("ArrayMesh_8pxq7")
-skeleton = NodePath("")
 
 [node name="Wall_2x2" type="MeshInstance3D" parent="casa" unique_id=276725534]
 transform = Transform3D(1.0861375, 0, 0, 0, 1.0337903, 0, 0, 0, 1, 6.400342, 0, -0.056399107)
 mesh = SubResource("ArrayMesh_8pxq7")
-skeleton = NodePath("")
 
 [node name="Wall_1x1" type="MeshInstance3D" parent="casa" unique_id=942114284]
 transform = Transform3D(1.46, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 1.9975507, -0.05543971)
 mesh = SubResource("ArrayMesh_k4xfh")
-skeleton = NodePath("")
 
 [node name="Wall_1x2" type="MeshInstance3D" parent="casa" unique_id=1722041582]
 transform = Transform3D(0.704, 0, 0, 0, 1, 0, 0, 0, 1, 4.532, 1.9975507, -0.05543971)
 mesh = SubResource("ArrayMesh_k4xfh")
-skeleton = NodePath("")
 
 [node name="Wall_1x3" type="MeshInstance3D" parent="casa" unique_id=1192190693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3630342, 1.9975507, -0.05543971)
 mesh = SubResource("ArrayMesh_k4xfh")
-skeleton = NodePath("")
 
 [node name="Wall_1x4" type="MeshInstance3D" parent="casa" unique_id=1016400295]
 transform = Transform3D(1.1699369, 0, 0, 0, 1, 0, 0, 0, 1, 6.3643227, 1.9975507, -0.05543971)
 mesh = SubResource("ArrayMesh_k4xfh")
-skeleton = NodePath("")
 
 [node name="Wall_1x5" type="MeshInstance3D" parent="casa" unique_id=1520528797]
 transform = Transform3D(1.2359089, 0, 0, 0, 1, 0, 0, 0, 1, 5.352911, -0.027523935, -0.074010074)
 mesh = SubResource("ArrayMesh_k4xfh")
-skeleton = NodePath("")
 
 [node name="WallCollision" type="StaticBody3D" parent="casa" unique_id=1914249196]
 
@@ -445,24 +425,23 @@ shape = SubResource("BoxShape3D_back_wall")
 [node name="Floor_Plane_3x3" type="MeshInstance3D" parent="casa" unique_id=1703210603]
 transform = Transform3D(2.27619, 0, 0, 0, -0.9999958, 0.008467242, 0, 0.0029267892, 2.8930097, 3.4874792, 2.9834738, -4.5048256)
 mesh = SubResource("ArrayMesh_strkq")
-skeleton = NodePath("")
 
-[node name="SueloMadera" type="Area3D" parent="casa"]
-position = Vector3(3.5, 0.75, -4.48)
+[node name="SueloMadera" type="Area3D" parent="casa" unique_id=1443543854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.75, -4.48)
 collision_layer = 32
 collision_mask = 0
 monitoring = false
 metadata/footstep_surface = &"madera"
 
-[node name="Forma" type="CollisionShape3D" parent="casa/SueloMadera"]
+[node name="Forma" type="CollisionShape3D" parent="casa/SueloMadera" unique_id=1180543431]
 shape = SubResource("BoxShape3D_footstep")
 
 [node name="Door_Frame" parent="casa" unique_id=505254081 instance=ExtResource("6_qjwel")]
 transform = Transform3D(1.9339669, 0, 0, 0, 1.0682127, 0, 0, 0, 0.8815516, 3.4340973, 1.1920929e-07, -0.03185171)
 
 [node name="Door_A" parent="casa/Door_Frame" index="0"]
-visible = false
 transform = Transform3D(0, 0, 0.45582, 0, 1, 0, -2.19382, 0, 0, -0.314568, 0, -0.0275002)
+visible = false
 
 [node name="Door_A" parent="casa/Door_Frame/Door_A" index="0"]
 collision_layer = 0
@@ -472,7 +451,7 @@ collision_mask = 0
 collision_layer = 0
 collision_mask = 0
 
-[node name="HouseDoor" parent="casa" instance=ExtResource("15_puerta")]
+[node name="HouseDoor" parent="casa" unique_id=1427594307 instance=ExtResource("15_puerta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 0, -0.065)
 
 [node name="props" type="Node3D" parent="." unique_id=692888060]

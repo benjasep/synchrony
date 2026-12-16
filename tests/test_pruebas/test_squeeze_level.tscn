@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://72pjuka6mxio"]
 
-[ext_resource type="PackedScene" path="res://levels/level_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://cd83f8hn58qts" path="res://levels/level_base.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dusr6rebfe0hj" path="res://levels/greybox/passage_wall.gd" id="2_wall"]
 [ext_resource type="Script" uid="uid://d1tvolhnbqthp" path="res://scripts/passage.gd" id="3_passage"]
-[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="4_pesadilla"]
-[ext_resource type="Script" path="res://enemies/ai/lesson.gd" id="5_lesson"]
-[ext_resource type="Resource" path="res://enemies/pesadilla/lessons/colarse.tres" id="6_colarse"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="4_pesadilla"]
+[ext_resource type="Script" uid="uid://dlssrtxak8mq2" path="res://enemies/ai/lesson.gd" id="5_lesson"]
+[ext_resource type="Resource" uid="uid://nxreodgdxxrs" path="res://enemies/pesadilla/lessons/colarse.tres" id="6_colarse"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ajhss"]
 resource_local_to_scene = true
@@ -50,16 +50,16 @@ size = Vector3(52, 1, 28)
 
 [node name="TestSqueezeLevel" unique_id=1933520357 instance=ExtResource("1_base")]
 
-[node name="PlayerSpawner" parent="." index="0" node_paths=PackedStringArray("spawn_points")]
+[node name="PlayerSpawner" parent="." index="0" unique_id=853050042 node_paths=PackedStringArray("spawn_points")]
 spawn_points = [NodePath("../SpawnPoints/A"), NodePath("../SpawnPoints/B"), NodePath("../SpawnPoints/C")]
 
-[node name="MissionDirector" parent="." index="1"]
+[node name="MissionDirector" parent="." index="1" unique_id=947815236]
 mission = null
 
-[node name="Navigation" parent="." index="2"]
+[node name="Navigation" parent="." index="2" unique_id=1625333823]
 navigation_mesh = SubResource("NavigationMesh_ajhss")
 
-[node name="EnemyNavigation" parent="." index="4"]
+[node name="EnemyNavigation" parent="." index="4" unique_id=976272903]
 navigation_mesh = SubResource("NavigationMesh_jky48")
 
 [node name="Environment" type="WorldEnvironment" parent="." index="5" unique_id=334798470]
@@ -214,7 +214,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 [node name="Pesadilla" parent="Enemies" index="0" unique_id=435428787 instance=ExtResource("4_pesadilla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
 
-[node name="Learning" parent="Enemies/Pesadilla"]
+[node name="Learning" parent="Enemies/Pesadilla" index="14" unique_id=2076330688]
 preloaded_lessons = Array[ExtResource("5_lesson")]([ExtResource("6_colarse")])
 
 [editable path="Enemies/Pesadilla"]

@@ -71,4 +71,3 @@ shadow_mesh = SubResource("ArrayMesh_0view")
 
 [node name="SM_Motel_CrushedCan" type="MeshInstance3D" parent="." unique_id=1366427801]
 mesh = SubResource("ArrayMesh_5ygjj")
-skeleton = NodePath("")

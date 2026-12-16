@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cdw3qer3mqn8y"]
 
-[ext_resource type="Material" uid="uid://b5gin2hbi8sqv" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/WoodFloor_A.material" id="1_u400i"]
-[ext_resource type="Material" uid="uid://cthe1ujqiqs6y" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_A.material" id="2_4xuca"]
+[ext_resource type="Material" uid="uid://b5gin2hbi8sqv" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodFloor_A.material" id="1_u400i"]
+[ext_resource type="Material" uid="uid://cthe1ujqiqs6y" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodPlanks_A.material" id="2_4xuca"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_e3xtw"]
 _surfaces = [{
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_e3xtw")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_au1or"]
 data = PackedVector3Array(0.5, 0, 0.05, 0, -0.1, 0.05, 0, 0, 0.05, 0.5, 0, 0.05, 0.5, -0.1, 0.05, 0, -0.1, 0.05, 0.5, -0.1, 0.05, 0, -0.1, -1.09278e-08, 0, -0.1, 0.05, 0.5, -0.1, 0.05, 0.5, -0.1, -1.63918e-08, 0, -0.1, -1.09278e-08, 0.5, 0, 0.05, 0, 0, -1.09278e-08, 0.5, 0, -1.63918e-08, 0.5, 0, 0.05, 0, 0, 0.05, 0, 0, -1.09278e-08)
 
-[node name="Floor_Edge_0_5m" type="MeshInstance3D"]
+[node name="Floor_Edge_0_5m" type="MeshInstance3D" unique_id=1613859547]
 mesh = SubResource("ArrayMesh_n4kcq")
-skeleton = NodePath("")
 
-[node name="Floor_Edge_0_5m" type="StaticBody3D" parent="."]
+[node name="Floor_Edge_0_5m" type="StaticBody3D" parent="." unique_id=541199961]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_0_5m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_0_5m" unique_id=1326579473]
 shape = SubResource("ConcavePolygonShape3D_au1or")

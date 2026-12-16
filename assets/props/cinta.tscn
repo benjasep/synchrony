@@ -43,4 +43,3 @@ shadow_mesh = SubResource("ArrayMesh_2y7a6")
 
 [node name="SM_Motel_CassetteTape" type="MeshInstance3D" unique_id=731590252]
 mesh = SubResource("ArrayMesh_3rjym")
-skeleton = NodePath("")

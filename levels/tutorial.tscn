@@ -32,10 +32,10 @@ agent_max_climb = 0.1
 
 [node name="Tutorial" unique_id=1250862307 instance=ExtResource("1_map")]
 
-[node name="MissionDirector" parent="." index="1"]
+[node name="MissionDirector" parent="." index="1" unique_id=947815236]
 next_level = ExtResource("2_next")
 
-[node name="Navigation" parent="." index="2"]
+[node name="Navigation" parent="." index="2" unique_id=1625333823]
 navigation_mesh = SubResource("NavigationMesh_rbh7r")
 
 [node name="TutorialInstructions" type="CanvasLayer" parent="." index="10" unique_id=1133303583]
@@ -53,7 +53,7 @@ text = "TUTORIAL
 Recoge los dos informes y el carnet. Luego reúnete con tu equipo en la extracción."
 horizontal_alignment = 1
 
-[node name="EnemyNavigation" parent="." index="12"]
+[node name="EnemyNavigation" parent="." index="12" unique_id=976272903]
 navigation_mesh = SubResource("NavigationMesh_0fvvq")
 
 [node name="Area3D" type="Area3D" parent="." index="13" unique_id=1111649839 node_paths=PackedStringArray("respawn_point")]

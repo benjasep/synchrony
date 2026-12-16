@@ -1,24 +1,18 @@
-[gd_resource type="Resource" script_class="RoleProfile" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="RoleProfile" format=3 uid="uid://bpnj1hlcvsigc"]
 
 [ext_resource type="Script" uid="uid://dncbybw87nx1w" path="res://player/data/role_profile.gd" id="1_role"]
-[ext_resource type="Resource" path="res://player/data/normal_vision.tres" id="2_vision"]
+[ext_resource type="Resource" uid="uid://mfymc0i74bgp" path="res://player/data/normal_vision.tres" id="2_vision"]
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_base"]
 [ext_resource type="Script" uid="uid://o403x7pceeaa" path="res://player/data/proficiency/firearm_proficiency.gd" id="4_firearm"]
-[ext_resource type="PackedScene" path="res://equipment/firearm.tscn" id="5_firearm_scene"]
-[ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
-[ext_resource type="PackedScene" path="res://assets/casco_militar.glb" id="headwear"]
+[ext_resource type="PackedScene" uid="uid://b86jff1g6rkc4" path="res://equipment/firearm.tscn" id="5_firearm_scene"]
+[ext_resource type="PackedScene" uid="uid://di8fkn2wcbwm3" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
+[ext_resource type="PackedScene" uid="uid://dsumvfedjyqmf" path="res://assets/casco_militar.glb" id="headwear"]
 
 [sub_resource type="Resource" id="Resource_firearm_expert"]
 script = ExtResource("4_firearm")
 tag = 1
 display_name = "Experto"
-usable = true
 equip_time_multiplier = 0.8
-sway_amplitude = 0.0
-sway_frequency = 1.0
-spread_multiplier = 1.0
-recoil_multiplier = 1.0
-reload_time_multiplier = 1.0
 
 [resource]
 script = ExtResource("1_role")
@@ -26,13 +20,11 @@ role = 3
 display_name = "Militar"
 move_speed = 1.3
 sprint_speed = 2.6
-jump_velocity = 4.5
-max_health = 120.0
-vision_mode = ExtResource("2_vision")
-starting_equipment = Array[PackedScene]([ExtResource("5_firearm_scene")])
-proficiencies = Array[ExtResource("3_base")]([SubResource("Resource_firearm_expert")])
 body_scene = ExtResource("6_body")
 headwear_scene = ExtResource("headwear")
 eye_height = 0.9
 body_height = 1.1
-body_radius = 0.4
+max_health = 120.0
+vision_mode = ExtResource("2_vision")
+starting_equipment = Array[PackedScene]([ExtResource("5_firearm_scene")])
+proficiencies = Array[ExtResource("3_base")]([SubResource("Resource_firearm_expert")])

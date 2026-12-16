@@ -24,6 +24,5 @@ grip = NodePath("Model/Grip")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
 mesh = SubResource("BoxMesh_folder")
 
-[node name="Grip" type="Marker3D" parent="Model"]
-position = Vector3(-0.105, 0.035, 0.105)
-rotation = Vector3(-0.55, 0, 0)
+[node name="Grip" type="Marker3D" parent="Model" unique_id=774755241]
+transform = Transform3D(1, 0, 0, 0, 0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, -0.105, 0.035, 0.105)

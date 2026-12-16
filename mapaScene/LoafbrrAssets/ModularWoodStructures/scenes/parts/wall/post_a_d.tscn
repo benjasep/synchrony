@@ -39,7 +39,6 @@ size = Vector3(0.28393555, 0.57629395, 0.29516602)
 
 [node name="Post_A_D" type="MeshInstance3D" unique_id=852340430]
 mesh = SubResource("ArrayMesh_k3jjb")
-skeleton = NodePath("")
 
 [node name="Post_A_D" type="StaticBody3D" parent="." unique_id=2019530291]
 

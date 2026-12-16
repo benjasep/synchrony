@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bkgvvuovx6w4t"]
 
 [ext_resource type="Script" uid="uid://k13s3gvar3mf" path="res://player/player_spawner.gd" id="1_spawner"]
-[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://equipment/equipment_pickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" uid="uid://dpoljythbv1gq" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dshskyk5la5y2" path="res://equipment/equipment_pickup.tscn" id="3_pickup"]
 
 [node name="PlayerSpawner" type="Node3D" unique_id=1546021913 node_paths=PackedStringArray("players_container", "players_spawner", "pickups_container", "pickups_spawner")]
 script = ExtResource("1_spawner")

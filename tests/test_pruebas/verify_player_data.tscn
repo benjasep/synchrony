@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ukigmllcyi5n"]
+
+[ext_resource type="Script" uid="uid://doumwshk25im2" path="res://tests/test_pruebas/verify_player_data.gd" id="1_verify"]
+
+[node name="VerifyPlayerData" type="Node" unique_id=1881383099]
+script = ExtResource("1_verify")

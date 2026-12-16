@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4ccoppu4uf47"]
 
-[ext_resource type="PackedScene" path="res://levels/doors/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://vjsyumdp0ebj" path="res://levels/doors/door.tscn" id="1_door"]
 [ext_resource type="ArrayMesh" path="res://levels/doors/house_door_leaf.res" id="2_leaf"]
 
-[node name="HouseDoor" instance=ExtResource("1_door")]
+[node name="HouseDoor" unique_id=1150002851 instance=ExtResource("1_door")]
 size = Vector2(1.46, 1.98)
 wall_depth = 0.12
 opens_toward_positive_z = false
 
-[node name="Hoja" type="MeshInstance3D" parent="Hinge/Leaf/Model"]
+[node name="Hoja" type="MeshInstance3D" parent="Hinge/Leaf/Model" parent_id_path=PackedInt32Array(1679348341) index="0" unique_id=1980614040]
 transform = Transform3D(2.257081, 0, 0, 0, 1.037178, 0, 0, 0, 1, -0.71, -0.97, -0.02747)
 mesh = ExtResource("2_leaf")

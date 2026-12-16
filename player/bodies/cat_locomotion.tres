@@ -1,4 +1,8 @@
-[gd_resource type="AnimationNodeBlendTree" format=3]
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://c3rs56ls1iyqm"]
+
+[sub_resource type="AnimationNodeBlend2" id="Gesto"]
+filter_enabled = true
+filters = ["Model/Armature/Skeleton3D:antebrazoD", "Model/Armature/Skeleton3D:antebrazoI", "Model/Armature/Skeleton3D:brazoD", "Model/Armature/Skeleton3D:brazoI", "Model/Armature/Skeleton3D:cabeza"]
 
 [sub_resource type="AnimationNodeAnimation" id="Idle"]
 animation = &"idle"
@@ -28,11 +32,8 @@ animation = &"recarga"
 
 [sub_resource type="AnimationNodeTimeSeek" id="Tiempo"]
 
-[sub_resource type="AnimationNodeBlend2" id="Gesto"]
-filter_enabled = true
-filters = ["Model/Armature/Skeleton3D:brazoD", "Model/Armature/Skeleton3D:antebrazoD", "Model/Armature/Skeleton3D:brazoI", "Model/Armature/Skeleton3D:antebrazoI", "Model/Armature/Skeleton3D:cabeza"]
-
 [resource]
+nodes/output/position = Vector2(260, 0)
 nodes/marcha/node = SubResource("Marcha")
 nodes/marcha/position = Vector2(-180, -60)
 nodes/recarga/node = SubResource("Recarga")
@@ -41,5 +42,4 @@ nodes/tiempo/node = SubResource("Tiempo")
 nodes/tiempo/position = Vector2(-180, 90)
 nodes/gesto/node = SubResource("Gesto")
 nodes/gesto/position = Vector2(40, 0)
-nodes/output/position = Vector2(260, 0)
-node_connections = [&"tiempo", 0, &"recarga", &"gesto", 0, &"marcha", &"gesto", 1, &"tiempo", &"output", 0, &"gesto"]
+node_connections = [&"output", 0, &"gesto", &"tiempo", 0, &"recarga", &"gesto", 0, &"marcha", &"gesto", 1, &"tiempo"]

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dw3jdbbwi6fod"]
 
-[ext_resource type="Script" path="res://scripts/impact_burst.gd" id="1_burst"]
+[ext_resource type="Script" uid="uid://fyd6cf24u4e2" path="res://scripts/impact_burst.gd" id="1_burst"]
 
 [sub_resource type="Gradient" id="Gradient_mist_texture"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -8,8 +8,6 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_mist"]
 gradient = SubResource("Gradient_mist_texture")
-width = 64
-height = 64
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
@@ -35,22 +33,14 @@ colors = PackedColorArray(0.006, 0.006, 0.007, 0.7, 0.006, 0.006, 0.007, 0)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drop"]
 transparency = 1
 vertex_color_use_as_albedo = true
-roughness = 0.3
 metallic_specular = 1.0
+roughness = 0.3
 clearcoat_enabled = true
 clearcoat_roughness = 0.15
 
 [sub_resource type="SphereMesh" id="SphereMesh_drop"]
 material = SubResource("StandardMaterial3D_drop")
-radius = 0.5
 height = 3.0
-radial_segments = 8
-rings = 4
-
-[sub_resource type="SphereMesh" id="SphereMesh_glob"]
-material = SubResource("StandardMaterial3D_drop")
-radius = 0.5
-height = 1.8
 radial_segments = 8
 rings = 4
 
@@ -62,10 +52,16 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.7, 1)
 colors = PackedColorArray(0.006, 0.006, 0.007, 1, 0.006, 0.006, 0.007, 0.9, 0.006, 0.006, 0.007, 0)
 
-[node name="IchorBurst" type="Node3D"]
+[sub_resource type="SphereMesh" id="SphereMesh_glob"]
+material = SubResource("StandardMaterial3D_drop")
+height = 1.8
+radial_segments = 8
+rings = 4
+
+[node name="IchorBurst" type="Node3D" unique_id=969587357]
 script = ExtResource("1_burst")
 
-[node name="Mist" type="CPUParticles3D" parent="."]
+[node name="Mist" type="CPUParticles3D" parent="." unique_id=572325682]
 cast_shadow = 0
 emitting = false
 amount = 7
@@ -73,7 +69,6 @@ lifetime = 0.6
 one_shot = true
 explosiveness = 1.0
 lifetime_randomness = 0.2
-local_coords = false
 mesh = SubResource("QuadMesh_mist")
 emission_shape = 1
 emission_sphere_radius = 0.05
@@ -90,7 +85,7 @@ scale_amount_max = 0.8
 scale_amount_curve = SubResource("Curve_mist_scale")
 color_ramp = SubResource("Gradient_mist")
 
-[node name="Drops" type="CPUParticles3D" parent="."]
+[node name="Drops" type="CPUParticles3D" parent="." unique_id=1173726600]
 cast_shadow = 0
 emitting = false
 amount = 56
@@ -98,7 +93,6 @@ lifetime = 0.7
 one_shot = true
 explosiveness = 1.0
 lifetime_randomness = 0.3
-local_coords = false
 mesh = SubResource("SphereMesh_drop")
 emission_shape = 1
 emission_sphere_radius = 0.03
@@ -114,7 +108,7 @@ scale_amount_max = 0.045
 scale_amount_curve = SubResource("Curve_drop_scale")
 color_ramp = SubResource("Gradient_drop")
 
-[node name="Globs" type="CPUParticles3D" parent="."]
+[node name="Globs" type="CPUParticles3D" parent="." unique_id=2031222643]
 cast_shadow = 0
 emitting = false
 amount = 10
@@ -122,7 +116,6 @@ lifetime = 0.55
 one_shot = true
 explosiveness = 1.0
 lifetime_randomness = 0.3
-local_coords = false
 mesh = SubResource("SphereMesh_glob")
 emission_shape = 1
 emission_sphere_radius = 0.04

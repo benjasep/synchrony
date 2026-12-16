@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://25s7d5x880tw"]
 
-[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_xqwxi"]
+[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_xqwxi"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4lla6"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_4lla6")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8g7wk"]
 data = PackedVector3Array(0.0699989, 0.112714, -1.5, 0.0699995, -5.96046e-08, -1.41323e-06, 0.0699992, 0.112714, -0.338142, 0.0699989, 0.112714, -1.5, 0.0699992, -5.96046e-08, -1.5, 0.0699995, -5.96046e-08, -1.41323e-06, 0.0699995, -5.96046e-08, -1.41323e-06, -0.0699997, -5.96046e-08, -1.5, -0.0699992, -5.96046e-08, -1.23918e-06, 0.0699995, -5.96046e-08, -1.41323e-06, 0.0699992, -5.96046e-08, -1.5, -0.0699997, -5.96046e-08, -1.5, 0.0699992, 0.112714, -0.338142, -0.0699996, 0.112714, -1.5, 0.0699989, 0.112714, -1.5, 0.0699992, 0.112714, -0.338142, -0.0699993, 0.112714, -0.338142, -0.0699996, 0.112714, -1.5, -0.0699996, 0.112714, -1.5, -0.0699992, -5.96046e-08, -1.23918e-06, -0.0699997, -5.96046e-08, -1.5, -0.0699996, 0.112714, -1.5, -0.0699993, 0.112714, -0.338142, -0.0699992, -5.96046e-08, -1.23918e-06, 0.0699983, 0.375, -1.5, -0.0700004, 0.112714, -0.713141, 0.0699984, 0.112714, -0.713141, 0.0699983, 0.375, -1.5, -0.0700005, 0.375, -1.5, -0.0700004, 0.112714, -0.713141, -0.0700004, 0.112714, -0.713141, -0.0700005, 0.5, -1.5, -0.0699993, 0.112714, -0.338142, -0.0700004, 0.112714, -0.713141, -0.0700005, 0.375, -1.5, -0.0700005, 0.5, -1.5, 0.0699992, 0.112714, -0.338142, 0.0699983, 0.375, -1.5, 0.0699984, 0.112714, -0.713141, 0.0699992, 0.112714, -0.338142, 0.0699983, 0.5, -1.5, 0.0699983, 0.375, -1.5)
 
-[node name="Roof_B_Wall_Support_B_Half" type="MeshInstance3D"]
+[node name="Roof_B_Wall_Support_B_Half" type="MeshInstance3D" unique_id=1677486477]
 mesh = SubResource("ArrayMesh_t32cp")
-skeleton = NodePath("")
 
-[node name="Roof_B_Wall_Support_B_Half" type="StaticBody3D" parent="."]
+[node name="Roof_B_Wall_Support_B_Half" type="StaticBody3D" parent="." unique_id=871202454]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_B_Wall_Support_B_Half"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_B_Wall_Support_B_Half" unique_id=2086396969]
 shape = SubResource("ConcavePolygonShape3D_8g7wk")

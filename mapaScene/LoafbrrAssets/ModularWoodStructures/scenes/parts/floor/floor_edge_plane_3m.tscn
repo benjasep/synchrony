@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://d27so1j1eq3qy"]
 
-[ext_resource type="Material" uid="uid://b5gin2hbi8sqv" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/WoodFloor_A.material" id="1_0q5yu"]
+[ext_resource type="Material" uid="uid://b5gin2hbi8sqv" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/WoodFloor_A.material" id="1_0q5yu"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rixf8"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_rixf8")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w88h2"]
 data = PackedVector3Array(1.5, 0, -6.55671e-08, -1.5, -0.1, 6.55671e-08, -1.5, 0, 6.55671e-08, 1.5, 0, -6.55671e-08, 1.5, -0.1, -6.55671e-08, -1.5, -0.1, 6.55671e-08)
 
-[node name="Floor_Edge_Plane_3m" type="MeshInstance3D"]
+[node name="Floor_Edge_Plane_3m" type="MeshInstance3D" unique_id=470715450]
 mesh = SubResource("ArrayMesh_1tww6")
-skeleton = NodePath("")
 
-[node name="Floor_Edge_Plane_3m" type="StaticBody3D" parent="."]
+[node name="Floor_Edge_Plane_3m" type="StaticBody3D" parent="." unique_id=1746684600]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_Plane_3m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_Plane_3m" unique_id=1581270166]
 shape = SubResource("ConcavePolygonShape3D_w88h2")

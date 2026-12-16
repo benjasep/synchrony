@@ -2,10 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://bfwdd6qlbx4jt" path="res://mapaScene/nivel1.tscn" id="1_exgmp"]
 [ext_resource type="PackedScene" uid="uid://bkgvvuovx6w4t" path="res://player/player_spawner.tscn" id="1_spawner"]
-[ext_resource type="PackedScene" path="res://enemies/ethereal_entity.tscn" id="2_enemy"]
-[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="3_pesadilla"]
-[ext_resource type="Script" path="res://levels/level_navigation.gd" id="4_navigation"]
-[ext_resource type="Script" path="res://scripts/stimulus_bus.gd" id="5_stimuli"]
+[ext_resource type="PackedScene" uid="uid://bny71qh582mip" path="res://enemies/ethereal_entity.tscn" id="2_enemy"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="3_pesadilla"]
+[ext_resource type="Script" uid="uid://cksuh3td5r85c" path="res://levels/level_navigation.gd" id="4_navigation"]
+[ext_resource type="Script" uid="uid://bvlkbefkx1cny" path="res://scripts/stimulus_bus.gd" id="5_stimuli"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_peldano"]
+size = Vector3(0.6, 0.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_peldano"]
+albedo_color = Color(0.85, 0.45, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_peldano"]
+material = SubResource("StandardMaterial3D_peldano")
+size = Vector3(0.6, 0.3, 0.5)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_player"]
 resource_local_to_scene = true
@@ -30,16 +40,6 @@ cell_height = 0.1
 agent_height = 1.8
 agent_radius = 1.0
 agent_max_climb = 0.1
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_peldano"]
-size = Vector3(0.6, 0.3, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_peldano"]
-albedo_color = Color(0.85, 0.45, 0.15, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_peldano"]
-material = SubResource("StandardMaterial3D_peldano")
-size = Vector3(0.6, 0.3, 0.5)
 
 [node name="TestLevel" type="Node3D" unique_id=548314514]
 
@@ -82,11 +82,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
 spawn_points = [NodePath("../SpawnPoints/A"), NodePath("../SpawnPoints/B"), NodePath("../SpawnPoints/C")]
 debug_player_count = 3
 
-[node name="Navigation" type="NavigationRegion3D" parent="."]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=181236587]
 navigation_mesh = SubResource("NavigationMesh_player")
 script = ExtResource("4_navigation")
 
-[node name="EnemyNavigation" type="NavigationRegion3D" parent="."]
+[node name="EnemyNavigation" type="NavigationRegion3D" parent="." unique_id=1021947586]
 navigation_mesh = SubResource("NavigationMesh_enemy")
 script = ExtResource("4_navigation")
 agent = &"pesadilla"
@@ -94,19 +94,19 @@ dedicated_map = true
 uses_passages = true
 passage_fits = Array[Vector2]([Vector2(0.7, 1.4), Vector2(1.6, 0.9)])
 
-[node name="Stimuli" type="Node" parent="."]
+[node name="Stimuli" type="Node" parent="." unique_id=16980470]
 script = ExtResource("5_stimuli")
 
-[node name="EnemySpawns" type="Node3D" parent="."]
+[node name="EnemySpawns" type="Node3D" parent="." unique_id=1647466463]
 
-[node name="NorthWest" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+[node name="NorthWest" type="Marker3D" parent="EnemySpawns" unique_id=1741936249 groups=["enemy_spawn"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -25)
 
-[node name="NorthEast" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+[node name="NorthEast" type="Marker3D" parent="EnemySpawns" unique_id=885876913 groups=["enemy_spawn"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -25)
 
-[node name="West" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+[node name="West" type="Marker3D" parent="EnemySpawns" unique_id=1495629442 groups=["enemy_spawn"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 10)
 
-[node name="South" type="Marker3D" parent="EnemySpawns" groups=["enemy_spawn"]]
+[node name="South" type="Marker3D" parent="EnemySpawns" unique_id=282458308 groups=["enemy_spawn"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)

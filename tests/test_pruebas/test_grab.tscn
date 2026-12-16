@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dlwivgokfg1mu"]
 
-[ext_resource type="Script" uid="uid://c4g7ma7j5elc4" path="res://tests/test_grab.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c4g7ma7j5elc4" path="res://tests/test_pruebas/test_grab.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://bkgvvuovx6w4t" path="res://player/player_spawner.tscn" id="2_spawner"]
-[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="3_pesadilla"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="3_pesadilla"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(40, 1, 40)

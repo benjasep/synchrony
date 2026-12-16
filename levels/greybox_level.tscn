@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" path="res://levels/greybox/greybox_chapel.tscn" id="2_chapel"]
 [ext_resource type="PackedScene" path="res://levels/greybox/greybox_house.tscn" id="3_house"]
 [ext_resource type="PackedScene" path="res://mission/extraction_zone.tscn" id="4_extraction"]
-[ext_resource type="PackedScene" path="res://enemies/pesadilla/pesadilla.tscn" id="5_pesadilla"]
-[ext_resource type="PackedScene" path="res://enemies/ethereal_entity.tscn" id="6_ghost"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="5_pesadilla"]
+[ext_resource type="PackedScene" uid="uid://bny71qh582mip" path="res://enemies/ethereal_entity.tscn" id="6_ghost"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_i83pu"]
 resource_local_to_scene = true

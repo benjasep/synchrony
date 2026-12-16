@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://blfjga76qpydp"]
 
-[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_qsu56"]
+[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_qsu56"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_y8fg7"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_y8fg7")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6lmgb"]
 data = PackedVector3Array(-0.0699957, 0, 0.0699957, -0.0699957, 1.1, -0.0700043, -0.0699957, 1.1, 0.0699957, -0.0699957, 0, 0.0699957, -0.0699957, 0, -0.0700043, -0.0699957, 1.1, -0.0700043, -0.0699957, 0, -0.0700043, 0.0700043, 1.1, -0.0700043, -0.0699957, 1.1, -0.0700043, -0.0699957, 0, -0.0700043, 0.0700043, 0, -0.0700043, 0.0700043, 1.1, -0.0700043, 0.0700043, 0, -0.0700043, 0.0700043, 1.1, 0.0699957, 0.0700043, 1.1, -0.0700043, 0.0700043, 0, -0.0700043, 0.0700043, 0, 0.0699957, 0.0700043, 1.1, 0.0699957, 0.0700043, 0, 0.0699957, -0.0699957, 1.1, 0.0699957, 0.0700043, 1.1, 0.0699957, 0.0700043, 0, 0.0699957, -0.0699957, 0, 0.0699957, -0.0699957, 1.1, 0.0699957, 0.0700043, 1.1, -0.0700043, -0.0699957, 1.1, 0.0699957, -0.0699957, 1.1, -0.0700043, 0.0700043, 1.1, -0.0700043, 0.0700043, 1.1, 0.0699957, -0.0699957, 1.1, 0.0699957)
 
-[node name="HandRail_Post_A" type="MeshInstance3D"]
+[node name="HandRail_Post_A" type="MeshInstance3D" unique_id=844057518]
 mesh = SubResource("ArrayMesh_djibb")
-skeleton = NodePath("")
 
-[node name="HandRail_Post_A_003" type="StaticBody3D" parent="."]
+[node name="HandRail_Post_A_003" type="StaticBody3D" parent="." unique_id=1380556549]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HandRail_Post_A_003"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HandRail_Post_A_003" unique_id=2024492996]
 shape = SubResource("ConcavePolygonShape3D_6lmgb")

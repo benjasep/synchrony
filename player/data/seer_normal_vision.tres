@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="VisionMode" format=3]
+[gd_resource type="Resource" script_class="VisionMode" format=3 uid="uid://cxkfsw86o4pea"]
 
-[ext_resource type="Script" path="res://player/data/vision_mode.gd" id="1_vision"]
+[ext_resource type="Script" uid="uid://6ts7uquxn7x0" path="res://player/data/vision_mode.gd" id="1_vision"]
 
 [resource]
 script = ExtResource("1_vision")

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://br11l3qq80eii"]
 
-[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_umirw"]
+[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_umirw"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_prvn8"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_prvn8")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ftxd6"]
 data = PackedVector3Array(-0.075, 0, -0.075, 0.075, 3, -0.075, -0.075, 3, -0.075, -0.075, 0, -0.075, 0.075, 0, -0.075, 0.075, 3, -0.075, 0.075, 0, -0.075, 0.075, 3, 0.075, 0.075, 3, -0.075, 0.075, 0, -0.075, 0.075, 0, 0.075, 0.075, 3, 0.075, -0.075, 0, 0.075, -0.075, 3, -0.075, -0.075, 3, 0.075, -0.075, 0, 0.075, -0.075, 0, -0.075, -0.075, 3, -0.075, 0.075, 0, 0.075, -0.075, 3, 0.075, 0.075, 3, 0.075, 0.075, 0, 0.075, -0.075, 0, 0.075, -0.075, 3, 0.075)
 
-[node name="Post_A_A" type="MeshInstance3D"]
+[node name="Post_A_A" type="MeshInstance3D" unique_id=177144741]
 mesh = SubResource("ArrayMesh_cdcyf")
-skeleton = NodePath("")
 
-[node name="Post_A_A" type="StaticBody3D" parent="."]
+[node name="Post_A_A" type="StaticBody3D" parent="." unique_id=310635676]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_A_A"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post_A_A" unique_id=736805833]
 shape = SubResource("ConcavePolygonShape3D_ftxd6")

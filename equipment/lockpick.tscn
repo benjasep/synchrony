@@ -1,22 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c1xewcph53h24"]
 
-[ext_resource type="Script" path="res://equipment/lockpick.gd" id="1_lockpick"]
-[ext_resource type="Script" path="res://scripts/sound_bank.gd" id="2_sounds"]
+[ext_resource type="Script" uid="uid://dvhy8thrjpm4l" path="res://equipment/lockpick.gd" id="1_lockpick"]
+[ext_resource type="Script" uid="uid://diw8nrcv8gvnj" path="res://scripts/sound_bank.gd" id="2_sounds"]
 [ext_resource type="PackedScene" path="res://HUD/lockpick_widget.tscn" id="3_widget"]
-[ext_resource type="PackedScene" path="res://assets/ganzua.glb" id="4_model"]
+[ext_resource type="PackedScene" uid="uid://i2rhuxrwfrfo" path="res://assets/ganzua.glb" id="4_model"]
 [ext_resource type="Texture2D" uid="uid://duhefpb6r020v" path="res://assets/texturesItems/iconGanzua.png" id="5_icon"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_1.wav" id="sfx_llave_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_7.wav" id="sfx_llave_7"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_3.wav" id="sfx_llave_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_6.wav" id="sfx_llave_6"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_5.wav" id="sfx_llave_5"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_8.wav" id="sfx_llave_8"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_4.wav" id="sfx_llave_4"]
-[ext_resource type="AudioStream" path="res://assets/audios/cerraduras/llave_2.wav" id="sfx_llave_2"]
+[ext_resource type="AudioStream" uid="uid://xnkwage88yeq" path="res://assets/audios/cerraduras/llave_1.wav" id="sfx_llave_1"]
+[ext_resource type="AudioStream" uid="uid://c0k1esanc7hgg" path="res://assets/audios/cerraduras/llave_2.wav" id="sfx_llave_2"]
+[ext_resource type="AudioStream" uid="uid://beayw26d5lkue" path="res://assets/audios/cerraduras/llave_3.wav" id="sfx_llave_3"]
+[ext_resource type="AudioStream" uid="uid://dd7pjs7rtjex5" path="res://assets/audios/cerraduras/llave_4.wav" id="sfx_llave_4"]
+[ext_resource type="AudioStream" uid="uid://itadwlahfpej" path="res://assets/audios/cerraduras/llave_5.wav" id="sfx_llave_5"]
+[ext_resource type="AudioStream" uid="uid://dwo4ar6fgm1s3" path="res://assets/audios/cerraduras/llave_6.wav" id="sfx_llave_6"]
+[ext_resource type="AudioStream" uid="uid://bap8t6g8m20wn" path="res://assets/audios/cerraduras/llave_7.wav" id="sfx_llave_7"]
+[ext_resource type="AudioStream" uid="uid://kqcuix885i5r" path="res://assets/audios/cerraduras/llave_8.wav" id="sfx_llave_8"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_insertar"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_1")
@@ -24,7 +24,7 @@ stream_1/stream = ExtResource("sfx_llave_7")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_traba"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_3")
@@ -32,7 +32,7 @@ stream_1/stream = ExtResource("sfx_llave_6")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_retirar"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_5")
@@ -40,7 +40,7 @@ stream_1/stream = ExtResource("sfx_llave_8")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_roce"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_4")
@@ -48,7 +48,7 @@ stream_1/stream = ExtResource("sfx_llave_2")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tecla"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_4")
@@ -56,13 +56,13 @@ stream_1/stream = ExtResource("sfx_llave_5")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_caida"]
 resource_local_to_scene = true
-random_pitch_semitones = 1.0
+random_pitch = 1.0594631
 random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("sfx_llave_6")
 stream_1/stream = ExtResource("sfx_llave_8")
 
-[node name="Lockpick" type="Node3D" node_paths=PackedStringArray("sounds", "model", "grip")]
+[node name="Lockpick" type="Node3D" unique_id=82602726 node_paths=PackedStringArray("sounds", "model", "grip")]
 script = ExtResource("1_lockpick")
 sounds = NodePath("Sonidos")
 tag = 3
@@ -72,42 +72,41 @@ model = NodePath("Model")
 grip = NodePath("Model/Grip")
 hud_scene = ExtResource("3_widget")
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Model" type="Node3D" parent="." unique_id=437056795]
 
-[node name="Mesh" parent="Model" instance=ExtResource("4_model")]
+[node name="Mesh" parent="Model" unique_id=1320792760 instance=ExtResource("4_model")]
 transform = Transform3D(0.03, 0, 0, 0, 0, 0.03, 0, -0.03, 0, 0, 0, -0.024)
 
-[node name="Grip" type="Marker3D" parent="Model"]
-position = Vector3(0.012, -0.035, 0)
-rotation = Vector3(-0.18, -0.4, 0)
+[node name="Grip" type="Marker3D" parent="Model" unique_id=1036032203]
+transform = Transform3D(0.921061, 0.0697174, -0.38312677, 0, 0.9838437, 0.17902958, 0.38941833, -0.16489716, 0.90618, 0.012, -0.035, 0)
 
-[node name="Sonidos" type="Node3D" parent="."]
+[node name="Sonidos" type="Node3D" parent="." unique_id=1308067014]
 script = ExtResource("2_sounds")
 
-[node name="insertar" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="insertar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1004188621]
 stream = SubResource("AudioStreamRandomizer_insertar")
 volume_db = -10.0
 
-[node name="traba" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="traba" type="AudioStreamPlayer" parent="Sonidos" unique_id=2054666892]
 stream = SubResource("AudioStreamRandomizer_traba")
 volume_db = -8.0
 pitch_scale = 0.91
 
-[node name="retirar" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="retirar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1454876665]
 stream = SubResource("AudioStreamRandomizer_retirar")
 volume_db = -9.0
 
-[node name="roce" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="roce" type="AudioStreamPlayer" parent="Sonidos" unique_id=2014219354]
 stream = SubResource("AudioStreamRandomizer_roce")
 volume_db = -12.0
 pitch_scale = 0.94
 
-[node name="tecla" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="tecla" type="AudioStreamPlayer" parent="Sonidos" unique_id=1800205197]
 stream = SubResource("AudioStreamRandomizer_tecla")
 volume_db = -12.0
 pitch_scale = 1.15
 
-[node name="caida" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="caida" type="AudioStreamPlayer" parent="Sonidos" unique_id=1425329319]
 stream = SubResource("AudioStreamRandomizer_caida")
 volume_db = -9.0
 pitch_scale = 0.82

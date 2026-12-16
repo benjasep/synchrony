@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cd83f8hn58qts"]
 
 [ext_resource type="PackedScene" uid="uid://bkgvvuovx6w4t" path="res://player/player_spawner.tscn" id="1_spawner"]
 [ext_resource type="PackedScene" path="res://mission/mission_director.tscn" id="2_director"]
-[ext_resource type="Resource" path="res://mission/missions/test_mission.tres" id="3_mission"]
-[ext_resource type="Script" path="res://levels/level_navigation.gd" id="4_navigation"]
-[ext_resource type="Script" path="res://scripts/stimulus_bus.gd" id="5_stimuli"]
+[ext_resource type="Resource" uid="uid://bemeltrjajfrd" path="res://mission/missions/test_mission.tres" id="3_mission"]
+[ext_resource type="Script" uid="uid://cksuh3td5r85c" path="res://levels/level_navigation.gd" id="4_navigation"]
+[ext_resource type="Script" uid="uid://bvlkbefkx1cny" path="res://scripts/stimulus_bus.gd" id="5_stimuli"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_level"]
 resource_local_to_scene = true
@@ -30,21 +30,21 @@ agent_height = 1.8
 agent_radius = 1.0
 agent_max_climb = 0.1
 
-[node name="LevelBase" type="Node3D"]
+[node name="LevelBase" type="Node3D" unique_id=369895803]
 
-[node name="PlayerSpawner" parent="." instance=ExtResource("1_spawner")]
+[node name="PlayerSpawner" parent="." unique_id=853050042 instance=ExtResource("1_spawner")]
 
-[node name="MissionDirector" parent="." instance=ExtResource("2_director")]
+[node name="MissionDirector" parent="." unique_id=947815236 instance=ExtResource("2_director")]
 mission = ExtResource("3_mission")
 
-[node name="Navigation" type="NavigationRegion3D" parent="."]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=1625333823]
 navigation_mesh = SubResource("NavigationMesh_level")
 script = ExtResource("4_navigation")
 
-[node name="Stimuli" type="Node" parent="."]
+[node name="Stimuli" type="Node" parent="." unique_id=1575608687]
 script = ExtResource("5_stimuli")
 
-[node name="EnemyNavigation" type="NavigationRegion3D" parent="."]
+[node name="EnemyNavigation" type="NavigationRegion3D" parent="." unique_id=976272903]
 navigation_mesh = SubResource("NavigationMesh_enemy")
 script = ExtResource("4_navigation")
 agent = &"pesadilla"

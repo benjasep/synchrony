@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://c7y1tnx5xp0bk" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/structures/church_c.scn" id="1_hw6mb"]
 [ext_resource type="PackedScene" uid="uid://b3tp4awnw0ved" path="res://assets/props/church_bench.glb" id="2_at61v"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_footstep"]
+size = Vector3(21.1, 1.5, 57.9)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_church_bench"]
 size = Vector3(1.6616211, 1.017075, 0.612413)
 
@@ -54,19 +57,16 @@ size = Vector3(24.047388, 3, 52.28063)
 [sub_resource type="BoxShape3D" id="BoxShape3D_cpwhs"]
 size = Vector3(12.185242, 3.4985352, 10.4401245)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_footstep"]
-size = Vector3(21.1, 1.5, 57.9)
-
 [node name="Iglesia" type="Node3D" unique_id=1925671312]
 
-[node name="SueloConcreto" type="Area3D" parent="."]
-position = Vector3(-0.16, 3.45, 0.7)
+[node name="SueloConcreto" type="Area3D" parent="." unique_id=730212337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 3.45, 0.7)
 collision_layer = 32
 collision_mask = 0
 monitoring = false
 metadata/footstep_surface = &"concreto"
 
-[node name="Forma" type="CollisionShape3D" parent="SueloConcreto"]
+[node name="Forma" type="CollisionShape3D" parent="SueloConcreto" unique_id=293763420]
 shape = SubResource("BoxShape3D_footstep")
 
 [node name="Church_C" parent="." unique_id=849878584 instance=ExtResource("1_hw6mb")]

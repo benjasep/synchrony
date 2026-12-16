@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bksdme0kfr0r"]
+
+[ext_resource type="PackedScene" uid="uid://bkgvvuovx6w4t" path="res://player/player_spawner.tscn" id="1_spawner"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 1, 40)
+
+[node name="SpawnArena" type="Node3D" unique_id=337470809]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1260055633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Floor" unique_id=2103209822]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="PlayerSpawner" parent="." unique_id=241116924 instance=ExtResource("1_spawner")]
+debug_player_count = 3

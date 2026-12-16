@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6bebdqkfocj0"]
+
+[ext_resource type="Script" uid="uid://d0oobtutwqif6" path="res://tests/test_pruebas/verify_campaign.gd" id="1_test"]
+
+[node name="VerifyCampaign" type="Node" unique_id=709743826]
+script = ExtResource("1_test")

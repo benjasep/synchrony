@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=4 uid="uid://cyh3ehmeib3cf"]
+[gd_scene format=4 uid="uid://cyh3ehmeib3cf"]
 
-[ext_resource type="Material" uid="uid://dc8hpgmfkdvka" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/DoorAtlas_A.material" id="1_tymyv"]
+[ext_resource type="Material" uid="uid://dc8hpgmfkdvka" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/DoorAtlas_A.material" id="1_tymyv"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_vrlfg"]
 _surfaces = [{
@@ -72,21 +72,19 @@ data = PackedVector3Array(0.62913, 8.64267e-07, -1.04308e-06, -8.20756e-07, 1.87
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_n2jvc"]
 data = PackedVector3Array(-0.390503, 0, 0.0922491, -0.390503, 1.9642, -0.0922508, -0.390503, 1.9642, 0.0922492, -0.390503, 0, 0.0922491, -0.390503, 0, -0.0922509, -0.390503, 1.9642, -0.0922508, 0.390503, 1.9642, 0.0922492, 0.390503, 0, -0.0922509, 0.390503, 0, 0.0922491, 0.390503, 1.9642, 0.0922492, 0.390503, 1.9642, -0.0922508, 0.390503, 0, -0.0922509, -0.314565, 1.87045, 0.0922492, -0.390503, 0, 0.0922491, -0.390503, 1.9642, 0.0922492, -0.314565, 1.87045, 0.0922492, -0.314565, 0, 0.0922491, -0.390503, 0, 0.0922491, 0.390503, 1.9642, -0.0922508, -0.314565, 1.87045, -0.0922508, 0.314565, 1.87045, -0.0922508, 0.390503, 1.9642, -0.0922508, -0.390503, 1.9642, -0.0922508, -0.314565, 1.87045, -0.0922508, -0.314565, 1.87045, 0.0922492, -0.314565, 0, -0.0922509, -0.314565, 0, 0.0922491, -0.314565, 1.87045, 0.0922492, -0.314565, 1.87045, -0.0922508, -0.314565, 0, -0.0922509, -0.390503, 0, -0.0922509, -0.314565, 1.87045, -0.0922508, -0.390503, 1.9642, -0.0922508, -0.390503, 0, -0.0922509, -0.314565, 0, -0.0922509, -0.314565, 1.87045, -0.0922508, 0.314565, 0, 0.0922491, 0.314565, 1.87045, -0.0922508, 0.314565, 1.87045, 0.0922492, 0.314565, 0, 0.0922491, 0.314565, 0, -0.0922509, 0.314565, 1.87045, -0.0922508, 0.314565, 1.87045, 0.0922492, -0.314565, 1.87045, -0.0922508, -0.314565, 1.87045, 0.0922492, 0.314565, 1.87045, 0.0922492, 0.314565, 1.87045, -0.0922508, -0.314565, 1.87045, -0.0922508, 0.390503, 1.9642, 0.0922492, -0.314565, 1.87045, 0.0922492, -0.390503, 1.9642, 0.0922492, 0.390503, 1.9642, 0.0922492, 0.314565, 1.87045, 0.0922492, -0.314565, 1.87045, 0.0922492, 0.314565, 1.87045, -0.0922508, 0.390503, 0, -0.0922509, 0.390503, 1.9642, -0.0922508, 0.314565, 1.87045, -0.0922508, 0.314565, 0, -0.0922509, 0.390503, 0, -0.0922509, 0.390503, 1.9642, 0.0922492, -0.390503, 1.9642, -0.0922508, 0.390503, 1.9642, -0.0922508, 0.390503, 1.9642, 0.0922492, -0.390503, 1.9642, 0.0922492, -0.390503, 1.9642, -0.0922508, 0.390503, 0, 0.0922491, 0.314565, 1.87045, 0.0922492, 0.390503, 1.9642, 0.0922492, 0.390503, 0, 0.0922491, 0.314565, 0, 0.0922491, 0.314565, 1.87045, 0.0922492)
 
-[node name="Door_C_Frame" type="MeshInstance3D"]
+[node name="Door_C_Frame" type="MeshInstance3D" unique_id=1272735725]
 mesh = SubResource("ArrayMesh_hgtx0")
-skeleton = NodePath("")
 
-[node name="Door_C" type="MeshInstance3D" parent="."]
+[node name="Door_C" type="MeshInstance3D" parent="." unique_id=980047273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.314568, 0, -0.0275002)
 mesh = SubResource("ArrayMesh_pbrqr")
-skeleton = NodePath("")
 
-[node name="Door_C" type="StaticBody3D" parent="Door_C"]
+[node name="Door_C" type="StaticBody3D" parent="Door_C" unique_id=981233167]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door_C/Door_C"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door_C/Door_C" unique_id=1319221131]
 shape = SubResource("ConcavePolygonShape3D_l5gkk")
 
-[node name="Door_C_Frame" type="StaticBody3D" parent="."]
+[node name="Door_C_Frame" type="StaticBody3D" parent="." unique_id=783689401]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door_C_Frame"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door_C_Frame" unique_id=191722277]
 shape = SubResource("ConcavePolygonShape3D_n2jvc")

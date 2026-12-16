@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dcifo0wc3aylm"]
 
-[ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="1_iqaov"]
+[ext_resource type="Material" uid="uid://cff2jtli24ctg" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/Roof_A.material" id="1_iqaov"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_iymif"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_iymif")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ra1iy"]
 data = PackedVector3Array(-1, 0.0534599, 0.125, 1, 0.102411, 0.125, 1, 0.0534599, 0.125, -1, 0.0534599, 0.125, -1, 0.102411, 0.125, 1, 0.102411, 0.125, -1, 0.227411, 4.37114e-08, 1, 0.102411, 0.125, -1, 0.102411, 0.125, -1, 0.227411, 4.37114e-08, 1, 0.227411, 4.37114e-08, 1, 0.102411, 0.125, -1, 0.0534599, -0.125, 1, 0.102411, -0.125, -1, 0.102411, -0.125, -1, 0.0534599, -0.125, 1, 0.0534599, -0.125, 1, 0.102411, -0.125, -1, 0.227411, 4.37114e-08, 1, 0.102411, -0.125, 1, 0.227411, 4.37114e-08, -1, 0.227411, 4.37114e-08, -1, 0.102411, -0.125, 1, 0.102411, -0.125)
 
-[node name="Roof_A_Ridge_B" type="MeshInstance3D"]
+[node name="Roof_A_Ridge_B" type="MeshInstance3D" unique_id=473796689]
 mesh = SubResource("ArrayMesh_33ait")
-skeleton = NodePath("")
 
-[node name="Roof_A_Ridge_B" type="StaticBody3D" parent="."]
+[node name="Roof_A_Ridge_B" type="StaticBody3D" parent="." unique_id=1980514721]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_A_Ridge_B"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_A_Ridge_B" unique_id=305633430]
 shape = SubResource("ConcavePolygonShape3D_ra1iy")

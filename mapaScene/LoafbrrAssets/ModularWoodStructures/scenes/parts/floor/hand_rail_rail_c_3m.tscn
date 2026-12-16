@@ -36,4 +36,3 @@ shadow_mesh = SubResource("ArrayMesh_wkajm")
 
 [node name="HandRail_Rail_C_3m" type="MeshInstance3D" unique_id=1664694216]
 mesh = SubResource("ArrayMesh_acvxc")
-skeleton = NodePath("")

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dq8tobeflpkwj"]
 
-[ext_resource type="PackedScene" uid="uid://cfgh1er0gla8c" path="res://tests/test_level.tscn" id="1_map"]
-[ext_resource type="PackedScene" path="res://mission/mission_director.tscn" id="2_director"]
+[ext_resource type="PackedScene" uid="uid://cfgh1er0gla8c" path="res://tests/test_pruebas/test_level.tscn" id="1_map"]
+[ext_resource type="PackedScene" uid="uid://bj3x7xvsd0iy6" path="res://mission/mission_director.tscn" id="2_director"]
 [ext_resource type="Resource" uid="uid://cm58syihhsqb3" path="res://mission/missions/level_1_mission.tres" id="3_mission"]
 [ext_resource type="Script" uid="uid://q1p0lrr3yh86" path="res://mission/objective_zone.gd" id="4_objective"]
-[ext_resource type="PackedScene" path="res://mission/extraction_zone.tscn" id="5_extraction"]
+[ext_resource type="PackedScene" uid="uid://bneftores4lep" path="res://mission/extraction_zone.tscn" id="5_extraction"]
 [ext_resource type="Script" uid="uid://c2jlrwkn2suy5" path="res://mission/revive_station.gd" id="6_btoec"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]

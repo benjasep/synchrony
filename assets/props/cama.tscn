@@ -91,9 +91,7 @@ shadow_mesh = SubResource("ArrayMesh_kc5xa")
 [node name="Bed_02" type="MeshInstance3D" parent="." unique_id=673116296]
 transform = Transform3D(32.25981, 0, 0, 0, -3.845669e-06, 32.259808, 0, -32.259808, -3.845669e-06, 0, 0.30600357, 0)
 mesh = SubResource("ArrayMesh_gnnct")
-skeleton = NodePath("")
 
 [node name="Matress" type="MeshInstance3D" parent="." unique_id=350732237]
 transform = Transform3D(31.081474, 0, 0, 0, -3.845669e-06, 32.259808, 0, -32.259808, -3.845669e-06, -0.0756856, 0.4157935, 0)
 mesh = SubResource("ArrayMesh_nmoga")
-skeleton = NodePath("")

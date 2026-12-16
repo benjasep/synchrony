@@ -48,4 +48,3 @@ shadow_mesh = SubResource("ArrayMesh_wc28h")
 [node name="SM_Motel_PillBottle" type="MeshInstance3D" parent="." unique_id=2091076314]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 mesh = SubResource("ArrayMesh_wr2rp")
-skeleton = NodePath("")

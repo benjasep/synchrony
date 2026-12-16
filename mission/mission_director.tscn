@@ -1,22 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bj3x7xvsd0iy6"]
 
-[ext_resource type="Script" path="res://mission/mission_director.gd" id="1_director"]
-[ext_resource type="AudioStream" path="res://assets/audios/inicio_partida/inicio_partida.wav" id="2_inicio"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/lose.wav" id="3_derrota"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_000.ogg" id="4_campana_0"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_001.ogg" id="5_campana_1"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_002.ogg" id="6_campana_2"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_003.ogg" id="7_campana_3"]
-[ext_resource type="AudioStream" path="res://assets/audios/win_lose/impactBell_heavy_004.ogg" id="8_campana_4"]
+[ext_resource type="Script" uid="uid://dq5wexnsg67ju" path="res://mission/mission_director.gd" id="1_director"]
+[ext_resource type="AudioStream" uid="uid://do21qb184yxcq" path="res://assets/audios/inicio_partida/inicio_partida.wav" id="2_inicio"]
+[ext_resource type="AudioStream" uid="uid://0n6g4cygqyhx" path="res://assets/audios/win_lose/lose.wav" id="3_derrota"]
+[ext_resource type="AudioStream" uid="uid://bgn6t2j1on4kb" path="res://assets/audios/win_lose/impactBell_heavy_000.ogg" id="4_campana_0"]
+[ext_resource type="AudioStream" uid="uid://cs87onbuwupgn" path="res://assets/audios/win_lose/impactBell_heavy_001.ogg" id="5_campana_1"]
+[ext_resource type="AudioStream" uid="uid://50nspatukn67" path="res://assets/audios/win_lose/impactBell_heavy_002.ogg" id="6_campana_2"]
+[ext_resource type="AudioStream" uid="uid://dxqkfv6ixlksn" path="res://assets/audios/win_lose/impactBell_heavy_003.ogg" id="7_campana_3"]
+[ext_resource type="AudioStream" uid="uid://c4qxxvn8oq6hy" path="res://assets/audios/win_lose/impactBell_heavy_004.ogg" id="8_campana_4"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_inicio"]
-random_pitch_semitones = 0.5
+random_pitch = 1.0293022
 random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("2_inicio")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_victoria"]
-random_pitch_semitones = 0.5
+random_pitch = 1.0293022
 random_volume_offset_db = 1.0
 streams_count = 5
 stream_0/stream = ExtResource("4_campana_0")
@@ -26,12 +26,12 @@ stream_3/stream = ExtResource("7_campana_3")
 stream_4/stream = ExtResource("8_campana_4")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_derrota"]
-random_pitch_semitones = 0.5
+random_pitch = 1.0293022
 random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("3_derrota")
 
-[node name="MissionDirector" type="Node" node_paths=PackedStringArray("end_screen", "end_label", "start_audio", "victory_audio", "defeat_audio")]
+[node name="MissionDirector" type="Node" unique_id=1894380183 node_paths=PackedStringArray("end_screen", "end_label", "start_audio", "victory_audio", "defeat_audio")]
 script = ExtResource("1_director")
 end_screen = NodePath("EndScreen")
 end_label = NodePath("EndScreen/Label")
@@ -39,24 +39,24 @@ start_audio = NodePath("Sonidos/Inicio")
 victory_audio = NodePath("Sonidos/Victoria")
 defeat_audio = NodePath("Sonidos/Derrota")
 
-[node name="Sonidos" type="Node" parent="."]
+[node name="Sonidos" type="Node" parent="." unique_id=1785759639]
 
-[node name="Inicio" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Inicio" type="AudioStreamPlayer" parent="Sonidos" unique_id=536488598]
 stream = SubResource("AudioStreamRandomizer_inicio")
 volume_db = 6.0
 
-[node name="Victoria" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Victoria" type="AudioStreamPlayer" parent="Sonidos" unique_id=83835666]
 stream = SubResource("AudioStreamRandomizer_victoria")
 
-[node name="Derrota" type="AudioStreamPlayer" parent="Sonidos"]
+[node name="Derrota" type="AudioStreamPlayer" parent="Sonidos" unique_id=214851453]
 stream = SubResource("AudioStreamRandomizer_derrota")
 volume_db = -6.0
 
-[node name="EndScreen" type="CanvasLayer" parent="."]
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=1920565999]
 layer = 100
 visible = false
 
-[node name="Shade" type="ColorRect" parent="EndScreen"]
+[node name="Shade" type="ColorRect" parent="EndScreen" unique_id=962751015]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -65,7 +65,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Label" type="Label" parent="EndScreen"]
+[node name="Label" type="Label" parent="EndScreen" unique_id=832474970]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -6,10 +6,10 @@
 [node name="CreditsScreen" unique_id=637553669 instance=ExtResource("1_m3vk0")]
 script = ExtResource("2_hvxmk")
 
-[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
+[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(385040480) index="0" unique_id=1275754403]
 text = "Credits"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
+[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" parent_id_path=PackedInt32Array(1943017407) index="0" unique_id=110967433]
 anchor_top = 0.06
 anchor_bottom = 1.0
 offset_left = -460.0

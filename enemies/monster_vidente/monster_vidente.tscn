@@ -1,22 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://boap30flblg0t"]
 
-[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://iglbjacglsda" path="res://enemies/enemy.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://enemies/monster_vidente/monster_vidente_model.tscn" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_monster_vidente"]
-size = Vector3(0.74570027, 3.05737110, 1.56597056)
+size = Vector3(0.7457003, 3.0573711, 1.5659705)
 
-[node name="MonsterVidente" instance=ExtResource("1_base")]
+[node name="MonsterVidente" unique_id=1069735014 instance=ExtResource("1_base")]
 is_ethereal = true
 model_scene = ExtResource("2_model")
 
-[node name="Placeholder" parent="Model" index="0"]
-layers = 2
-
-[node name="Collision" parent="." index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00894840, 1.52868555, 0)
+[node name="Collision" parent="." index="0" unique_id=1033862016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0089484, 1.5286856, 0)
 shape = SubResource("BoxShape3D_monster_vidente")
 
-[node name="Health" parent="." index="2"]
-max_health = 300.0
+[node name="Placeholder" parent="Model" parent_id_path=PackedInt32Array(556793118) index="0" unique_id=1374650169]
+layers = 2
 
+[node name="Health" parent="." index="2" unique_id=1232278395]
+max_health = 300.0

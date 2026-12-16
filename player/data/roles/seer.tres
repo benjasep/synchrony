@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="RoleProfile" format=3 uid="uid://o17bka6u2yfx"]
 
 [ext_resource type="Script" uid="uid://dncbybw87nx1w" path="res://player/data/role_profile.gd" id="1_role"]
-[ext_resource type="PackedScene" path="res://equipment/card_deck.tscn" id="2_deck_scene"]
+[ext_resource type="PackedScene" uid="uid://d2b8qwn546ff0" path="res://equipment/card_deck.tscn" id="2_deck_scene"]
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_nfuub"]
-[ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="4_body"]
-[ext_resource type="PackedScene" path="res://assets/venda_vidente.glb" id="headwear"]
-[ext_resource type="Resource" path="res://player/data/echo_vision.tres" id="5_echo"]
+[ext_resource type="PackedScene" uid="uid://di8fkn2wcbwm3" path="res://player/bodies/cat_body_textured.tscn" id="4_body"]
+[ext_resource type="Resource" uid="uid://brk4lgbf6rp7v" path="res://player/data/echo_vision.tres" id="5_echo"]
 [ext_resource type="Script" uid="uid://cs37o40wpba4" path="res://player/data/proficiency/card_deck_proficiency.gd" id="6_deck"]
-[ext_resource type="Resource" path="res://player/data/seer_normal_vision.tres" id="7_normal"]
+[ext_resource type="Resource" uid="uid://cxkfsw86o4pea" path="res://player/data/seer_normal_vision.tres" id="7_normal"]
+[ext_resource type="PackedScene" uid="uid://ow3p6rer3ll5" path="res://assets/venda_vidente.glb" id="headwear"]
 
 [sub_resource type="Resource" id="Resource_deck_expert"]
 script = ExtResource("6_deck")

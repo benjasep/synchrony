@@ -14,127 +14,126 @@
 size = Vector3(17.52, 2.3, 19.98)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hospital_bed"]
-size = Vector3(2.20531392097473, 1.13396799564362, 1.09683299064636)
+size = Vector3(2.205314, 1.133968, 1.096833)
 
 [node name="HospitalScene" type="Node3D" unique_id=1912447450]
 
 [node name="root_casa" parent="." unique_id=2107952373 instance=ExtResource("1_raps2")]
 transform = Transform3D(-1.3113416e-07, 0, 2, 0, 3, 0, -3, 0, -8.742278e-08, 16.4, 0, 11)
 
-[node name="SueloConcreto" type="Area3D" parent="."]
-position = Vector3(7.44, 0.9, 0.5)
+[node name="SueloConcreto" type="Area3D" parent="." unique_id=1311079181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.44, 0.9, 0.5)
 collision_layer = 32
 collision_mask = 0
 monitoring = false
 metadata/footstep_surface = &"concreto"
 
-[node name="Forma" type="CollisionShape3D" parent="SueloConcreto"]
+[node name="Forma" type="CollisionShape3D" parent="SueloConcreto" unique_id=1222344657]
 shape = SubResource("BoxShape3D_footstep")
 
 [node name="Bucket" parent="." unique_id=1409246584 instance=ExtResource("1_w3h3u")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.29309952, 0.0035972595, -0.80713207)
 
-[node name="BedCollision" type="StaticBody3D" parent="." unique_id=7700000200]
+[node name="BedCollision" type="StaticBody3D" parent="." unique_id=-889934392]
 
-
-[node name="BedCol0" type="CollisionShape3D" parent="BedCollision" unique_id=7700000201]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.000868, 0.559215, 0.0)
+[node name="BedCol0" type="CollisionShape3D" parent="BedCollision" unique_id=-889934391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000868, 0.559215, 0)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol1" type="CollisionShape3D" parent="BedCollision" unique_id=7700000202]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.000868, 0.559215, 3.4036384)
+[node name="BedCol1" type="CollisionShape3D" parent="BedCollision" unique_id=-889934390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000868, 0.559215, 3.4036384)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol2" type="CollisionShape3D" parent="BedCollision" unique_id=7700000203]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.000868, 0.559215, -3.3284914)
+[node name="BedCol2" type="CollisionShape3D" parent="BedCollision" unique_id=-889934389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000868, 0.559215, -3.3284914)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol3" type="CollisionShape3D" parent="BedCollision" unique_id=7700000204]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.000868, 0.559215, 6.7140994)
+[node name="BedCol3" type="CollisionShape3D" parent="BedCollision" unique_id=-889934388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000868, 0.559215, 6.7140994)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol4" type="CollisionShape3D" parent="BedCollision" unique_id=7700000205]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.000868, 0.559215, -6.5061779)
+[node name="BedCol4" type="CollisionShape3D" parent="BedCollision" unique_id=-889934387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000868, 0.559215, -6.506178)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol5" type="CollisionShape3D" parent="BedCollision" unique_id=7700000206]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0418832, 0.559215, 0.0)
+[node name="BedCol5" type="CollisionShape3D" parent="BedCollision" unique_id=-889934386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0418832, 0.559215, 0)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol6" type="CollisionShape3D" parent="BedCollision" unique_id=7700000207]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0418832, 0.559215, 3.4036384)
+[node name="BedCol6" type="CollisionShape3D" parent="BedCollision" unique_id=-889934385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0418832, 0.559215, 3.4036384)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol7" type="CollisionShape3D" parent="BedCollision" unique_id=7700000208]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0418832, 0.559215, -3.3284914)
+[node name="BedCol7" type="CollisionShape3D" parent="BedCollision" unique_id=-889934384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0418832, 0.559215, -3.3284914)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol8" type="CollisionShape3D" parent="BedCollision" unique_id=7700000209]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0418832, 0.559215, 6.7140994)
+[node name="BedCol8" type="CollisionShape3D" parent="BedCollision" unique_id=-889934383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0418832, 0.559215, 6.7140994)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol9" type="CollisionShape3D" parent="BedCollision" unique_id=7700000210]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.0418832, 0.559215, -6.5061779)
+[node name="BedCol9" type="CollisionShape3D" parent="BedCollision" unique_id=-889934382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0418832, 0.559215, -6.506178)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol10" type="CollisionShape3D" parent="BedCollision" unique_id=7700000211]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2689152, 0.559215, 0.0)
+[node name="BedCol10" type="CollisionShape3D" parent="BedCollision" unique_id=-889934381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.268915, 0.559215, 0)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol11" type="CollisionShape3D" parent="BedCollision" unique_id=7700000212]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2689152, 0.559215, 3.4036384)
+[node name="BedCol11" type="CollisionShape3D" parent="BedCollision" unique_id=-889934380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.268915, 0.559215, 3.4036384)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol12" type="CollisionShape3D" parent="BedCollision" unique_id=7700000213]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2689152, 0.559215, -3.3284914)
+[node name="BedCol12" type="CollisionShape3D" parent="BedCollision" unique_id=-889934379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.268915, 0.559215, -3.3284914)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol13" type="CollisionShape3D" parent="BedCollision" unique_id=7700000214]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2689152, 0.559215, 6.7140994)
+[node name="BedCol13" type="CollisionShape3D" parent="BedCollision" unique_id=-889934378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.268915, 0.559215, 6.7140994)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol14" type="CollisionShape3D" parent="BedCollision" unique_id=7700000215]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2689152, 0.559215, -6.5061779)
+[node name="BedCol14" type="CollisionShape3D" parent="BedCollision" unique_id=-889934377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.268915, 0.559215, -6.506178)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol15" type="CollisionShape3D" parent="BedCollision" unique_id=7700000216]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.8954811, 0.559215, 0.0)
+[node name="BedCol15" type="CollisionShape3D" parent="BedCollision" unique_id=-889934376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.895481, 0.559215, 0)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol16" type="CollisionShape3D" parent="BedCollision" unique_id=7700000217]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.8954811, 0.559215, 3.4036384)
+[node name="BedCol16" type="CollisionShape3D" parent="BedCollision" unique_id=-889934375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.895481, 0.559215, 3.4036384)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol17" type="CollisionShape3D" parent="BedCollision" unique_id=7700000218]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.8954811, 0.559215, -3.3284914)
+[node name="BedCol17" type="CollisionShape3D" parent="BedCollision" unique_id=-889934374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.895481, 0.559215, -3.3284914)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol18" type="CollisionShape3D" parent="BedCollision" unique_id=7700000219]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.8954811, 0.559215, 6.7140994)
+[node name="BedCol18" type="CollisionShape3D" parent="BedCollision" unique_id=-889934373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.895481, 0.559215, 6.7140994)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol19" type="CollisionShape3D" parent="BedCollision" unique_id=7700000220]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.8954811, 0.559215, -6.5061779)
+[node name="BedCol19" type="CollisionShape3D" parent="BedCollision" unique_id=-889934372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.895481, 0.559215, -6.506178)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol20" type="CollisionShape3D" parent="BedCollision" unique_id=7700000221]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.3100748, 0.559215, 0.0)
+[node name="BedCol20" type="CollisionShape3D" parent="BedCollision" unique_id=-889934371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.310075, 0.559215, 0)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol21" type="CollisionShape3D" parent="BedCollision" unique_id=7700000222]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.3100748, 0.559215, 3.4036384)
+[node name="BedCol21" type="CollisionShape3D" parent="BedCollision" unique_id=-889934370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.310075, 0.559215, 3.4036384)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol22" type="CollisionShape3D" parent="BedCollision" unique_id=7700000223]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.3100748, 0.559215, -3.3284914)
+[node name="BedCol22" type="CollisionShape3D" parent="BedCollision" unique_id=-889934369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.310075, 0.559215, -3.3284914)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol23" type="CollisionShape3D" parent="BedCollision" unique_id=7700000224]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.3100748, 0.559215, 6.7140994)
+[node name="BedCol23" type="CollisionShape3D" parent="BedCollision" unique_id=-889934368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.310075, 0.559215, 6.7140994)
 shape = SubResource("BoxShape3D_hospital_bed")
 
-[node name="BedCol24" type="CollisionShape3D" parent="BedCollision" unique_id=7700000225]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 13.3100748, 0.559215, -6.5061779)
+[node name="BedCol24" type="CollisionShape3D" parent="BedCollision" unique_id=-889934367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.310075, 0.559215, -6.506178)
 shape = SubResource("BoxShape3D_hospital_bed")
 
 [node name="Bed_02" parent="." unique_id=747218120 instance=ExtResource("2_raps2")]

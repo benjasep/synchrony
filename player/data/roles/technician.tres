@@ -1,40 +1,26 @@
-[gd_resource type="Resource" script_class="RoleProfile" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="RoleProfile" format=3 uid="uid://62u07yk1e53x"]
 
 [ext_resource type="Script" uid="uid://dncbybw87nx1w" path="res://player/data/role_profile.gd" id="1_role"]
-[ext_resource type="Resource" path="res://player/data/normal_vision.tres" id="2_vision"]
+[ext_resource type="Resource" uid="uid://mfymc0i74bgp" path="res://player/data/normal_vision.tres" id="2_vision"]
 [ext_resource type="Script" uid="uid://c1yf5s1f2j0kv" path="res://player/data/proficiency/proficiency_profile.gd" id="3_base"]
 [ext_resource type="Script" uid="uid://bh8ge4hiqwe3h" path="res://player/data/proficiency/light_proficiency.gd" id="4_light"]
-[ext_resource type="PackedScene" path="res://equipment/flashlight.tscn" id="5_flashlight"]
-[ext_resource type="PackedScene" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
-[ext_resource type="PackedScene" path="res://assets/accesorios_tecnico.glb" id="headwear"]
+[ext_resource type="PackedScene" uid="uid://dpaegpaugpufc" path="res://equipment/flashlight.tscn" id="5_flashlight"]
+[ext_resource type="PackedScene" uid="uid://di8fkn2wcbwm3" path="res://player/bodies/cat_body_textured.tscn" id="6_body"]
 [ext_resource type="Script" uid="uid://cebljrwh6tgsp" path="res://player/data/proficiency/lockpick_proficiency.gd" id="7_lockpick"]
-[ext_resource type="PackedScene" path="res://equipment/lockpick.tscn" id="8_lockpick_scene"]
+[ext_resource type="PackedScene" uid="uid://c1xewcph53h24" path="res://equipment/lockpick.tscn" id="8_lockpick_scene"]
+[ext_resource type="PackedScene" uid="uid://bsssmqf0f8h8v" path="res://assets/accesorios_tecnico.glb" id="headwear"]
 
 [sub_resource type="Resource" id="Resource_light_expert"]
 script = ExtResource("4_light")
 tag = 2
 display_name = "Experto"
-usable = true
 equip_time_multiplier = 0.8
-range_multiplier = 1.0
-energy_multiplier = 1.0
-flicker_chance = 0.0
-drain_multiplier = 1.0
 
 [sub_resource type="Resource" id="Resource_lockpick_expert"]
 script = ExtResource("7_lockpick")
 tag = 3
 display_name = "Experto"
-usable = true
 equip_time_multiplier = 0.8
-noise_multiplier = 1.0
-quiet_speed = 1.2
-sensitive_points_per_pin = 1.0
-bind_speed = 1.6
-warn_distance = 0.3
-bind_grace = 0.35
-unbind_sequence_length = 3
-unbind_time_limit = 2.5
 
 [resource]
 script = ExtResource("1_role")
@@ -42,13 +28,10 @@ role = 2
 display_name = "Técnico"
 move_speed = 1.4
 sprint_speed = 2.8
-jump_velocity = 4.5
-max_health = 100.0
-vision_mode = ExtResource("2_vision")
-starting_equipment = Array[PackedScene]([ExtResource("5_flashlight"), ExtResource("8_lockpick_scene")])
-proficiencies = Array[ExtResource("3_base")]([SubResource("Resource_light_expert"), SubResource("Resource_lockpick_expert")])
 body_scene = ExtResource("6_body")
 headwear_scene = ExtResource("headwear")
 eye_height = 0.9
 body_height = 1.1
-body_radius = 0.4
+vision_mode = ExtResource("2_vision")
+starting_equipment = Array[PackedScene]([ExtResource("5_flashlight"), ExtResource("8_lockpick_scene")])
+proficiencies = Array[ExtResource("3_base")]([SubResource("Resource_light_expert"), SubResource("Resource_lockpick_expert")])

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bfrlpy74l324"]
 
-[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://Assets/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_rqnaa"]
+[ext_resource type="Material" uid="uid://dj3ao63cfysdy" path="res://mapaScene/LoafbrrAssets/ModularWoodStructures/material/GeneralWoodTrim_A.material" id="1_rqnaa"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_m5f4i"]
 _surfaces = [{
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_m5f4i")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ovbe5"]
 data = PackedVector3Array(-1, 1.06, 0.048, 1, 1.06, -0.048, 1, 1.06, 0.048, -1, 1.06, 0.048, -1, 1.06, -0.048, 1, 1.06, -0.048, 1, 1.06, 0.048, -1, 0.94, 0.048, -1, 1.06, 0.048, 1, 1.06, 0.048, 1, 0.94, 0.048, -1, 0.94, 0.048, -1, 1.06, -0.048, 1, 0.94, -0.048, 1, 1.06, -0.048, -1, 1.06, -0.048, -1, 0.94, -0.048, 1, 0.94, -0.048, -1, 0.94, 0.048, 1, 0.94, -0.048, -1, 0.94, -0.048, -1, 0.94, 0.048, 1, 0.94, 0.048, 1, 0.94, -0.048)
 
-[node name="HandRail_Rail_D_2m" type="MeshInstance3D"]
+[node name="HandRail_Rail_D_2m" type="MeshInstance3D" unique_id=82566119]
 mesh = SubResource("ArrayMesh_kulyy")
-skeleton = NodePath("")
 
-[node name="HandRail_Rail_D_2m" type="StaticBody3D" parent="."]
+[node name="HandRail_Rail_D_2m" type="StaticBody3D" parent="." unique_id=1080956321]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HandRail_Rail_D_2m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HandRail_Rail_D_2m" unique_id=1229925635]
 shape = SubResource("ConcavePolygonShape3D_ovbe5")

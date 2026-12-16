@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="VisionMode" format=3]
+[gd_resource type="Resource" script_class="VisionMode" format=3 uid="uid://brk4lgbf6rp7v"]
 
-[ext_resource type="Script" path="res://player/data/vision_mode.gd" id="1_vision"]
-[ext_resource type="Shader" path="res://player/data/echo_vision.gdshader" id="2_echo"]
+[ext_resource type="Script" uid="uid://6ts7uquxn7x0" path="res://player/data/vision_mode.gd" id="1_vision"]
+[ext_resource type="Shader" uid="uid://d3pbwudom2atj" path="res://player/data/echo_vision.gdshader" id="2_echo"]
 
 [resource]
 script = ExtResource("1_vision")
