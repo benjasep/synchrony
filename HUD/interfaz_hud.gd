@@ -59,6 +59,9 @@ var _item_widget: ItemHUDWidget = null
 var _prompt_text: String = ""
 var _pickup_text: String = ""
 
+## Aviso en la zona de extracción cuando aún faltan objetos de la misión.
+const MISSING_OBJECTIVES_TEXT: String = "Faltan objetos para finalizar el nivel"
+
 static var _placeholder: RegEx = RegEx.create_from_string("\\{(\\w+)\\}")
 
 
@@ -286,19 +289,24 @@ func _bind_item_widget(source: Equipment) -> void:
 
 
 ## Muestra el aviso del interactuable apuntado: "Recoger" para los pickups y el suyo para los
-## demás; nada mientras se ve el widget del item, que ocupa el centro.
+## demás; nada mientras se ve un widget del item que ocupa el centro. Sin nada apuntado, en la
+## zona de extracción avisa si faltan objetos.
 func _physics_process(_delta: float) -> void:
 	var target: Interactable = null
 	if _interaction:
 		target = _interaction.current_target
 
 	var text: String = ""
-	var widget_shown: bool = is_instance_valid(_item_widget) and _item_widget.visible
+	var widget_shown: bool = is_instance_valid(_item_widget) and _item_widget.visible \
+		and _item_widget.covers_prompt()
 	if is_instance_valid(target) and not widget_shown and target.can_interact(_interaction.player):
 		if target is EquipmentPickup:
 			text = _pickup_text
 		else:
 			text = format_prompt(target.get_prompt(_interaction.player))
+	if text.is_empty() and not widget_shown and _interaction and MissionDirector.instance \
+			and MissionDirector.instance.is_waiting_for_objectives(_interaction.player):
+		text = MISSING_OBJECTIVES_TEXT
 	if text != _prompt_text:
 		_set_prompt_text(text)
 	_pickup_prompt.visible = not text.is_empty()
@@ -315,7 +323,7 @@ func _set_prompt_text(text: String) -> void:
 
 ## Devuelve el aviso de los pickups con la tecla de interactuar.
 func _get_pickup_prompt_text() -> String:
-	return format_prompt("{interact} Recoger")
+	return format_prompt("{interact} para recoger objeto")
 
 
 ## Reemplaza cada {acción} del mapa de entrada por [tecla]; sin tecla asignada, la quita.

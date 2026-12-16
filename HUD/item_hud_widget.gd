@@ -8,3 +8,9 @@ extends Control
 ## Recibe los datos del item; las subclases los guardan y se dibujan con ellos.
 func bind(_data: Object) -> void:
 	pass
+
+
+## Devuelve [code]true[/code] si, mientras se ve, ocupa el centro y hay que ocultar el aviso de
+## interacción.
+func covers_prompt() -> bool:
+	return true

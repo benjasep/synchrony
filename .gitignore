@@ -14,5 +14,6 @@ addons/
 .mono/
 data_*/
 mono_crash.*.json
+/AGENTS.md
 
 builds/

@@ -1,86 +1,232 @@
 [gd_scene format=3 uid="uid://ca5w1cyfor803"]
 
+[ext_resource type="PackedScene" path="res://objetos/cartel/cartel.tscn" id="1_mi7si"]
+[ext_resource type="PackedScene" uid="uid://bny71qh582mip" path="res://enemies/ethereal_entity.tscn" id="1_wxb7s"]
+[ext_resource type="PackedScene" uid="uid://bbn4lp650iw2p" path="res://enemies/pesadilla/pesadilla.tscn" id="2_u7gye"]
+[ext_resource type="Script" uid="uid://q1p0lrr3yh86" path="res://mission/objective_zone.gd" id="3_utexg"]
+[ext_resource type="PackedScene" uid="uid://bneftores4lep" path="res://mission/extraction_zone.tscn" id="4_mi7si"]
+[ext_resource type="PackedScene" uid="uid://bkgvvuovx6w4t" path="res://player/player_spawner.tscn" id="5_spawner"]
+[ext_resource type="PackedScene" uid="uid://bj3x7xvsd0iy6" path="res://mission/mission_director.tscn" id="6_director"]
+[ext_resource type="Resource" uid="uid://cm58syihhsqb3" path="res://mission/missions/level_1_mission.tres" id="7_mission"]
+[ext_resource type="PackedScene" uid="uid://buxla4a3c3k2" path="res://ui/main_menu.tscn" id="9_menu"]
+
+[sub_resource type="Environment" id="Environment_tutorial"]
+background_mode = 1
+background_color = Color(0.07911486, 0.15600425, 0.17964378, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.65, 0.8, 1)
+ambient_light_energy = 0.5
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_5o71k"]
 size = Vector2(110, 110)
 center_offset = Vector3(0, 0, -7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_umanl"]
+size = Vector3(196.83, 1, 105.55)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h4248"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_wxb7s"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pared"]
+size = Vector3(1.3772423, 8.928241, 104.455345)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pared2"]
+size = Vector3(1, 9.218022, 101.38764)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fondo"]
+size = Vector3(0.6845715, 9.218022, 46.623226)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uuxth"]
+shading_mode = 0
+albedo_color = Color(0.35, 1, 0.55, 1)
 
 [node name="TutorialMilitar" type="Node3D" unique_id=1876377525]
 
-[node name="TutorialVidente" type="Node3D" parent="." unique_id=505334042]
-
-[node name="piso" type="StaticBody3D" parent="TutorialVidente" unique_id=1277280486]
+[node name="spawnGato" type="Marker3D" parent="." unique_id=1724431134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09298551, 27.5)
 metadata/_edit_lock_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/piso" unique_id=164004677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9595004, 0, 0, -12.97279)
+[node name="PlayerSpawner" parent="." unique_id=1283289775 node_paths=PackedStringArray("spawn_points") instance=ExtResource("5_spawner")]
+spawn_points = [NodePath("../spawnGato")]
+
+[node name="MissionDirector" parent="." unique_id=411773171 instance=ExtResource("6_director")]
+mission = ExtResource("7_mission")
+end_screen_seconds = 3.0
+next_level = ExtResource("9_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=411773172]
+environment = SubResource("Environment_tutorial")
+
+[node name="Luz" type="DirectionalLight3D" parent="." unique_id=411773173]
+transform = Transform3D(0.8660254, -0.40957603, 0.28678823, 0, 0.57357645, 0.81915206, -0.5, -0.7094065, 0.49673176, 0, 12, 0)
+light_color = Color(0.75, 0.85, 1, 1)
+light_energy = 0.4
+
+[node name="piso" type="StaticBody3D" parent="." unique_id=1277280486]
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="piso" unique_id=164004677]
+transform = Transform3D(0.35274932, 0, 0, 0, 4.008, 0, 0, 0, 0.768, -0.22605515, 0.0024938583, -5.56976)
 mesh = SubResource("PlaneMesh_5o71k")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/piso" unique_id=2080572436]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=2080572436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11409569, -0.55612564, -19.654854)
 shape = SubResource("BoxShape3D_umanl")
 
-[node name="paredes" type="Node3D" parent="TutorialVidente" unique_id=762925464]
+[node name="paredes" type="Node3D" parent="." unique_id=762925464]
 
-[node name="pared" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1301070418]
+[node name="pared" type="StaticBody3D" parent="paredes" unique_id=1301070418]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared" unique_id=240090305]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="paredes/pared" unique_id=240090305]
 transform = Transform3D(1.3772423, 0, 0, 0, 8.928241, 0, 0, 0, 104.455345, 9.521521, 4.815172, -22.175438)
 gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared" unique_id=293487000]
-shape = SubResource("BoxShape3D_wxb7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared" unique_id=293487000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.521521, 4.815172, -22.175438)
+shape = SubResource("BoxShape3D_pared")
 
-[node name="pared2" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1624768535]
+[node name="pared2" type="StaticBody3D" parent="paredes" unique_id=1624768535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.92059, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared2" unique_id=1117599990]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="paredes/pared2" unique_id=1117599990]
 transform = Transform3D(1, 0, 0, 0, 9.218022, 0, 0, 0, 101.38764, 15.072638, 4.815172, -22.219353)
 gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared2" unique_id=1415296181]
-shape = SubResource("BoxShape3D_wxb7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared2" unique_id=1415296181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.072638, 4.815172, -22.219353)
+shape = SubResource("BoxShape3D_pared2")
 
-[node name="pared3" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=1760871314]
+[node name="pared3" type="StaticBody3D" parent="paredes" unique_id=1760871314]
 transform = Transform3D(-0.024144493, 0, -0.9997085, 0, 1, 0, 0.9997085, 0, -0.024144493, -24.92059, 0, 17.387861)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared3" unique_id=676405075]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="paredes/pared3" unique_id=676405075]
 transform = Transform3D(0.6845715, 0, 1.0331148e-07, 0, 9.218022, 0, -3.7252903e-09, 0, 46.623226, 11.2678, 4.815172, -26.254766)
 gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared3" unique_id=1095800960]
-shape = SubResource("BoxShape3D_wxb7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared3" unique_id=1095800960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2678, 4.815172, -26.254766)
+shape = SubResource("BoxShape3D_fondo")
 
-[node name="pared4" type="StaticBody3D" parent="TutorialVidente/paredes" unique_id=2081269871]
+[node name="pared4" type="StaticBody3D" parent="paredes" unique_id=2081269871]
 transform = Transform3D(-0.024144493, 0, -0.9997085, 0, 1, 0, 0.9997085, 0, -0.024144493, -26.452404, 0, -83.961494)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialVidente/paredes/pared4" unique_id=1741900239]
-transform = Transform3D(0.6845715, 0, 1.0331148e-07, 0, 9.218022, 0, -3.7252903e-09, 0, 46.623226, 11.2678, 4.815172, -26.254766)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="paredes/pared4" unique_id=1741900239]
+transform = Transform3D(0.68457174, 0, 3.5762787e-07, 0, 9.218022, 0, -9.313226e-09, 0, 46.62324, 66.789764, 4.815172, -27.59572)
 gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialVidente/paredes/pared4" unique_id=663744115]
-shape = SubResource("BoxShape3D_wxb7s")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared4" unique_id=663744115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2678, 4.815172, -26.254766)
+shape = SubResource("BoxShape3D_fondo")
 
-[node name="spawnGato" type="Marker3D" parent="TutorialVidente" unique_id=1724431134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09298551, 29.090006)
+[node name="Carteles" type="Node3D" parent="." unique_id=787999760]
 metadata/_edit_lock_ = true
 
-[node name="Carteles" type="Node3D" parent="TutorialVidente" unique_id=787999760]
-metadata/_edit_lock_ = true
-
-[node name="cartel1" type="Node3D" parent="TutorialVidente/Carteles" unique_id=991379698]
+[node name="cartel1" type="Node3D" parent="Carteles" unique_id=991379698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, 19.657446)
 
-[node name="cartel2" type="Node3D" parent="TutorialVidente/Carteles" unique_id=461752298]
+[node name="Cartel" parent="Carteles/cartel1" unique_id=1374436152 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.493544, 0, 1.4803619)
+text = "Camina con
+		W
+	 A S D"
+
+[node name="cartel2" type="Node3D" parent="Carteles" unique_id=461752298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
-[node name="cartel3" type="Node3D" parent="TutorialVidente/Carteles" unique_id=1866998093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, -3.3732395)
+[node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.7378433, 0, 0.35903168, 0, 1.8457583, 0, -0.66851354, 0, 0.9333254, -11.218666, 0, 7.447996)
+text = "Dispara al enemigo de la derecha con click Izquierdo, recarga con R o click Derecho"
+
+[node name="cartel4" type="Node3D" parent="Carteles" unique_id=722199226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 17.388882)
+
+[node name="Cartel" parent="Carteles/cartel4" unique_id=11022780 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.745932, 0, -4.097781)
+text = "Este enemigo puede ser visto por cualquier jugador"
+
+[node name="cartel7" type="Node3D" parent="Carteles" unique_id=475873791]
+transform = Transform3D(-0.19150195, 0, 0.9814922, 0, 1, 0, -0.9814922, 0, -0.19150195, 6.6741514, 0, -15.415847)
+
+[node name="Cartel" parent="Carteles/cartel7" unique_id=677595746 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.4043479, 0, -0.6566235, 0, 1.8457583, 0, 1.2226272, 0, 0.7542184, -20.637337, 0, -17.641895)
+text = "Adelante hay objetos que pueden recogerse con \"E\""
+
+[node name="cartel8" type="Node3D" parent="Carteles" unique_id=1247863737]
+transform = Transform3D(0.15992919, 0, 0.98712856, 0, 1, 0, -0.98712856, 0, 0.15992919, 16.16456, 0, -11.670662)
+
+[node name="Cartel" parent="Carteles/cartel8" unique_id=1453269243 instance=ExtResource("1_mi7si")]
+transform = Transform3D(-1.1455489, 0, -0.7883493, 0, 1.8457583, 0, 1.4678996, 0, -0.6152278, -14.940035, 0, -7.1560383)
+text = "Sprintea con Shift + W"
+
+[node name="cartel9" type="Node3D" parent="Carteles" unique_id=1854164296]
+transform = Transform3D(0.050690986, 0, 0.99871445, 0, 1, 0, -0.99871445, 0, 0.050690986, 11.019747, 0, -13.170003)
+
+[node name="Cartel" parent="Carteles/cartel9" unique_id=1311348261 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.160065, 0, -0.7822031, 0, 1.8457586, 0, 1.4564545, 0, 0.6230242, -18.045265, 0, -12.777077)
+text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para ganar."
+
+[node name="Cartel" parent="Carteles" unique_id=447530933 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.7566373, 0, -0.33160362, 0, 1.8457583, 0, 0.617443, 0, 0.9434188, 4.37018, 0, -0.89565086)
+text = "Si se te llena el inventario, puedes botar objetos con \"G\""
+
+[node name="enemigos" type="Node3D" parent="." unique_id=1668079214]
+
+[node name="Ghost1" parent="enemigos" unique_id=1717446602 instance=ExtResource("1_wxb7s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -4)
+
+[node name="Brain" parent="enemigos/Ghost1" index="15" unique_id=1537488020]
+active = false
+
+[node name="Pesadilla" parent="enemigos" unique_id=327328415 instance=ExtResource("2_u7gye")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 7.7884483)
+flees = false
+return_selector = null
+
+[node name="Collision" parent="enemigos/Pesadilla" index="0" unique_id=1033862016]
+transform = Transform3D(-0.985097, 0, -0.17199978, 0, 1, 0, 0.17199978, 0, -0.985097, -0.099999905, 0.9, 0.26999998)
+
+[node name="Placeholder" parent="enemigos/Pesadilla/Model" parent_id_path=PackedInt32Array(327328415, 556793118) index="0" unique_id=1374650169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.9938731)
+
+[node name="Brain" parent="enemigos/Pesadilla" index="13" unique_id=1155510006]
+active = false
+
+[node name="ObjectiveZones" type="Node3D" parent="." unique_id=2075025744]
+
+[node name="SouthStreet" type="Node3D" parent="ObjectiveZones" unique_id=1220107902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.826191, 0, -22.935553)
+script = ExtResource("3_utexg")
+
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/SouthStreet" unique_id=827790970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0105515, 0, 15.723612)
+
+[node name="WestStreet" type="Node3D" parent="ObjectiveZones" unique_id=1460406180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.456253)
+script = ExtResource("3_utexg")
+
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/WestStreet" unique_id=631880946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.628393, 0, 16.225853)
+
+[node name="Crossing" type="Node3D" parent="ObjectiveZones" unique_id=1418295054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.036225, 0, -27.400608)
+script = ExtResource("3_utexg")
+tag = &"level_1_card"
+
+[node name="Pickup" type="Marker3D" parent="ObjectiveZones/Crossing" unique_id=794740801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.355821, 0, 18.728367)
+
+[node name="Extraction" parent="." unique_id=1573571772 instance=ExtResource("4_mi7si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44309235, 0, -12.927721)
+
+[node name="Indicator" parent="Extraction" index="1" unique_id=417278728]
+visible = true
+
+[node name="Beam" parent="Extraction/Indicator" index="1" unique_id=2082350361]
+material_override = SubResource("StandardMaterial3D_uuxth")
+
+[editable path="enemigos/Ghost1"]
+[editable path="enemigos/Pesadilla"]
+[editable path="Extraction"]

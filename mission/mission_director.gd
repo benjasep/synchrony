@@ -43,6 +43,8 @@ var extraction_zone: ExtractionZone = null
 var is_running: bool = false
 var has_ended: bool = false
 var won: bool = false
+## Si entre los jugadores vivos aún faltan objetos de la misión, en todos los peers.
+var is_missing_objectives: bool = false
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## Solo servidor: escena de cada objeto colocado → cuántas copias hay que llevar.
@@ -53,6 +55,12 @@ var _check_left: float = 0.0
 ## Devuelve si la misión activa exige llevar este tipo de item a la extracción. Solo servidor.
 func requires_item(scene_path: String) -> bool:
 	return is_running and _required.has(scene_path)
+
+
+## Devuelve si [param player] está en la zona final sin que el equipo tenga todos los objetos.
+func is_waiting_for_objectives(player: Player) -> bool:
+	return is_missing_objectives and not has_ended and extraction_zone != null \
+		and player != null and not _is_dead(player) and extraction_zone.contains(player)
 
 
 ## Se registra como [code]MissionDirector.instance[/code].
@@ -192,8 +200,18 @@ func _evaluate() -> void:
 			alive.append(player)
 	if alive.is_empty():
 		_end_match.rpc(false)
-	elif _are_inside_extraction(alive) and _carry_all_objectives(alive):
+		return
+	var missing: bool = not _carry_all_objectives(alive)
+	if missing != is_missing_objectives:
+		_set_missing_objectives.rpc(missing)
+	if not missing and _are_inside_extraction(alive):
 		_end_match.rpc(true)
+
+
+## Avisa a todos los peers de si faltan objetos: solo el servidor sabe cuáles se colocaron.
+@rpc("authority", "call_local", "reliable")
+func _set_missing_objectives(missing: bool) -> void:
+	is_missing_objectives = missing
 
 
 ## Cierra la partida en todos los peers, él incluido; la difunde el servidor y solo cuenta la

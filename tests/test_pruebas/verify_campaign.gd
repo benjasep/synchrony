@@ -22,7 +22,7 @@ func _run() -> void:
 	tree.create_timer(10.0).timeout.connect(func() -> void: tree.quit(1))
 	_check("Nivel 1 es el mapa de respaldo", Game.instance.main_scene.resource_path == LEVEL_1_PATH)
 	await _verify_map_tabs()
-	tree.change_scene_to_packed(Game.instance.get_level_scene(Game.instance.selected_level))
+	tree.change_scene_to_file(TUTORIAL_PATH)
 	await tree.scene_changed
 	await tree.process_frame
 	var tutorial: MissionDirector = MissionDirector.instance
@@ -49,15 +49,11 @@ func _verify_map_tabs() -> void:
 	await tree.scene_changed
 	await tree.process_frame
 	var menu: MainMenu = tree.current_scene as MainMenu
-	var tutorial: Button = menu.level_tabs.get_child(0) as Button
-	var level_1: Button = menu.level_tabs.get_child(1) as Button
-	_check("el menú ofrece Tutorial y Nivel 1", tutorial.text == "Tutorial" and level_1.text == "Nivel 1")
+	var level_1: Button = menu.level_tabs.get_child(0) as Button
+	_check("el menú ofrece solo Nivel 1", menu.level_tabs.get_child_count() == 1 and level_1.text == "Nivel 1")
 	_click_tab_edge(level_1)
-	_check("el borde del recuadro selecciona Nivel 1", level_1.button_pressed and not tutorial.button_pressed
+	_check("el borde del recuadro selecciona Nivel 1", level_1.button_pressed
 		and Game.instance.get_level_scene(Game.instance.selected_level).resource_path == LEVEL_1_PATH)
-	_click_tab_edge(tutorial)
-	_check("el borde del recuadro selecciona Tutorial", tutorial.button_pressed and not level_1.button_pressed
-		and Game.instance.get_level_scene(Game.instance.selected_level).resource_path == TUTORIAL_PATH)
 	_check("seleccionar un mapa conserva el menú para crear la partida", tree.current_scene == menu)
 
 
@@ -86,6 +82,12 @@ func _verify_level_1_layout(level: Node) -> void:
 			enemy.global_position.distance_to(spawn.global_position) > brain.combat.basic_attack.reach)
 	for house: String in ["root_casa4", "root_casa10"]:
 		var door: Node3D = level.get_node("StaticBody3D/Nivel/RootNivel/%s/casa/Door_Frame" % house) as Node3D
+		var leaf: Door = door.get_parent().get_node("HouseDoor") as Door
+		_check("la puerta de %s empieza cerrada y sin llave" % house, not leaf.is_open() and not leaf.is_locked())
+		_check("cerrada, la puerta de %s bloquea el paso" % house, _doorway_blocks(player, door, 1.0, 0.0))
+		leaf.interact.perform(player)
+		await get_tree().create_timer(leaf.open_time + 0.1).timeout
+		_check("la puerta de %s se abre" % house, leaf.is_open())
 		for side: float in [-1.0, 1.0]:
 			for offset: float in [-0.25, 0.25]:
 				_check("la cápsula atraviesa %s desde ambos lados" % house,

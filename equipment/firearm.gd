@@ -72,6 +72,11 @@ func set_state(state: Dictionary) -> void:
 	ammo_changed.emit(in_magazine, reserve_ammo)
 
 
+## Devuelve el arma misma: el HUD lee de ella la munición.
+func get_hud_data() -> Object:
+	return self
+
+
 ## Actualiza la vista del portador.
 func _on_equipped() -> void:
 	_apply_proficiency_modifiers()
@@ -108,6 +113,7 @@ func use() -> void:
 	var last_round: bool = in_magazine == 0
 	_cooldown_left = 1.0 / maxf(fire_rate, 0.01)
 	ammo_changed.emit(in_magazine, reserve_ammo)
+	_report_ammo()
 
 	var origin: Vector3 = wielder.get_aim_origin()
 	var direction: Vector3 = _apply_spread(wielder.get_aim_direction())
@@ -160,7 +166,30 @@ func _finish_reload() -> void:
 	in_magazine += loaded
 	reserve_ammo -= loaded
 	ammo_changed.emit(in_magazine, reserve_ammo)
+	_report_ammo()
 	reloaded.emit()
+
+
+## El dueño le pasa su munición al servidor, que la necesita para guardarla en el pickup al
+## soltar el arma; si el dueño es el anfitrión, ya la tiene.
+func _report_ammo() -> void:
+	if not multiplayer.is_server():
+		_sync_ammo.rpc_id(Statics.SERVER_ID, in_magazine, reserve_ammo)
+
+
+## Copia en el servidor la munición que informa el dueño. Solo puede bajar el total: disparar
+## gasta balas y recargar las mueve de la reserva al cargador.
+@rpc("any_peer", "reliable")
+func _sync_ammo(loaded: int, reserve: int) -> void:
+	if not multiplayer.is_server() or not wielder \
+			or multiplayer.get_remote_sender_id() != wielder.data.id:
+		return
+	if loaded < 0 or loaded > magazine_size or reserve < 0 \
+			or loaded + reserve > in_magazine + reserve_ammo:
+		return
+	in_magazine = loaded
+	reserve_ammo = reserve
+	ammo_changed.emit(in_magazine, reserve_ammo)
 
 
 ## El revólver, las patas y la transferencia de munición comparten el reloj de la recarga.
