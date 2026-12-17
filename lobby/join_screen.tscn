@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_xldsp"]
 [ext_resource type="Script" uid="uid://cr2abnsynvkkq" path="res://lobby/join_screen.gd" id="2_0bjwb"]
 [ext_resource type="Theme" uid="uid://bwgdrcgopd0s1" path="res://lobby/lobby_theme.tres" id="3_i53lg"]
-[ext_resource type="Texture2D" uid="uid://tw8t38ns0seh" path="res://icon.svg" id="4_q5f0x"]
+[ext_resource type="Texture2D" uid="uid://dsnxjhs1oh7lh" path="res://assets/fondos/login.jpeg" id="3_ylfc3"]
 
 [sub_resource type="Animation" id="Animation_c2ij0"]
 length = 0.001
@@ -69,10 +69,15 @@ _data = {
 [node name="JoinScreen" unique_id=1512213499 instance=ExtResource("1_xldsp")]
 script = ExtResource("2_0bjwb")
 
-[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
+[node name="Login" type="Sprite2D" parent="." index="0" unique_id=1313699554]
+position = Vector2(640, 359.99997)
+scale = Vector2(0.4761905, 0.47619054)
+texture = ExtResource("3_ylfc3")
+
+[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(385040480) index="0" unique_id=1275754403]
 text = "Join"
 
-[node name="Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0" unique_id=750877913]
+[node name="Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent_id_path=PackedInt32Array(110967433) index="0" unique_id=750877913]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer/Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer" index="0" unique_id=660078196]
@@ -123,11 +128,11 @@ theme_override_colors/font_color = Color(1, 0.647059, 0, 1)
 text = "An error occurred · o ·)>"
 horizontal_alignment = 1
 
-[node name="ErrorTimer" type="Timer" parent="." index="1" unique_id=907199013]
+[node name="ErrorTimer" type="Timer" parent="." index="2" unique_id=907199013]
 wait_time = 3.0
 one_shot = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." index="2" unique_id=1385575026]
+[node name="CanvasLayer" type="CanvasLayer" parent="." index="3" unique_id=1385575026]
 process_mode = 3
 layer = 64
 
@@ -168,7 +173,6 @@ horizontal_alignment = 1
 [node name="LoadingIcon" type="TextureRect" parent="CanvasLayer/MessageContainer/JoiningServer/VBoxContainer" index="1" unique_id=431897877]
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("4_q5f0x")
 stretch_mode = 2
 
 [node name="CancelButton" type="Button" parent="CanvasLayer/MessageContainer/JoiningServer/VBoxContainer" index="2" unique_id=733986271]
@@ -199,7 +203,6 @@ horizontal_alignment = 1
 modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("4_q5f0x")
 stretch_mode = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" index="1" unique_id=1590274526]

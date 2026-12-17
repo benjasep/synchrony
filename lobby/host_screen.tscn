@@ -2,14 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_uvmm6"]
 [ext_resource type="Script" uid="uid://layh08o4sto4" path="res://lobby/host_screen.gd" id="2_l54gy"]
+[ext_resource type="Texture2D" uid="uid://dsnxjhs1oh7lh" path="res://assets/fondos/login.jpeg" id="3_d0kcq"]
 
 [node name="HostScreen" unique_id=1281564641 instance=ExtResource("1_uvmm6")]
 script = ExtResource("2_l54gy")
 
-[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
+[node name="Login" type="Sprite2D" parent="." index="0" unique_id=152716885]
+position = Vector2(640, 359.99997)
+scale = Vector2(0.4761905, 0.47619054)
+texture = ExtResource("3_d0kcq")
+
+[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(385040480) index="0" unique_id=1275754403]
 text = "Host"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
+[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" parent_id_path=PackedInt32Array(1943017407) index="0" unique_id=110967433]
 offset_left = -314.0
 offset_right = 315.0
 offset_bottom = 226.0
@@ -50,6 +56,6 @@ theme_override_colors/font_color = Color(1, 0.647059, 0, 1)
 text = "An error occurred · o ·)>"
 horizontal_alignment = 1
 
-[node name="ErrorTimer" type="Timer" parent="." index="1" unique_id=64363525]
+[node name="ErrorTimer" type="Timer" parent="." index="2" unique_id=64363525]
 wait_time = 3.0
 one_shot = true
