@@ -137,14 +137,15 @@ text = "Camina con
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
 [node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.7378433, 0, 0.35903168, 0, 1.8457583, 0, -0.66851354, 0, 0.9333254, -11.218666, 0, 7.447996)
-text = "Dispara al enemigo de la derecha con click Izquierdo, recarga con R o click Derecho"
+transform = Transform3D(1.5906574, 0, 0.5198168, 0, 1.8457583, 0, -0.967894, 0, 0.85427785, -10.257439, 0, 8.3132515)
+text = "Tu utilidad como militar es poder dañar a los enemigos con la pistola.
+"
 
 [node name="cartel4" type="Node3D" parent="Carteles" unique_id=722199226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 17.388882)
 
 [node name="Cartel" parent="Carteles/cartel4" unique_id=11022780 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.745932, 0, -4.097781)
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.745932, 0, -1.491622)
 text = "Este enemigo puede ser visto por cualquier jugador"
 
 [node name="cartel7" type="Node3D" parent="Carteles" unique_id=475873791]
@@ -158,7 +159,7 @@ text = "Adelante hay objetos que pueden recogerse con \"E\""
 transform = Transform3D(0.15992919, 0, 0.98712856, 0, 1, 0, -0.98712856, 0, 0.15992919, 16.16456, 0, -11.670662)
 
 [node name="Cartel" parent="Carteles/cartel8" unique_id=1453269243 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-1.1455489, 0, -0.7883493, 0, 1.8457583, 0, 1.4678996, 0, -0.6152278, -14.940035, 0, -7.1560383)
+transform = Transform3D(-0.40398246, 0, -0.37653, 0, 1.2329665, 0, 1.2062958, 0, -0.12609792, -34.499176, -0.2713647, -7.4607706)
 text = "Sprintea con Shift + W"
 
 [node name="cartel9" type="Node3D" parent="Carteles" unique_id=1854164296]
@@ -172,16 +173,25 @@ text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para g
 transform = Transform3D(1.7566373, 0, -0.33160362, 0, 1.8457583, 0, 0.617443, 0, 0.9434188, 4.37018, 0, -0.89565086)
 text = "Si se te llena el inventario, puedes botar objetos con \"G\""
 
+[node name="cartel3" type="Node3D" parent="Carteles" unique_id=1572569937]
+transform = Transform3D(0.6510012, 0, 0.7590768, 0, 1, 0, -0.7590768, 0, 0.6510012, -4.611084, 0, 7.9688883)
+
+[node name="Cartel" parent="Carteles/cartel3" unique_id=1257614130 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.8219832, 0, -0.7241842, 0, 2.2903433, 0, 1.7969987, 0, 0.7342523, -4.503187, 0, 7.116167)
+text = "!IMPORTANTE!
+Si otro recoge tu pistola, este tendrá problemas para manipularla 
+"
+
 [node name="enemigos" type="Node3D" parent="." unique_id=1668079214]
 
 [node name="Ghost1" parent="enemigos" unique_id=1717446602 instance=ExtResource("1_wxb7s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.34028, 0, -4)
 
 [node name="Brain" parent="enemigos/Ghost1" index="15" unique_id=1537488020]
 active = false
 
 [node name="Pesadilla" parent="enemigos" unique_id=327328415 instance=ExtResource("2_u7gye")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 7.7884483)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 10.09106)
 flees = false
 return_selector = null
 

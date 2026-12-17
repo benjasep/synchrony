@@ -133,7 +133,7 @@ shape = SubResource("BoxShape3D_fondo")
 transform = Transform3D(-0.024144493, 0, -0.9997085, 0, 1, 0, 0.9997085, 0, -0.024144493, -26.452404, 0, -83.961494)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="paredes/pared4" unique_id=1741900239]
-transform = Transform3D(0.68457156, 0, 2.3841858e-07, 0, 9.218022, 0, -3.7252903e-09, 0, 46.62323, 41.466187, 4.815172, -26.984108)
+transform = Transform3D(0.6845717, 0, 2.3841858e-07, 0, 9.218022, 0, -7.450581e-09, 0, 46.623238, 71.31048, 4.815172, -27.7049)
 gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
@@ -148,7 +148,7 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.91264, 0, 19.657446)
 
 [node name="Cartel" parent="Carteles/cartel1" unique_id=1374436152 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.493544, 0, 1.4803619)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.493544, 0, 3.3506584)
 text = "Camina con
 		W
 	 A S D"
@@ -157,53 +157,63 @@ text = "Camina con
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
 [node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.6786798, 0, -0.4326727, 0, 1.8457583, 0, 0.8056325, 0, 0.9015511, 0.81557417, 0, 9.262976)
-text = "Como técnico llevas una linterna: enciéndela y apágala con clic izquierdo"
+transform = Transform3D(1.697282, 0, -0.55181843, 0, 2.1385362, 0, 1.4039133, 0, 0.66712904, 0.81557417, 0, 10.857073)
+text = "Tu principal utilidad como técnico es tener la linterna: presiona click izquierdo para prender/apagar"
 
 [node name="cartel4" type="Node3D" parent="Carteles" unique_id=722199226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 17.388882)
 
 [node name="Cartel" parent="Carteles/cartel4" unique_id=11022780 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 2.742365, 0, -4.1252804)
+transform = Transform3D(-0.047363423, 0, -1.6480565, 0, 3.048927, 0, 3.5917227, 0, -0.021732632, 2.742365, 0, -4.7751637)
 text = "Este enemigo puede ser visto por cualquier jugador"
 
 [node name="cartel7" type="Node3D" parent="Carteles" unique_id=475873791]
 transform = Transform3D(-0.19150195, 0, 0.9814922, 0, 1, 0, -0.9814922, 0, -0.19150195, 6.6741514, 0, -15.415847)
 
 [node name="Cartel" parent="Carteles/cartel7" unique_id=677595746 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-0.02455163, 0, -0.9999131, 0, 1.8457583, 0, 1.8618292, 0, -0.013185695, -15.565782, 0, -16.652372)
-text = "Adelante detrás de la puerta hay objetos que se recogen con \"E\". "
+transform = Transform3D(0.4444534, 0, -0.9710937, 0, 1.8457583, 0, 1.8081677, 0, 0.23869792, -29.015099, 0, -16.628136)
+text = "Avanza hasta la puerta"
 
 [node name="cartel8" type="Node3D" parent="Carteles" unique_id=1247863737]
 transform = Transform3D(0.15992919, 0, 0.98712856, 0, 1, 0, -0.98712856, 0, 0.15992919, 16.16456, 0, -11.670662)
 
 [node name="Cartel" parent="Carteles/cartel8" unique_id=1453269243 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-1.1455489, 0, -0.7883493, 0, 1.8457583, 0, 1.4678993, 0, -0.61522794, -16.480831, 0, -6.9064064)
+transform = Transform3D(0.75944555, 0, -0.80238515, 0, 1.039421, 0, 0.92920184, 0, 0.65579706, -37.567123, 0, -13.47559)
 text = "Sprintea con Shift + W"
 
 [node name="cartel9" type="Node3D" parent="Carteles" unique_id=1854164296]
 transform = Transform3D(0.050690986, 0, 0.99871445, 0, 1, 0, -0.99871445, 0, 0.050690986, 11.019747, 0, -13.170003)
 
 [node name="Cartel" parent="Carteles/cartel9" unique_id=1311348261 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.15775257, 0, -0.99640477, 0, 1.8457583, 0, 1.8552961, 0, 0.08472256, -15.658739, 0, -12.898211)
-text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para ganar."
+transform = Transform3D(0.7074826, 0, -0.9250034, 0, 1.8457583, 0, 1.7223468, 0, 0.37995976, -9.021622, 0, -16.890009)
+text = "Recoge todos los objetos del piso y ve al punto de extracción (luz verde) para ganar."
 
 [node name="cartel10" type="Node3D" parent="Carteles" unique_id=411773191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -24.4)
 
 [node name="Cartel" parent="Carteles/cartel10" unique_id=411773192 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.674086)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.53552)
 text = "Saca la ganzúa con \"2\" y haz clic izquierdo en la puerta y comienza a girar en circulos para forzar."
 
 [node name="cartel11" type="Node3D" parent="Carteles" unique_id=916559427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3598058, 0, -27.599604)
 
 [node name="Cartel" parent="Carteles/cartel11" unique_id=850716545 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21.651058)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36.278038)
 text = "Si quieres reiniciar el forcejeo apreta \"1\" u otro objeto en inventario"
 
+[node name="Cartel" parent="Carteles" unique_id=80935500 instance=ExtResource("1_mi7si")]
+transform = Transform3D(1.6156465, 0, -0.4970911, 0, 1.8457583, 0, 0.9255793, 0, 0.8676984, 5.415223, 0, -0.89565086)
+text = "Si se te llena el inventario, puedes botar objetos con \"G\""
+
+[node name="Cartel2" parent="Carteles" unique_id=2027454143 instance=ExtResource("1_mi7si")]
+transform = Transform3D(0.28785515, 0, -1.0247499, 0, 2.2903433, 0, 2.5428264, 0, 0.11600414, 6.9836607, 0, 23.268427)
+text = "!IMPORTANTE!
+Si otro recoge tus herramientas, este tendrá problemas para manipularlas 
+"
+
 [node name="Division" type="Node3D" parent="." unique_id=411773180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.056, -25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.056, -1.4082718)
 
 [node name="MuroIzquierdo" type="StaticBody3D" parent="Division" unique_id=411773181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 4.7, 0)
@@ -251,7 +261,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -4)
 active = false
 
 [node name="Pesadilla" parent="enemigos" unique_id=327328415 instance=ExtResource("2_u7gye")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 8.015808)
+transform = Transform3D(0.85096306, 0, 0.5252255, 0, 1, 0, -0.5252255, 0, 0.85096306, 5.6592083, 0, 12.696759)
 flees = false
 return_selector = null
 
@@ -265,14 +275,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.826191, 0, -38.339035)
 script = ExtResource("3_utexg")
 
 [node name="Pickup" type="Marker3D" parent="ObjectiveZones/SouthStreet" unique_id=827790970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0105515, 0, 6.774645)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0105515, 0, 32.06172)
 
 [node name="WestStreet" type="Node3D" parent="ObjectiveZones" unique_id=1460406180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -38.848076)
 script = ExtResource("3_utexg")
 
 [node name="Pickup" type="Marker3D" parent="ObjectiveZones/WestStreet" unique_id=631880946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.919243, 0, 7.3530903)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.919243, 0, 33.496178)
 
 [node name="Crossing" type="Node3D" parent="ObjectiveZones" unique_id=1418295054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -57.969475)
@@ -280,10 +290,10 @@ script = ExtResource("3_utexg")
 tag = &"level_1_card"
 
 [node name="Pickup" type="Marker3D" parent="ObjectiveZones/Crossing" unique_id=794740801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79994106, 0, 30.82782)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79994106, 0, 55.225582)
 
 [node name="Extraction" parent="." unique_id=1573571772 instance=ExtResource("4_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44309235, 0, -37.647926)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44309235, 0, -7.719675)
 
 [node name="Indicator" parent="Extraction" index="1" unique_id=417278728]
 visible = true
