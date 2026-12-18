@@ -123,7 +123,7 @@ text = "Camina con
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
 [node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.0133238, 0, -0.8389457, 0, 1.8457583, 0, 1.5621091, 0, 0.5442153, -1.0795062, 0, 3.2646978)
+transform = Transform3D(1.0133238, 0, -0.8389457, 0, 1.8457583, 0, 1.5621091, 0, 0.5442153, -1.0795062, -0.82518137, 3.2646978)
 text = "Como vidente solo tu puedes ver enemigos a través de las paredes, con \"Q\" puedes amplificar tu rango de visión"
 
 [node name="cartel3" type="Node3D" parent="Carteles" unique_id=1866998093]
@@ -137,28 +137,28 @@ text = "Mira en esta dirección y presiona la Q"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 17.388882)
 
 [node name="Cartel" parent="Carteles/cartel4" unique_id=11022780 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.311071, 0, -0.7100779, 0, 1.8457583, 0, 1.3221585, 0, 0.7041233, -1.3603075, 0, -10.033577)
+transform = Transform3D(1.311071, 0, -0.7100779, 0, 1.8457583, 0, 1.3221585, 0, 0.7041233, -1.3603075, -0.9785002, -10.033577)
 text = "Este enemigo puede ser visto por cualquier jugador"
 
 [node name="cartel5" type="Node3D" parent="Carteles" unique_id=23593306]
 transform = Transform3D(-0.9995094, 0, -0.03132055, 0, 1, 0, 0.03132055, 0, -0.9995094, 5.6131015, 0, 18.955944)
 
 [node name="Cartel" parent="Carteles/cartel5" unique_id=388868082 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.028383333, 0, -0.999597, 0, 1, 0, 0.999597, 0, 0.028383333, 11.38666, 0, 13.271061)
+transform = Transform3D(0.028383333, 0, -0.999597, 0, 1, 0, 0.999597, 0, 0.028383333, 11.38666, -0.36927176, 13.271061)
 text = "En esta dirección hay otro enemigo (presiona Q)"
 
 [node name="cartel6" type="Node3D" parent="Carteles" unique_id=616176559]
 transform = Transform3D(-0.99169344, 0, 0.12862387, 0, 1, 0, -0.12862387, 0, -0.99169344, -2.838274, 0, -17.068062)
 
 [node name="Cartel" parent="Carteles/cartel6" unique_id=2119127575 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 1.5935358, 0, -19.90547)
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, 1.5935358, -0.6758723, -19.90547)
 text = "Este enemigo solo tu puedes verlo y puede atravesar paredes"
 
 [node name="cartel7" type="Node3D" parent="Carteles" unique_id=475873791]
 transform = Transform3D(-0.19150195, 0, 0.9814922, 0, 1, 0, -0.9814922, 0, -0.19150195, 6.6741514, 0, -15.415847)
 
 [node name="Cartel" parent="Carteles/cartel7" unique_id=677595746 instance=ExtResource("1_mi7si")]
-transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, -9.784265, 0, -13.238915)
+transform = Transform3D(-0.024551613, 0, -0.99991316, 0, 1.8457583, 0, 1.8618289, 0, -0.01318568, -9.784265, -1.0237699, -13.238915)
 text = "Adelante hay objetos que pueden recogerse con \"E\""
 
 [node name="cartel8" type="Node3D" parent="Carteles" unique_id=1247863737]
@@ -172,13 +172,13 @@ text = "Sprintea con Shift + W"
 transform = Transform3D(0.050690986, 0, 0.99871445, 0, 1, 0, -0.99871445, 0, 0.050690986, 11.019747, 0, -13.170003)
 
 [node name="Cartel" parent="Carteles/cartel9" unique_id=1311348261 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.15775259, 0, -0.99640465, 0, 1.8457583, 0, 1.8552961, 0, 0.08472255, -7.232581, 0, -12.676518)
+transform = Transform3D(0.15775259, 0, -0.99640465, 0, 1.8457583, 0, 1.8552961, 0, 0.08472255, -7.232581, -1.1016656, -12.676518)
 text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para ganar."
 
 [node name="enemigos" type="Node3D" parent="." unique_id=1668079214]
 
 [node name="Ghost1" parent="enemigos" unique_id=1717446602 instance=ExtResource("1_wxb7s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.765476, 0, 9.676905)
+transform = Transform3D(0.10807863, 0, 0.99414235, 0, 1, 0, -0.99414235, 0, 0.10807863, -18.666517, 0, 9.676905)
 
 [node name="Brain" parent="enemigos/Ghost1" index="15" unique_id=1537488020]
 active = false

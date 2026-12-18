@@ -1,6 +1,6 @@
 extends Node
 
-## Comprueba la campaña: el menú de mapas, el tutorial, el paso al Nivel 1 y su disposición.
+## Comprueba la campaña: el menú, el tutorial, el paso al Nivel 1 y su disposición.
 
 const TUTORIAL_PATH: String = "res://levels/tutorial.tscn"
 const LEVEL_1_PATH: String = "res://levels/level_1.tscn"
@@ -21,7 +21,7 @@ func _run() -> void:
 	tree.current_scene = null
 	tree.create_timer(10.0).timeout.connect(func() -> void: tree.quit(1))
 	_check("Nivel 1 es el mapa de respaldo", Game.instance.main_scene.resource_path == LEVEL_1_PATH)
-	await _verify_map_tabs()
+	await _verify_menu()
 	tree.change_scene_to_file(TUTORIAL_PATH)
 	await tree.scene_changed
 	await tree.process_frame
@@ -42,31 +42,15 @@ func _run() -> void:
 	tree.quit(failures)
 
 
-## Comprueba que las pestañas del menú seleccionan cada mapa.
-func _verify_map_tabs() -> void:
+## Comprueba que el menú abre y que, sin selector de mapas, la partida carga Nivel 1.
+func _verify_menu() -> void:
 	var tree: SceneTree = get_tree()
 	tree.change_scene_to_file("res://ui/main_menu.tscn")
 	await tree.scene_changed
 	await tree.process_frame
-	var menu: MainMenu = tree.current_scene as MainMenu
-	var level_1: Button = menu.level_tabs.get_child(0) as Button
-	_check("el menú ofrece solo Nivel 1", menu.level_tabs.get_child_count() == 1 and level_1.text == "Nivel 1")
-	_click_tab_edge(level_1)
-	_check("el borde del recuadro selecciona Nivel 1", level_1.button_pressed
-		and Game.instance.get_level_scene(Game.instance.selected_level).resource_path == LEVEL_1_PATH)
-	_check("seleccionar un mapa conserva el menú para crear la partida", tree.current_scene == menu)
-
-
-## Simula un clic en el borde derecho de [param tab].
-func _click_tab_edge(tab: Button) -> void:
-	var position: Vector2 = tab.get_global_transform_with_canvas() * Vector2(tab.size.x - 3.0, tab.size.y * 0.5)
-	for pressed: bool in [true, false]:
-		var event: InputEventMouseButton = InputEventMouseButton.new()
-		event.position = position
-		event.global_position = position
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		get_viewport().push_input(event, true)
+	_check("el menú principal abre", tree.current_scene is MainMenu)
+	_check("la partida carga Nivel 1 por defecto",
+		Game.instance.get_level_scene(Game.instance.selected_level).resource_path == LEVEL_1_PATH)
 
 
 ## Comprueba la pesadilla, las puertas y las paredes del Nivel 1.

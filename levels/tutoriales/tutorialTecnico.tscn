@@ -157,7 +157,7 @@ text = "Camina con
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.980499, 0, 8.809595)
 
 [node name="Cartel" parent="Carteles/cartel2" unique_id=1120069266 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.697282, 0, -0.55181843, 0, 2.1385362, 0, 1.4039133, 0, 0.66712904, 0.81557417, 0, 10.857073)
+transform = Transform3D(1.697282, 0, -0.55181843, 0, 2.3713582, 0, 1.4039133, 0, 0.66712904, 0.81557417, -1.5231948, 10.857073)
 text = "Tu principal utilidad como técnico es tener la linterna: presiona click izquierdo para prender/apagar"
 
 [node name="cartel4" type="Node3D" parent="Carteles" unique_id=722199226]
@@ -171,7 +171,7 @@ text = "Este enemigo puede ser visto por cualquier jugador"
 transform = Transform3D(-0.19150195, 0, 0.9814922, 0, 1, 0, -0.9814922, 0, -0.19150195, 6.6741514, 0, -15.415847)
 
 [node name="Cartel" parent="Carteles/cartel7" unique_id=677595746 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.4444534, 0, -0.9710937, 0, 1.8457583, 0, 1.8081677, 0, 0.23869792, -29.015099, 0, -16.628136)
+transform = Transform3D(0.44445333, 0, -0.9710937, 0, 1.8457583, 0, 1.8081677, 0, 0.23869789, -29.015099, -1.331229, -16.628136)
 text = "Avanza hasta la puerta"
 
 [node name="cartel8" type="Node3D" parent="Carteles" unique_id=1247863737]
@@ -185,29 +185,29 @@ text = "Sprintea con Shift + W"
 transform = Transform3D(0.050690986, 0, 0.99871445, 0, 1, 0, -0.99871445, 0, 0.050690986, 11.019747, 0, -13.170003)
 
 [node name="Cartel" parent="Carteles/cartel9" unique_id=1311348261 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.7074826, 0, -0.9250034, 0, 1.8457583, 0, 1.7223468, 0, 0.37995976, -9.021622, 0, -16.890009)
+transform = Transform3D(0.7074826, 0, -0.9250034, 0, 1.8457583, 0, 1.7223469, 0, 0.37995976, -9.021622, -0.8810015, -16.890009)
 text = "Recoge todos los objetos del piso y ve al punto de extracción (luz verde) para ganar."
 
 [node name="cartel10" type="Node3D" parent="Carteles" unique_id=411773191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -24.4)
 
 [node name="Cartel" parent="Carteles/cartel10" unique_id=411773192 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.53552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6991465, 33.53552)
 text = "Saca la ganzúa con \"2\" y haz clic izquierdo en la puerta y comienza a girar en circulos para forzar."
 
 [node name="cartel11" type="Node3D" parent="Carteles" unique_id=916559427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3598058, 0, -27.599604)
 
 [node name="Cartel" parent="Carteles/cartel11" unique_id=850716545 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 36.278038)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5927553, 36.278038)
 text = "Si quieres reiniciar el forcejeo apreta \"1\" u otro objeto en inventario"
 
 [node name="Cartel" parent="Carteles" unique_id=80935500 instance=ExtResource("1_mi7si")]
-transform = Transform3D(1.6156465, 0, -0.4970911, 0, 1.8457583, 0, 0.9255793, 0, 0.8676984, 5.415223, 0, -0.89565086)
+transform = Transform3D(1.6156465, 0, -0.4970911, 0, 1.8457583, 0, 0.9255793, 0, 0.8676984, 5.415223, -0.82805634, -0.89565086)
 text = "Si se te llena el inventario, puedes botar objetos con \"G\""
 
 [node name="Cartel2" parent="Carteles" unique_id=2027454143 instance=ExtResource("1_mi7si")]
-transform = Transform3D(0.28785515, 0, -1.0247499, 0, 2.2903433, 0, 2.5428264, 0, 0.11600414, 6.9836607, 0, 23.268427)
+transform = Transform3D(0.28785515, 0, -1.0247499, 0, 2.2903433, 0, 2.5428264, 0, 0.11600414, 6.9836607, -1.2373245, 23.268427)
 text = "!IMPORTANTE!
 Si otro recoge tus herramientas, este tendrá problemas para manipularlas 
 "
