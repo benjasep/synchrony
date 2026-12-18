@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" uid="uid://b2tcaknro530h" path="res://assets/icono.png" id="1_icono"]
+
+[resource]
+atlas = ExtResource("1_icono")
+region = Rect2(40, 484, 1980, 1136)
+filter_clip = true

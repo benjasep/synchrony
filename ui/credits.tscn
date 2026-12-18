@@ -2,9 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_m3vk0"]
 [ext_resource type="Script" uid="uid://cuqvj8grm28qy" path="res://ui/credits.gd" id="2_hvxmk"]
+[ext_resource type="Texture2D" uid="uid://ienckey5aqe" path="res://assets/fotoCreditos.png" id="bg_photo"]
 
 [node name="CreditsScreen" unique_id=637553669 instance=ExtResource("1_m3vk0")]
 script = ExtResource("2_hvxmk")
+
+[node name="Background" type="TextureRect" parent="." index="0" unique_id=1740283915]
+self_modulate = Color(0.55, 0.55, 0.55, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg_photo")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(385040480) index="0" unique_id=1275754403]
 text = "Credits"

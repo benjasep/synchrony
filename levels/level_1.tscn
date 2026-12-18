@@ -58,8 +58,17 @@ transform = Transform3D(-0.10794418, -0.7748088, -0.622912, 0.5448243, -0.570208
 light_color = Color(0.2227371, 0.31792328, 0.31939995, 1)
 light_energy = 0.25
 
-[node name="Pesadilla" parent="Enemies" parent_id_path=PackedInt32Array(795720703) index="1" unique_id=1739204511]
+[node name="Enemies" parent="." index="2" unique_id=795720703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8859777, 0.8919785, 0.80020547)
+
+[node name="Pesadilla" parent="Enemies" index="1" unique_id=1739204511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.1729336)
+
+[node name="Collision" parent="Enemies/PeldanoPataDelantera" parent_id_path=PackedInt32Array(1595032261) index="0" unique_id=1452834940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.731249, 0)
+
+[node name="Mesh" parent="Enemies/PeldanoPataDelantera" parent_id_path=PackedInt32Array(1595032261) index="1" unique_id=585207892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7377414, 0)
 
 [node name="PlayerSpawner" parent="." index="4" unique_id=1283289774]
 debug_player_count = 1
@@ -91,7 +100,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 17)
 [node name="Extraction" parent="." index="7" unique_id=705596276 instance=ExtResource("5_extraction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 7)
 
-[node name="Beam" parent="Extraction/Indicator" index="1"]
+[node name="Beam" parent="Extraction/Indicator" parent_id_path=PackedInt32Array(705596276, 417278728) index="1" unique_id=2082350361]
 material_override = SubResource("StandardMaterial3D_beam")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="8" unique_id=597974390]
@@ -109,10 +118,13 @@ shape = SubResource("BoxShape3D_a1n5f")
 [node name="revivir" type="Marker3D" parent="." index="10" unique_id=1367951638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63, 0, -45.9)
 
-[node name="Navigation" parent="." index="11"]
+[node name="Navigation" parent="." index="11" unique_id=181236587]
 navigation_mesh = SubResource("NavigationMesh_btoec")
 
-[node name="EnemyNavigation" parent="." index="12"]
+[node name="EnemyNavigation" parent="." index="12" unique_id=1021947586]
 navigation_mesh = SubResource("NavigationMesh_gwceb")
+
+[node name="fotoFondoCreditos" type="Marker3D" parent="." index="15" unique_id=2118671659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.584587, 0.53756845, -22.874937)
 
 [editable path="Extraction"]

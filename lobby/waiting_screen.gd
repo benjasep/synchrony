@@ -1,6 +1,7 @@
 class_name LobbyWaitingScreen
 extends Control
 
+@onready var player_texture: TextureRect = %PlayerTexture
 @onready var player_name: Label = %PlayerName
 @onready var role_button: Button = %RoleButton
 @onready var ready_button: Button = %ReadyButton
@@ -51,10 +52,10 @@ func _toggle_ready() -> void:
 	_update_player()
 
 
-## Pinta el nombre propio de verde si está listo (blanco si no) y cierra el selector de rol.
+## Pinta el avatar propio de verde si está listo (blanco si no) y cierra el selector de rol.
 func _update_player() -> void:
 	var player_ready: bool = Game.instance.get_current_player().vote
-	player_name.modulate = Color.GREEN if player_ready else Color.WHITE
+	player_texture.modulate = Color.GREEN if player_ready else Color.WHITE
 	role_container.hide()
 
 

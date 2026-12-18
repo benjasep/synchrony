@@ -8,6 +8,7 @@ var player: Statics.PlayerData
 
 @onready var name_label: Label = %NameLabel
 @onready var role_label: Label = %RoleLabel
+@onready var ready_icon: TextureRect = %ReadyIcon
 
 
 ## Muestra la etiqueta de rol solo si se usan roles, escucha los cambios de jugadores y pinta
@@ -27,13 +28,13 @@ func set_player(value: Statics.PlayerData) -> void:
 		update()
 
 
-## Pinta nombre (verde si está listo) y rol. No hace nada sin jugador asignado.
+## Pinta nombre, rol e icono de listo (verde si ha votado). No hace nada sin jugador asignado.
 func update() -> void:
 	if not player:
 		return
 	name_label.text = player.name
 	role_label.text = RoleDatabase.get_role_name(player.role)
-	name_label.modulate = Color.GREEN if player.vote else Color.WHITE
+	ready_icon.modulate = Color.GREEN if player.vote else Color.WHITE
 
 
 ## Refresca la fila si el jugador que cambió es el suyo.
