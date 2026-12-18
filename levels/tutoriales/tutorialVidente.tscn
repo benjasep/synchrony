@@ -15,7 +15,7 @@ size = Vector2(110, 110)
 center_offset = Vector3(0, 0, -7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_umanl"]
-size = Vector3(196.83, 1, 105.55)
+size = Vector3(56.563835, 1, 59.242775)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h4248"]
 
@@ -55,7 +55,7 @@ transform = Transform3D(1.7894027, 0, 0, 0, 1, 0, 0, 0, 0.77619237, -0.11409569,
 mesh = SubResource("PlaneMesh_5o71k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=2080572436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11409569, -0.55612564, -19.654854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9375153, -0.55612564, 3.4987602)
 shape = SubResource("BoxShape3D_umanl")
 
 [node name="paredes" type="Node3D" parent="." unique_id=762925464]
@@ -178,13 +178,13 @@ text = "Recoge todos los objetos y ve al punto de extracción (luz verde) para g
 [node name="enemigos" type="Node3D" parent="." unique_id=1668079214]
 
 [node name="Ghost1" parent="enemigos" unique_id=1717446602 instance=ExtResource("1_wxb7s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.406563, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.765476, 0, 9.676905)
 
 [node name="Brain" parent="enemigos/Ghost1" index="15" unique_id=1537488020]
 active = false
 
 [node name="Pesadilla" parent="enemigos" unique_id=327328415 instance=ExtResource("2_u7gye")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.648062, 0, 13)
 flees = false
 return_selector = null
 

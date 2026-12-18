@@ -23,7 +23,7 @@ size = Vector2(110, 110)
 center_offset = Vector3(0, 0, -7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_umanl"]
-size = Vector3(196.83, 1, 105.55)
+size = Vector3(59.383774, 1, 105.55)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h4248"]
 
@@ -34,7 +34,7 @@ size = Vector3(1.3772423, 8.928241, 104.455345)
 size = Vector3(1, 9.218022, 101.38764)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fondo"]
-size = Vector3(0.6845715, 9.218022, 46.623226)
+size = Vector3(0.6845715, 9.218022, 20.655052)
 
 [sub_resource type="BoxMesh" id="BoxMesh_MuroIzquierdo"]
 size = Vector3(8.5, 9.4, 0.3)
@@ -89,7 +89,7 @@ transform = Transform3D(1.7894027, 0, 0, 0, 1, 0, 0, 0, 0.9595004, -0.13598919, 
 mesh = SubResource("PlaneMesh_5o71k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=2080572436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11409569, -0.55612564, -19.654854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4681168, -0.55612564, -19.654854)
 shape = SubResource("BoxShape3D_umanl")
 
 [node name="paredes" type="Node3D" parent="." unique_id=762925464]
@@ -138,7 +138,7 @@ gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared4" unique_id=663744115]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 41.526993, 4.815172, -26.985577)
+transform = Transform3D(1.0000237, 0, 3.3527613e-08, 0, 1, 0, -3.3527613e-08, 0, 1.0000237, 71.37929, 4.815172, -28.229166)
 shape = SubResource("BoxShape3D_fondo")
 
 [node name="Carteles" type="Node3D" parent="." unique_id=787999760]

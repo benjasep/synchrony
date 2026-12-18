@@ -22,7 +22,7 @@ size = Vector2(110, 110)
 center_offset = Vector3(0, 0, -7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_umanl"]
-size = Vector3(196.83, 1, 105.55)
+size = Vector3(52.685295, 1, 59.32041)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h4248"]
 
@@ -69,7 +69,7 @@ transform = Transform3D(0.35274932, 0, 0, 0, 4.008, 0, 0, 0, 0.768, -0.22605515,
 mesh = SubResource("PlaneMesh_5o71k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="piso" unique_id=2080572436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11409569, -0.55612564, -19.654854)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6208038, -0.55612564, 3.4599419)
 shape = SubResource("BoxShape3D_umanl")
 
 [node name="paredes" type="Node3D" parent="." unique_id=762925464]
@@ -118,7 +118,7 @@ gi_mode = 0
 mesh = SubResource("BoxMesh_h4248")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="paredes/pared4" unique_id=663744115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2678, 4.815172, -26.254766)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 66.876755, 4.815172, -27.597813)
 shape = SubResource("BoxShape3D_fondo")
 
 [node name="Carteles" type="Node3D" parent="." unique_id=787999760]
@@ -191,7 +191,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.34028, 0, -4)
 active = false
 
 [node name="Pesadilla" parent="enemigos" unique_id=327328415 instance=ExtResource("2_u7gye")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 10.09106)
+transform = Transform3D(0.99748516, 0, 0.070875384, 0, 1, 0, -0.070875384, 0, 0.99748516, 6, 0, 12.769848)
 flees = false
 return_selector = null
 
