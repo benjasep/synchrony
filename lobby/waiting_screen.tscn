@@ -4,9 +4,23 @@
 [ext_resource type="Script" uid="uid://d1urh7pr0l6lh" path="res://lobby/waiting_screen.gd" id="2_a2sqk"]
 [ext_resource type="PackedScene" uid="uid://iobnvr8f3tkm" path="res://lobby/lobby_player.tscn" id="2_wjc1o"]
 [ext_resource type="Texture2D" uid="uid://tw8t38ns0seh" path="res://icon.svg" id="3_0nkhr"]
+[ext_resource type="Texture2D" uid="uid://dskv1khueiomh" path="res://assets/juegoFoto3.jpg" id="bg_photo"]
 
 [node name="WaitingScreen" unique_id=137367470 instance=ExtResource("1_1g6tu")]
 script = ExtResource("2_a2sqk")
+
+[node name="Background" type="TextureRect" parent="." index="0" unique_id=1740283914]
+self_modulate = Color(0.55, 0.55, 0.55, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg_photo")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(385040480) index="0" unique_id=1275754403]
 text = "Lobby"
@@ -141,7 +155,7 @@ layout_mode = 2
 disabled = true
 text = "Ready"
 
-[node name="GameStartContainer" type="PanelContainer" parent="." index="1" unique_id=1281827564]
+[node name="GameStartContainer" type="PanelContainer" parent="." index="2" unique_id=1281827564]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -176,5 +190,5 @@ layout_mode = 2
 text = "X"
 horizontal_alignment = 1
 
-[node name="StartTimer" type="Timer" parent="." index="2" unique_id=498281079]
+[node name="StartTimer" type="Timer" parent="." index="3" unique_id=498281079]
 wait_time = 3.0

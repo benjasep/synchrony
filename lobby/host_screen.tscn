@@ -2,9 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_uvmm6"]
 [ext_resource type="Script" uid="uid://layh08o4sto4" path="res://lobby/host_screen.gd" id="2_l54gy"]
+[ext_resource type="Texture2D" uid="uid://ds8ydcrvu1hds" path="res://assets/fotojuego2.jpg" id="bg_photo"]
 
 [node name="HostScreen" unique_id=1281564641 instance=ExtResource("1_uvmm6")]
 script = ExtResource("2_l54gy")
+
+[node name="Background" type="TextureRect" parent="." index="0" unique_id=1740283912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg_photo")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
 text = "Host"
@@ -50,6 +63,6 @@ theme_override_colors/font_color = Color(1, 0.647059, 0, 1)
 text = "An error occurred · o ·)>"
 horizontal_alignment = 1
 
-[node name="ErrorTimer" type="Timer" parent="." index="1" unique_id=64363525]
+[node name="ErrorTimer" type="Timer" parent="." index="2" unique_id=64363525]
 wait_time = 3.0
 one_shot = true
