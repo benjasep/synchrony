@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds8ydcrvu1hds"
-path="res://.godot/imported/fotojuego2.jpg-2b1a9064bc68193fd8198c4d4f68095f.ctex"
+uid="uid://bma0qkdnfrxye"
+path="res://.godot/imported/fotoJuego1.jpeg-183b683d8d80acad0afa5b6a3e28298a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/fotojuego2.jpg"
-dest_files=["res://.godot/imported/fotojuego2.jpg-2b1a9064bc68193fd8198c4d4f68095f.ctex"]
+source_file="res://assets/fotoJuego1.jpeg"
+dest_files=["res://.godot/imported/fotoJuego1.jpeg-183b683d8d80acad0afa5b6a3e28298a.ctex"]
 
 [params]
 
