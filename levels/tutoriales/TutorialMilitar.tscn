@@ -47,6 +47,7 @@ metadata/_edit_lock_ = true
 
 [node name="PlayerSpawner" parent="." unique_id=1283289775 node_paths=PackedStringArray("spawn_points") instance=ExtResource("5_spawner")]
 spawn_points = [NodePath("../spawnGato")]
+offline_only = true
 
 [node name="MissionDirector" parent="." unique_id=411773171 instance=ExtResource("6_director")]
 mission = ExtResource("7_mission")

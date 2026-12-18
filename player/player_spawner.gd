@@ -24,6 +24,9 @@ static var instance: PlayerSpawner
 ## Metros de radio del círculo de aparición cuando faltan puntos de aparición.
 @export var fallback_spawn_radius: float = 2.0
 
+## Si el nivel es siempre local (tutoriales): nunca abre la prueba multijugador del editor.
+@export var offline_only: bool = false
+
 @export_group("Depuración")
 ## Si genera un jugador local cuando no hay sesión del lobby.
 @export var spawn_local_player_without_lobby: bool = true
@@ -62,7 +65,7 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	players_spawner.spawn_function = _spawn_player
 	pickups_spawner.spawn_function = _spawn_pickup
-	if Game.instance.start_local_multiplayer_preview(self):
+	if not offline_only and Game.instance.start_local_multiplayer_preview(self):
 		return
 	if not multiplayer.multiplayer_peer:
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
